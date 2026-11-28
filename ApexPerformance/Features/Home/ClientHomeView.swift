@@ -11,6 +11,8 @@ struct ClientHomeView: View {
     @Binding var selectedTab: AppTab
     // Set from outside (e.g. a body measurement notification) to open progress.
     @Binding var showsProgress: Bool
+    // Set from outside (a package reminder notification) to open the package.
+    @Binding var showsPackage: Bool
 
     @EnvironmentObject private var authManager: AuthManager
     @EnvironmentObject private var toastManager: ToastManager
@@ -75,6 +77,14 @@ struct ClientHomeView: View {
             }
             .navigationDestination(isPresented: $showsProgress) {
                 ClientProgressView()
+                    .topBarActions()
+            }
+            .navigationDestination(isPresented: $showsPackage) {
+                MyPackageView(
+                    client: client,
+                    approvedAppointments: approvedAppointments,
+                    pendingAppointments: pendingAppointments
+                )
                     .topBarActions()
             }
             .sheet(isPresented: $showGoalSheet, onDismiss: markGoalSeen) {
@@ -576,7 +586,8 @@ struct ApexCompactButtonStyle: ButtonStyle {
 }
 
 #Preview {
-    ClientHomeView(selectedTab: .constant(.home), showsProgress: .constant(false))
+    ClientHomeView(selectedTab: .constant(.home), showsProgress: .constant(false),
+                   showsPackage: .constant(false))
         .environmentObject(AuthManager())
         .environmentObject(ToastManager())
 }

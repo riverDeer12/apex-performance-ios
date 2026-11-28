@@ -18,6 +18,8 @@ struct HomeView: View {
     @State private var selectedTab: AppTab = .appointments
     // Opens progress (body measurements) on the client's home.
     @State private var showsProgress = false
+    // The client's package, opened by a package reminder.
+    @State private var showsPackage = false
     @State private var hasSelectedFirstTab = false
     @State private var showsChat = false
     // Cooperation rules the client has to accept before using the app.
@@ -87,7 +89,8 @@ struct HomeView: View {
 
         TabView(selection: tabBarSelection) {
             if availableTabs.contains(.home) {
-                ClientHomeView(selectedTab: programmaticSelection, showsProgress: $showsProgress)
+                ClientHomeView(selectedTab: programmaticSelection, showsProgress: $showsProgress,
+                               showsPackage: $showsPackage)
                     .tabRoot(.home, roots: tabRoots, resets: tabResets)
                     .tabItem {
                         Label("tab_home", systemImage: "house")
@@ -228,7 +231,10 @@ struct HomeView: View {
             selectedTab
         } set: { tab in
             if tab != selectedTab, tabRoots.isShowingPushedScreen(tab) {
-                if tab == .home { showsProgress = false }
+                if tab == .home {
+                    showsProgress = false
+                    showsPackage = false
+                }
                 tabRoots.reset(tab)
                 tabResets[tab, default: 0] += 1
             }
@@ -276,9 +282,19 @@ struct HomeView: View {
             // coaches through their clients list.
             if isClient {
                 tab = .home
+                showsPackage = false
                 showsProgress = true
             } else {
                 tab = .clients
+            }
+        case .package:
+            // Only clients have a package, others open their first tab.
+            if isClient && availableTabs.contains(.home) {
+                tab = .home
+                showsProgress = false
+                showsPackage = true
+            } else {
+                tab = availableTabs.first ?? .profile
             }
         case .home where !availableTabs.contains(.home):
             // Staff have no home: their first tab.
