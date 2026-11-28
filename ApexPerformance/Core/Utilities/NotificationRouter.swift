@@ -15,6 +15,8 @@ enum AppTab: Hashable {
     case trainings
     case chat
     case profile
+    // Not a tab: the client's package, opened on home.
+    case package
 }
 
 // Holds the tab a tapped push notification points to until HomeView is on
@@ -87,6 +89,9 @@ final class NotificationRouter: ObservableObject {
             pendingTab = .home
         case "monthly_review_reminder":
             pendingTab = .clients
+        // "Paket uskoro istječe" / "Paket je istekao": the client's package.
+        case "package_reminder":
+            pendingTab = .package
         default:
             #if DEBUG
             print("⚠️ Unknown notification type: \(notificationType)")
