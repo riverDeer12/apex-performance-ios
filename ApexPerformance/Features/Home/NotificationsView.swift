@@ -25,6 +25,7 @@ struct AppNotification: Identifiable, Decodable, Hashable {
         case "client_goal": "scope"
         case "monthly_review", "monthly_review_reminder": "doc.text"
         case "training": "dumbbell"
+        case "package_reminder": "shippingbox"
         default: "bell"
         }
     }
