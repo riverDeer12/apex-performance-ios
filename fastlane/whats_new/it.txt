@@ -1,3 +1,2 @@
-• La Live Activity dell'allenamento ora resta sulla schermata di blocco anche quando il telefono viene bloccato durante l'allenamento, e se scompare torna appena apri l'app.
-• Se le Live Activity sono disattivate per Apex, il modulo dell'allenamento mostra come attivarle.
+• Il promemoria che il tuo pacchetto sta per finire (1 allenamento rimasto o nessuno) ora arriva anche come notifica sul telefono, e toccandola si apre Il mio pacchetto.
 • Piccoli miglioramenti e correzioni.
