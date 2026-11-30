@@ -1,3 +1,2 @@
-• The training's Live Activity now stays on the lock screen when the phone is locked during a training, and if it disappears it comes back as soon as you open the app.
-• If Live Activities are turned off for Apex, the training form shows how to turn them on.
+• The reminder that your package is running out (1 training left or none) now also arrives as a notification on your phone, and tapping it opens My package.
 • Minor improvements and fixes.

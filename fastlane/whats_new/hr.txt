@@ -1,3 +1,2 @@
-• Live Activity treninga sada ostaje na zaključanom zaslonu i kad se mobitel zaključa tijekom treninga, a ako nestane, sam se vrati čim otvoriš aplikaciju.
-• Ako je Live Activity isključen za Apex, obrazac treninga pokaže kako ga uključiti.
+• Podsjetnik da ti paket istječe (ostao 1 trening ili nijedan) sada stiže i kao obavijest na mobitel, a dodir na nju otvara Moj paket.
 • Manja poboljšanja i ispravci.

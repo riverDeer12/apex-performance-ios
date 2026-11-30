@@ -1,3 +1,2 @@
-• Die Live-Aktivität des Trainings bleibt jetzt auf dem Sperrbildschirm, auch wenn das Handy während des Trainings gesperrt wird, und kommt zurück, sobald du die App öffnest.
-• Sind Live-Aktivitäten für Apex ausgeschaltet, zeigt das Trainingsformular, wie man sie einschaltet.
+• Die Erinnerung, dass dein Paket zu Ende geht (1 Training übrig oder keins), kommt jetzt auch als Mitteilung aufs Handy, und ein Tippen öffnet Mein Paket.
 • Kleinere Verbesserungen und Fehlerbehebungen.
