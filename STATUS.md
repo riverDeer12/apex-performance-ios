@@ -5,19 +5,19 @@
 - **Projekt:** Apex Performance – iOS
 - **Klijent:** Apex Performance (fitness studio)
 - **Status:** Aktivan
-- **Verzija:** 1.17
-- **Zadnje ažurirano:** 2026-11-28
+- **Verzija:** 1.18
+- **Zadnje ažurirano:** 2026-11-30
 
 ## Zadnje isporučeno
+- 2026-11-30 Store build 1.18: podsjetnik za paket i kao obavijest na mobitel (otvara Moj paket)
 - 2026-11-28 Podsjetnik da paket istječe stiže i kao notifikacija; dodir otvara Moj paket
 - 2026-11-24 Dnevni workflow „Store status”: stanje u App Storeu i TestFlightu zapisuje u store-status.json (grana store-status) za dashboard
 - 2026-11-20 Store build 1.17: Live Activity ostaje kod zaključavanja mobitela i sam se vraća
 - 2026-11-19 Zajednički trening više klijenata u isto vrijeme (otvaranje i uređivanje kao jedna sesija)
 - 2026-11-19 Chat i obavijesti na svakom tabu, YouTube preko cijelog ekrana
-- 2026-11-19 What's New za 1.16
 
 ## Čeka
-- iOS 1.17 poslati na review (na vlasniku).
+- iOS 1.18 poslati na review (na vlasniku).
 - Android 1.45 na zatvorenom testiranju; za produkciju treba dovoljno testera (na vlasniku).
 - Rotirati Google API ključ za slanje mailova (GitHub secret scanning). Rok 2026-11-21 je prošao, zadatak je još otvoren u Todoistu.
 
