@@ -6,7 +6,7 @@
 - **Klijent:** Apex Performance (fitness studio)
 - **Status:** Aktivan
 - **Verzija:** 1.18
-- **Zadnje ažurirano:** 2026-11-30
+- **Zadnje ažurirano:** 2026-12-01
 
 ## Zadnje isporučeno
 - 2026-11-30 Store build 1.18: podsjetnik za paket i kao obavijest na mobitel (otvara Moj paket)
@@ -17,7 +17,7 @@
 - 2026-11-19 Chat i obavijesti na svakom tabu, YouTube preko cijelog ekrana
 
 ## Čeka
-- iOS 1.18 poslati na review (na vlasniku).
+- iOS 1.18 na reviewu kod Applea (poslano 2026-12-01).
 - Android 1.46 na zatvorenom testiranju; za produkciju treba dovoljno testera (na vlasniku).
 - Rotirati Google API ključ za slanje mailova (GitHub secret scanning). Rok 2026-11-21 je prošao, zadatak je još otvoren u Todoistu.
 
