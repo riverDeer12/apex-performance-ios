@@ -8,25 +8,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apex liest deine Herzfrequenz während der Trainings mit deinem Coach sowie Schlaf, Schritte, verbrannte Kalorien und Ruhepuls für deinen Tagesüberblick. An deinen Coach werden nur die niedrigste, höchste und durchschnittliche Herzfrequenz während der Trainings gesendet; den Tagesüberblick siehst nur du."
+            "value" : "Apex liest deine Herzfrequenz während der Trainings mit deinem Coach, Workouts, die andere Apps (z. B. Garmin Connect, Strava) in Health speichern, sowie Schlaf, Schritte, verbrannte Kalorien und Ruhepuls für deinen Tagesüberblick. An deinen Coach werden die Herzfrequenz während der Trainings (niedrigste, höchste, durchschnittliche) und eine Zusammenfassung deiner Workouts (Art, Zeit, Dauer, Distanz, Kalorien, Herzfrequenz) gesendet; den Tagesüberblick siehst nur du."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apex reads your heart rate during trainings with your coach, and your sleep, steps, burned calories and resting heart rate for your daily overview. Only the lowest, highest and average heart rate during trainings are sent to your coach; the daily overview is shown only to you."
+            "value" : "Apex reads your heart rate during trainings with your coach, workouts other apps (e.g. Garmin Connect, Strava) write to Health, and your sleep, steps, burned calories and resting heart rate for your daily overview. Your heart rate during trainings (lowest, highest, average) and a summary of your workouts (type, time, duration, distance, calories, heart rate) are sent to your coach; the daily overview is shown only to you."
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apex čita tvoj puls za vrijeme treninga s trenerom te san, korake, potrošene kalorije i puls u mirovanju za tvoj dnevni pregled. Treneru se šalju samo najniži, najviši i prosječni puls za vrijeme treninga; dnevni pregled vidiš samo ti."
+            "value" : "Apex čita tvoj puls za vrijeme treninga s trenerom, treninge koje druge aplikacije (npr. Garmin Connect, Strava) zapišu u Zdravlje te san, korake, potrošene kalorije i puls u mirovanju za tvoj dnevni pregled. Treneru se šalju puls za vrijeme treninga (najniži, najviši, prosječni) i sažetak tvojih treninga (vrsta, vrijeme, trajanje, udaljenost, kalorije, puls); dnevni pregled vidiš samo ti."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apex legge la tua frequenza cardiaca durante gli allenamenti con il coach e sonno, passi, calorie bruciate e frequenza a riposo per la tua panoramica giornaliera. Al coach vengono inviate solo la frequenza minima, massima e media durante gli allenamenti; la panoramica giornaliera è visibile solo a te."
+            "value" : "Apex legge la tua frequenza cardiaca durante gli allenamenti con il coach, gli allenamenti che altre app (ad es. Garmin Connect, Strava) registrano in Salute e sonno, passi, calorie bruciate e frequenza a riposo per la tua panoramica giornaliera. Al coach vengono inviati la frequenza durante gli allenamenti (minima, massima, media) e un riepilogo dei tuoi allenamenti (tipo, orario, durata, distanza, calorie, frequenza cardiaca); la panoramica giornaliera è visibile solo a te."
           }
         }
       }
@@ -38,25 +38,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apex schreibt keine Daten in Apple Health, sondern liest nur deine Herzfrequenz während der Trainings mit deinem Coach."
+            "value" : "Apex schreibt keine Daten in Apple Health, sondern liest sie nur."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apex doesn't write to Apple Health, it only reads your heart rate during trainings with your coach."
+            "value" : "Apex doesn't write to Apple Health, it only reads from it."
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apex ne zapisuje podatke u Apple Health, samo čita tvoj puls za vrijeme treninga s trenerom."
+            "value" : "Apex ne zapisuje podatke u Apple Health, samo ih čita."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apex non scrive dati in Apple Salute, legge solo la tua frequenza cardiaca durante gli allenamenti con il coach."
+            "value" : "Apex non scrive dati in Apple Salute, li legge soltanto."
           }
         }
       }

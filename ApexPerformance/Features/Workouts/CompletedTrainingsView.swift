@@ -16,6 +16,34 @@ struct CompletedTrainingsView: View {
     // Training a tapped push opens.
     @State private var openedTraining: Training?
     @State private var showsOpenedTraining = false
+    // Workouts from other devices (Garmin Connect, Apple Watch...) via Apple Health.
+    @State private var activities: [ExternalActivity] = []
+    @State private var filter: TrainingsFilter = .all
+    @State private var selectedActivity: ExternalActivity?
+
+    enum TrainingsFilter: Hashable {
+        case all, apex, other
+    }
+
+    /// A training or an activity from another device, mixed by date in "All".
+    enum Entry: Identifiable {
+        case training(Training)
+        case activity(ExternalActivity)
+
+        var id: String {
+            switch self {
+            case .training(let training): "training-\(training.id)"
+            case .activity(let activity): "activity-\(activity.id)"
+            }
+        }
+
+        var date: Date {
+            switch self {
+            case .training(let training): training.date
+            case .activity(let activity): activity.startedAt
+            }
+        }
+    }
 
     @EnvironmentObject private var toastManager: ToastManager
     @ObservedObject private var notificationRouter = NotificationRouter.shared
@@ -26,6 +54,19 @@ struct CompletedTrainingsView: View {
         return trainings.filter { training in
             training.name.localizedStandardContains(query)
                 || training.exercises.contains { $0.workoutName.allValues.contains { $0.localizedStandardContains(query) } }
+        }
+    }
+
+    /// The filter is there on an iPhone (Apple Health) or once there are activities.
+    private var showsFilter: Bool {
+        AppleHealth.isAvailable || !activities.isEmpty
+    }
+
+    private var filteredActivities: [ExternalActivity] {
+        let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !query.isEmpty else { return activities }
+        return activities.filter {
+            $0.typeName.localizedStandardContains(query) || $0.sourceName.localizedStandardContains(query)
         }
     }
 
@@ -40,16 +81,52 @@ struct CompletedTrainingsView: View {
                     searchField
                         .padding(.horizontal, 20)
 
-                    if filteredTrainings.isEmpty, !isLoading {
-                        CardView {
-                            EmptyStateView(systemImage: searchText.isEmpty ? "dumbbell" : "magnifyingglass",
-                                           message: searchText.isEmpty ? "no_client_trainings" : "no_trainings_found")
+                    if showsFilter {
+                        Picker(selection: $filter) {
+                            Text("trainings_filter_all").tag(TrainingsFilter.all)
+                            Text(verbatim: "Apex").tag(TrainingsFilter.apex)
+                            Text("trainings_filter_other").tag(TrainingsFilter.other)
+                        } label: {
+                            Text("trainings_filter")
                         }
+                        .pickerStyle(.segmented)
                         .padding(.horizontal, 20)
-                    } else {
-                        // Planned trainings are for the coach; started ones are in progress.
-                        trainingsSection(title: "trainings_in_progress", trainings: inProgressTrainings)
-                        trainingsSection(title: "completed_trainings", trainings: completedTrainings)
+                        .accessibilityIdentifier("trainings-filter")
+                    }
+
+                    switch filter {
+                    case .all:
+                        if filteredTrainings.isEmpty, filteredActivities.isEmpty, !isLoading {
+                            emptyTrainings
+                        } else {
+                            trainingsSection(title: "trainings_in_progress", trainings: inProgressTrainings)
+                            entriesSection(title: "completed_trainings", entries: completedEntries)
+                        }
+                    case .apex:
+                        if filteredTrainings.isEmpty, !isLoading {
+                            emptyTrainings
+                        } else {
+                            // Planned trainings are for the coach; started ones are in progress.
+                            trainingsSection(title: "trainings_in_progress", trainings: inProgressTrainings)
+                            trainingsSection(title: "completed_trainings", trainings: completedTrainings)
+                        }
+                    case .other:
+                        ConnectActivitiesButton { Task { await load() } }
+                            .padding(.horizontal, 20)
+                        if filteredActivities.isEmpty, !isLoading {
+                            CardView {
+                                EmptyStateView(systemImage: searchText.isEmpty ? "applewatch" : "magnifyingglass",
+                                               message: searchText.isEmpty ? "external_activities_empty" : "no_trainings_found")
+                            }
+                            .padding(.horizontal, 20)
+                        } else {
+                            if searchText.isEmpty {
+                                ExternalActivitiesMonthCard(activities: activities)
+                                    .padding(.horizontal, 20)
+                            }
+                            entriesSection(title: "external_activities_title",
+                                           entries: filteredActivities.map(Entry.activity))
+                        }
                     }
                 }
                 .padding(.bottom, 24)
@@ -71,6 +148,11 @@ struct CompletedTrainingsView: View {
             }
             .onChange(of: notificationRouter.pendingTrainingId) {
                 Task { await openPendingTraining() }
+            }
+            .sheet(item: $selectedActivity) { activity in
+                ExternalActivityDetailSheet(activity: activity, canDelete: true) { id in
+                    activities.removeAll { $0.id == id }
+                }
             }
             .navigationDestination(isPresented: $showsOpenedTraining) {
                 if let openedTraining {
@@ -108,6 +190,56 @@ struct CompletedTrainingsView: View {
 
     private var inProgressTrainings: [Training] {
         filteredTrainings.filter(\.isInProgress)
+    }
+
+    private var emptyTrainings: some View {
+        CardView {
+            EmptyStateView(systemImage: searchText.isEmpty ? "dumbbell" : "magnifyingglass",
+                           message: searchText.isEmpty ? "no_client_trainings" : "no_trainings_found")
+        }
+        .padding(.horizontal, 20)
+    }
+
+    /// Completed trainings and activities from other devices, newest first.
+    private var completedEntries: [Entry] {
+        (completedTrainings.map(Entry.training) + filteredActivities.map(Entry.activity))
+            .sorted { $0.date > $1.date }
+    }
+
+    @ViewBuilder
+    private func entriesSection(title: LocalizedStringKey, entries: [Entry]) -> some View {
+        if !entries.isEmpty {
+            VStack(alignment: .leading, spacing: 10) {
+                Text(title)
+                    .apexLabel()
+
+                LazyVStack(spacing: 12) {
+                    ShowMoreForEach(items: entries) { entry in
+                        switch entry {
+                        case .training(let training):
+                            NavigationLink {
+                                TrainingDetailView(training: training, heroImageURL: imageURL(for: training),
+                                                   history: trainings)
+                                    .topBarActions()
+                            } label: {
+                                TrainingCardView(training: training, imageURL: imageURL(for: training))
+                            }
+                            .buttonStyle(.apexPlain)
+                            .accessibilityIdentifier("training-row")
+                        case .activity(let activity):
+                            Button {
+                                selectedActivity = activity
+                            } label: {
+                                ExternalActivityCardView(activity: activity)
+                            }
+                            .buttonStyle(.apexPlain)
+                            .accessibilityIdentifier("external-activity-row")
+                        }
+                    }
+                }
+            }
+            .padding(.horizontal, 20)
+        }
     }
 
     @ViewBuilder
@@ -177,6 +309,11 @@ struct CompletedTrainingsView: View {
             trainings = try await Training.loadStartedOrCompleted()
             // Heart rate of trainings the coach marked, once the client connected Apple Health.
             trainings = await AppleHealth.sendMissing(in: trainings)
+            // New workouts from other apps, then the client's activities with them.
+            await AppleHealth.syncWorkouts(trainings: trainings)
+            if let loaded = try? await ExternalActivity.load() {
+                activities = loaded
+            }
         } catch let error where error.isCancellation {
             return
         } catch {

@@ -536,6 +536,24 @@ struct ClientDetailsView: View {
                     .accessibilityLabel(Text("new_training"))
                 }
                 
+                // What the client did outside the studio (Garmin Connect, Apple Watch...), read-only.
+                NavigationLink {
+                    ExternalActivitiesListView(clientId: client.id, clientName: client.fullName)
+                        .topBarActions()
+                } label: {
+                    SettingsRowView(
+                        icon: "applewatch",
+                        iconTint: Color.apexAccent,
+                        title: Text("external_activities_title"),
+                        subtitle: nil,
+                        showChevron: true
+                    )
+                }
+                .buttonStyle(.apexPlain)
+                .accessibilityIdentifier("client-external-activities")
+
+                Divider().padding(.leading, 52)
+
                 if trainings.isEmpty {
                     Text("no_trainings")
                         .foregroundStyle(.secondary)
@@ -544,7 +562,8 @@ struct ClientDetailsView: View {
                 } else {
                     if trainings.contains(where: \.isCompleted) {
                         NavigationLink {
-                            ClientTrainingProgressView(clientName: client.fullName, trainings: trainings)
+                            ClientTrainingProgressView(clientName: client.fullName, trainings: trainings,
+                                                       clientId: client.id)
                                 .topBarActions()
                         } label: {
                             SettingsRowView(

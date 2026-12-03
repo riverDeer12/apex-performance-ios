@@ -5,9 +5,9 @@
 	<key>API_URL</key>
 	<string>${API_URL}</string>
 	<key>NSHealthShareUsageDescription</key>
-	<string>Apex čita tvoj puls za vrijeme treninga s trenerom te san, korake, potrošene kalorije i puls u mirovanju za tvoj dnevni pregled. Treneru se šalju samo najniži, najviši i prosječni puls za vrijeme treninga; dnevni pregled vidiš samo ti.</string>
+	<string>Apex čita tvoj puls za vrijeme treninga s trenerom, treninge koje druge aplikacije (npr. Garmin Connect, Strava) zapišu u Zdravlje te san, korake, potrošene kalorije i puls u mirovanju za tvoj dnevni pregled. Treneru se šalju puls za vrijeme treninga (najniži, najviši, prosječni) i sažetak tvojih treninga (vrsta, vrijeme, trajanje, udaljenost, kalorije, puls); dnevni pregled vidiš samo ti.</string>
 	<key>NSHealthUpdateUsageDescription</key>
-	<string>Apex ne zapisuje podatke u Apple Health, samo čita tvoj puls za vrijeme treninga s trenerom.</string>
+	<string>Apex ne zapisuje podatke u Apple Health, samo ih čita.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>UILaunchScreen</key>

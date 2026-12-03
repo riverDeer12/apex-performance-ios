@@ -656,9 +656,13 @@ struct ClientTrainingProgressView: View {
     let clientName: String
     // Client's trainings, only completed ones are used.
     let trainings: [Training]
+    // The coach's client; nil for the client's own progress.
+    var clientId: UUID? = nil
 
     @State private var period: ProgressPeriod = .sixMonths
     @State private var workouts: [Workout] = []
+    // Workouts from other devices (Garmin Connect, Apple Watch...).
+    @State private var activities: [ExternalActivity] = []
 
     var body: some View {
         ScrollView {
@@ -675,6 +679,17 @@ struct ClientTrainingProgressView: View {
                     ProgressPeriodMenu(period: $period)
                 }
 
+                if !activities.isEmpty {
+                    NavigationLink {
+                        ExternalActivitiesListView(clientId: clientId, clientName: clientName,
+                                                   canDelete: clientId == nil)
+                            .topBarActions()
+                    } label: {
+                        ExternalActivitiesMonthCard(activities: activities)
+                    }
+                    .buttonStyle(.apexPlain)
+                }
+
                 TrainingProgressView(trainings: trainings, workouts: workouts, period: period)
             }
             .padding(.horizontal, 20)
@@ -683,6 +698,12 @@ struct ClientTrainingProgressView: View {
         }
         .background(Color.apexBackground)
         .navigationBarTitleDisplayMode(.inline)
+        .task {
+            // A card above the charts, the charts work without it.
+            if let loaded = try? await ExternalActivity.load(clientId: clientId) {
+                activities = loaded
+            }
+        }
         .task {
             // Only used for muscle groups, so the charts work without it.
             guard workouts.isEmpty else { return }
