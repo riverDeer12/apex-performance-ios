@@ -1,2 +1,2 @@
-• Die Erinnerung, dass dein Paket zu Ende geht (1 Training übrig oder keins), kommt jetzt auch als Mitteilung aufs Handy, und ein Tippen öffnet Mein Paket.
+• Trainings aus Garmin Connect, Apple Watch, Strava und anderen Apps, die in Health schreiben, erscheinen jetzt unter Trainings, im Fortschritt und bei deinem Coach.
 • Kleinere Verbesserungen und Fehlerbehebungen.

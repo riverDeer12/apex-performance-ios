@@ -1,2 +1,2 @@
-• The reminder that your package is running out (1 training left or none) now also arrives as a notification on your phone, and tapping it opens My package.
+• Workouts from Garmin Connect, Apple Watch, Strava and other apps that write to Health now show in Trainings, in your progress and for your coach.
 • Minor improvements and fixes.
