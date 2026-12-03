@@ -10,7 +10,7 @@ import HealthKit
 /// read between a training's start and end on the client's iPhone. Only the
 /// lowest, highest and average value go to the server.
 enum AppleHealth {
-    private static let store = HKHealthStore()
+    static let store = HKHealthStore()
     private static let heartRateType = HKQuantityType(.heartRate)
     private static let connectedKey = "appleHealthConnected"
     private static let dailyConnectedKey = "appleHealthDailyConnected"
@@ -23,7 +23,7 @@ enum AppleHealth {
     private static let restingHeartRateType = HKQuantityType(.restingHeartRate)
 
     // Trainings older than this aren't read automatically any more.
-    private static let syncedDays = 30
+    static let syncedDays = 30
 
     /// Not on iPad.
     static var isAvailable: Bool {
@@ -37,8 +37,10 @@ enum AppleHealth {
     }
 
     static func connect() async throws {
-        try await store.requestAuthorization(toShare: [], read: [heartRateType])
+        // Workouts from other apps are asked for at the same time (AppleHealthWorkouts).
+        try await store.requestAuthorization(toShare: [], read: workoutReadTypes.union([heartRateType]))
         UserDefaults.standard.set(true, forKey: connectedKey)
+        markWorkoutsConnected()
     }
 
     /// The client allowed reading their day (sleep, steps, energy, resting heart rate) once.
@@ -49,10 +51,11 @@ enum AppleHealth {
     static func connectDaily() async throws {
         try await store.requestAuthorization(
             toShare: [],
-            read: [heartRateType, sleepType, stepsType, activeEnergyType, restingHeartRateType]
+            read: workoutReadTypes.union([heartRateType, sleepType, stepsType, activeEnergyType, restingHeartRateType])
         )
         UserDefaults.standard.set(true, forKey: dailyConnectedKey)
         UserDefaults.standard.set(true, forKey: connectedKey)
+        markWorkoutsConnected()
     }
 
     /// Sleep last night, steps and active energy today, latest resting heart rate.

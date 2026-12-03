@@ -35,6 +35,10 @@ struct ContentView: View {
             if authManager.isAuthenticated && TrainingLiveActivity.hasActivities {
                 _ = try? await Training.loadAll()
             }
+            // Workouts from other apps in Apple Health (clients only, once allowed).
+            if authManager.isAuthenticated {
+                await AppleHealth.syncWorkouts()
+            }
         }
         // A token can expire while the app is in the background.
         .onChange(of: scenePhase) { _, phase in
@@ -52,6 +56,7 @@ struct ContentView: View {
                         if TrainingLiveActivity.hasActivities {
                             _ = try? await Training.loadAll()
                         }
+                        await AppleHealth.syncWorkouts()
                     }
                 }
             }

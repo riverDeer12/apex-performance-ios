@@ -62,7 +62,7 @@ enum DemoAPI {
     enum Kind: Int {
         case user = 1, coach, client, workout, workoutType, training, exercise, exerciseSet,
              measurement, appointment, timeSlot, status, request, conversation, message,
-             attachment, notification, record, review, fms, template, catalog
+             attachment, notification, record, review, fms, template, catalog, activity
     }
 
     static func id(_ kind: Kind, _ number: Int = 0) -> UUID {
@@ -938,6 +938,44 @@ fileprivate struct Fixtures {
         ]
     }
 
+    /// Ana's workouts from other apps (invented): runs and a ride recorded on
+    /// her watch, read from Apple Health, newest first.
+    var anaExternalActivities: [JSON] {
+        func activity(_ number: Int, _ type: String, app: String, start: Date, minutes: Int,
+                      meters: Double?, kcal: Double?, average: Int?, max: Int?) -> JSON {
+            [
+                "id": DemoAPI.id(.activity, number).uuidString,
+                "clientId": DemoAPI.anaClientId.uuidString,
+                "source": "apple_health",
+                "sourceApp": app,
+                "externalId": "DEMO-\(number)",
+                "activityType": type,
+                "startedAt": iso(start),
+                "endedAt": iso(start.addingTimeInterval(TimeInterval(minutes * 60))),
+                "durationSeconds": minutes * 60,
+                "distanceMeters": null(meters),
+                "activeEnergyKcal": null(kcal),
+                "avgHeartRate": null(average),
+                "maxHeartRate": null(max),
+                "createdAt": iso(start.addingTimeInterval(TimeInterval(minutes * 60 + 600)))
+            ]
+        }
+        return [
+            activity(1, "running", app: "Garmin Connect", start: day(-2, 7), minutes: 46,
+                     meters: 8240, kcal: 512, average: 152, max: 174),
+            activity(2, "walking", app: "Apple Watch", start: day(-4, 12, 30), minutes: 38,
+                     meters: 3150, kcal: 164, average: 104, max: 121),
+            activity(3, "cycling", app: "Strava", start: day(-6, 9), minutes: 92,
+                     meters: 31_400, kcal: 780, average: 138, max: 166),
+            activity(4, "yoga", app: "Apple Watch", start: day(-9, 20), minutes: 30,
+                     meters: nil, kcal: 96, average: 92, max: 110),
+            activity(5, "running", app: "Garmin Connect", start: day(-12, 7), minutes: 41,
+                     meters: 7300, kcal: 455, average: 149, max: 169),
+            activity(6, "hiking", app: "Garmin Connect", start: day(-17, 10), minutes: 165,
+                     meters: 11_800, kcal: 960, average: 118, max: 151)
+        ]
+    }
+
     /// Ana's completed trainings 1...6, about a week apart, 18:00.
     func anaTrainingDate(_ number: Int) -> Date {
         let daysAgo = [36, 29, 22, 15, 8, 1]
@@ -1710,6 +1748,17 @@ fileprivate struct Fixtures {
             // Clients only get completed trainings.
             return .json(isCoach ? anaTrainings + otherTrainings : anaTrainings.filter { $0["isCompleted"] as? Bool == true })
         }
+        // Workouts from other apps: Ana's, for her and for the coach asking for her.
+        if route("GET", "external-activities") != nil {
+            return .json(asksForAna ? anaExternalActivities : [JSON]())
+        }
+        if route("PUT", "external-activities") != nil {
+            let sent = (input["activities"] as? [Any])?.count ?? 0
+            return .json(["created": sent, "updated": 0])
+        }
+        if let ids = route("DELETE", "external-activities/*") {
+            return .json(["id": ids[0]])
+        }
         if route("GET", "training-templates") != nil {
             return .json(templates)
         }
@@ -2013,6 +2062,9 @@ extension DemoAPI {
             check([PersonalRecord].self, "personal-records", as: .client),
             check([MeasurementResponse].self, "body-measurements", as: .client),
             check([Training].self, "trainings", as: .client),
+            check([ExternalActivity].self, "external-activities", as: .client),
+            check(SaveExternalActivitiesResponse.self, "external-activities", method: "PUT", as: .client,
+                  body: jsonBody(["activities": [[String: Any]]()])),
             check([Workout].self, "workouts", as: .client),
             check(Workout.self, "workouts/\(bench.uuidString)", as: .client),
             check([FunctionalMovementScreen].self, "functional-movement-screens", as: .client),
@@ -2079,6 +2131,8 @@ extension DemoAPI {
             check(MonthlyReview.self, "monthly-reviews", method: "PUT", as: .coach,
                   body: jsonBody(["client": ana, "year": 2026, "month": 9, "content": "Great month!", "notifyClient": true])),
             check([PersonalRecord].self, "personal-records?clientId=\(ana)", as: .coach),
+            check([ExternalActivity].self, "external-activities?clientId=\(ana)", as: .coach),
+            check([ExternalActivity].self, "external-activities?clientId=\(marko)", as: .coach),
             check([FunctionalMovementScreen].self, "functional-movement-screens", as: .coach),
             check(StatusResponse.self, "body-measurements", method: "POST", as: .coach, body: jsonBody(["client": ana])),
             check([ChatConversation].self, "chat/conversations", as: .coach),
