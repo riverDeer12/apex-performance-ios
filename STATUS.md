@@ -17,7 +17,7 @@
 - 2026-11-20 Store build 1.17: Live Activity ostaje kod zaključavanja mobitela i sam se vraća
 
 ## Čeka
-- iOS 1.19 poslati na review (na vlasniku).
+- iOS 1.19 na reviewu kod Applea (poslano 2026-12-03).
 - Prije sljedećeg store builda: u App Store Connectu (App Privacy) dodati Health i Fitness podatke koji se šalju na server (na vlasniku).
 - Backend za aktivnosti s drugih uređaja i pravila privatnosti na webu čekaju puštanje u produkciju (na vlasniku).
 - Android 1.46 na zatvorenom testiranju; za produkciju treba dovoljno testera (na vlasniku).
