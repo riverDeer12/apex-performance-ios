@@ -7,6 +7,12 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		9DA9F4A65E15B00513962CDC /* TrainingFormatTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75E0E26712E352B47E13456A /* TrainingFormatTests.swift */; };
+		73ECDCB7AD892163146F58C2 /* TrainingRecordsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43AC5BB8696FD716C19D89BA /* TrainingRecordsTests.swift */; };
+		D45B97CB190E68A7E23A8CF6 /* TrainingDraftTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D42B3A5A7E86D9DFC2504EF /* TrainingDraftTests.swift */; };
+		FED9648BE984227207F8B011 /* ModelRulesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAEE618FF3EE0B89B5E275D1 /* ModelRulesTests.swift */; };
+		10879F20AEFEAD87C75D7D60 /* AppLogicTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D84E0E4432BD9862E7AC8B1 /* AppLogicTests.swift */; };
+		5D9716D678322B1DF06546C4 /* LocalizationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1058DD0311EAD315BB6EB93 /* LocalizationTests.swift */; };
 		6AE9BF7D5EDF84832F5DB01E /* Training.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9528CC0606AD130480F1107B /* Training.swift */; };
 		6F49F346C9122A0DF117C8ED /* ExternalActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0555D0B86489D1B7EE7FE17C /* ExternalActivity.swift */; };
 		D9932689967D24D99F8951A8 /* TrainingTemplate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 994547E6AED188E1535B5C1D /* TrainingTemplate.swift */; };
@@ -203,6 +209,12 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		75E0E26712E352B47E13456A /* TrainingFormatTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrainingFormatTests.swift; sourceTree = "<group>"; };
+		43AC5BB8696FD716C19D89BA /* TrainingRecordsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrainingRecordsTests.swift; sourceTree = "<group>"; };
+		4D42B3A5A7E86D9DFC2504EF /* TrainingDraftTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrainingDraftTests.swift; sourceTree = "<group>"; };
+		AAEE618FF3EE0B89B5E275D1 /* ModelRulesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelRulesTests.swift; sourceTree = "<group>"; };
+		9D84E0E4432BD9862E7AC8B1 /* AppLogicTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLogicTests.swift; sourceTree = "<group>"; };
+		B1058DD0311EAD315BB6EB93 /* LocalizationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalizationTests.swift; sourceTree = "<group>"; };
 		9528CC0606AD130480F1107B /* Training.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Training.swift; sourceTree = "<group>"; };
 		0555D0B86489D1B7EE7FE17C /* ExternalActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExternalActivity.swift; sourceTree = "<group>"; };
 		994547E6AED188E1535B5C1D /* TrainingTemplate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrainingTemplate.swift; sourceTree = "<group>"; };
@@ -749,6 +761,12 @@
 				54E70B12464A70238E51E6D2 /* TrainingSessionTests.swift */,
 				2C136714273E1047662EA223 /* ExternalActivityTests.swift */,
 				1FA9F61156DF308735041A99 /* LiveActivityLogicTests.swift */,
+				75E0E26712E352B47E13456A /* TrainingFormatTests.swift */,
+				43AC5BB8696FD716C19D89BA /* TrainingRecordsTests.swift */,
+				4D42B3A5A7E86D9DFC2504EF /* TrainingDraftTests.swift */,
+				AAEE618FF3EE0B89B5E275D1 /* ModelRulesTests.swift */,
+				9D84E0E4432BD9862E7AC8B1 /* AppLogicTests.swift */,
+				B1058DD0311EAD315BB6EB93 /* LocalizationTests.swift */,
 			);
 			path = ApexPerformanceTests;
 			sourceTree = "<group>";
@@ -1101,6 +1119,12 @@
 				8C0D9A1574174E95EA40C065 /* TrainingSessionTests.swift in Sources */,
 				CEA2C6318E4ADDB340BB927A /* ExternalActivityTests.swift in Sources */,
 				157B7CDC4FCA549FFBCFA1FD /* LiveActivityLogicTests.swift in Sources */,
+				9DA9F4A65E15B00513962CDC /* TrainingFormatTests.swift in Sources */,
+				73ECDCB7AD892163146F58C2 /* TrainingRecordsTests.swift in Sources */,
+				D45B97CB190E68A7E23A8CF6 /* TrainingDraftTests.swift in Sources */,
+				FED9648BE984227207F8B011 /* ModelRulesTests.swift in Sources */,
+				10879F20AEFEAD87C75D7D60 /* AppLogicTests.swift in Sources */,
+				5D9716D678322B1DF06546C4 /* LocalizationTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
