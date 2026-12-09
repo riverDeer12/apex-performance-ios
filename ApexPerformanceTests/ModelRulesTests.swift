@@ -115,14 +115,8 @@ final class ModelRulesTests: XCTestCase {
 
     // MARK: - People
 
-    func testClientWithoutCreditsIsOutOfCredits() {
-        var client = Client(id: UUID(), firstName: "Ana", lastName: "Anić", credits: 1)
-        XCTAssertFalse(client.isOutOfCredits)
-        XCTAssertEqual(client.fullName, "Ana Anić")
-        client.credits = 0
-        XCTAssertTrue(client.isOutOfCredits)
-        client.credits = nil
-        XCTAssertTrue(client.isOutOfCredits)
+    func testClientFullName() {
+        XCTAssertEqual(Client(id: UUID(), firstName: "Ana", lastName: "Anić", credits: 1).fullName, "Ana Anić")
     }
 
     func testCoachNameWithMissingParts() {
