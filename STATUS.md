@@ -6,15 +6,15 @@
 - **Klijent:** Apex Performance (fitness studio)
 - **Status:** Aktivan
 - **Verzija:** 1.19
-- **Zadnje ažurirano:** 2026-12-03
+- **Zadnje ažurirano:** 2026-12-09
 
 ## Zadnje isporučeno
+- 2026-12-09 Hrvatski tekstovi: ispravljeni tipfeleri, svuda „ti” umjesto „Vi”; poruka za previše pokušaja (1500)
 - 2026-12-03 Store build 1.19: aktivnosti s drugih uređaja (Garmin, Apple Watch, Strava) iz Zdravlja
 - 2026-12-03 Aktivnosti s drugih uređaja (Garmin Connect, Apple Watch, Strava…) iz Apple Healtha u Treninzima, napretku i kod trenera
 - 2026-11-30 Store build 1.18: podsjetnik za paket i kao obavijest na mobitel (otvara Moj paket)
 - 2026-11-28 Podsjetnik da paket istječe stiže i kao notifikacija; dodir otvara Moj paket
 - 2026-11-24 Dnevni workflow „Store status”: stanje u App Storeu i TestFlightu zapisuje u store-status.json (grana store-status) za dashboard
-- 2026-11-20 Store build 1.17: Live Activity ostaje kod zaključavanja mobitela i sam se vraća
 
 ## Čeka
 - iOS 1.19 na reviewu kod Applea (poslano 2026-12-03).
