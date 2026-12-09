@@ -100,15 +100,15 @@ Ispod su **Nadolazeći termini** (i oni **Na čekanju**) te gumb **Rezerviraj te
 ### Rezervacija termina
 
 1. **Termini** › **Rezerviraj termin** (ili isti gumb na **Početna**).
-2. Odaberite dan (**Odaberite dan**). Termini se rezerviraju najranije za sutra.
-3. Odaberite trenera (**Odaberite trenera**) ako ih imate više.
+2. Odaberite dan (**Odaberi dan**). Termini se rezerviraju najranije za sutra.
+3. Odaberite trenera (**Odaberi trenera**) ako ih imate više.
 4. Odaberite vrijeme među ponuđenima (**Vrijeme termina**). Ako nema slobodnih, piše **Nema slobodnih termina za odabrani dan.**
-5. Odaberite vrstu termina (**Odaberite vrstu termina**).
+5. Odaberite vrstu termina (**Odaberi vrstu termina**).
 6. Dodirnite **Potvrdi rezervaciju**.
 
 Rezervacija čeka potvrdu trenera i vidi se pod **Čeka potvrdu trenera**. Kad je trener potvrdi, termin prelazi u **Trenutni termini** i stiže obavijest.
 
-**Pridruživanje zauzetom terminu**: vrijeme koje je već zauzeto prikazuje imena klijenata u njemu. Odaberite ga i dodirnite **Pridruži se terminu** – trener dobiva zahtjev za pridruživanje. Termin u kojem već jeste označen je **Već ste u terminu** i ne može se ponovno odabrati.
+**Pridruživanje zauzetom terminu**: vrijeme koje je već zauzeto prikazuje imena klijenata u njemu. Odaberite ga i dodirnite **Pridruži se terminu** – trener dobiva zahtjev za pridruživanje. Termin u kojem već jeste označen je **Već si u terminu** i ne može se ponovno odabrati.
 
 ### Moji termini i otkazivanje
 
@@ -189,12 +189,12 @@ Na vrhu odaberite **Danas** ili **Kalendar**.
 
 Ikona zahtjeva na vrhu otvara **Zahtjevi termina**. Dodir na zahtjev otvara **Detalji zahtjeva** (**Pošiljatelj**, **Vrsta zahtjeva**, **Komentar**, **Termin**) s **Prihvati izmjenu** i **Odbij izmjenu**.
 
-**Raspored za sljedeći tjedan** (samo trener): ikona na vrhu ekrana **Termini** (**Generiraj raspored za slijedeći tjedan.**) stvara termine sljedećeg tjedna prema stalnom rasporedu (**Generiranje novih termina…**, zatim **Termini su uspješno generirani.**).
+**Raspored za sljedeći tjedan** (samo trener): ikona na vrhu ekrana **Termini** (**Generiraj raspored za sljedeći tjedan.**) stvara termine sljedećeg tjedna prema stalnom rasporedu (**Generiranje novih termina…**, zatim **Termini su uspješno generirani.**).
 
 **Novi termin**:
 
 1. **Termini** › **Novi termin**.
-2. Odaberite dan, trenera, **Vrijeme termina**, vrstu termina i klijente (**Odaberite klijente**).
+2. Odaberite dan, trenera, **Vrijeme termina**, vrstu termina i klijente (**Odaberi klijente**).
 3. **Potvrdi rezervaciju**. Ako je vrijeme već zauzeto, gumb glasi **Dodaj u postojeći termin** i klijenti se dodaju u taj termin.
 
 **Otkazivanje**: detalji termina › **Otkaži termin** › potvrdite. Radnju nije moguće poništiti.
@@ -283,7 +283,7 @@ Gumb **Poruke** › **Novi razgovor** › **Odaberi klijenta**, ili **Poruke** u
 Administrator (i ostalo osoblje koje nije trener) ima iste kartice kao trener: **Termini**, **Treninzi**, **Vježbe**, **Klijenti**, **Profil**, i iste radnje (odobravanje zahtjeva, treninzi, predlošci, vježbe, klijenti). Razlike u aplikaciji:
 
 - vidi klijente i treninge svih trenera (popis određuje poslužitelj);
-- pri dodavanju klijenta odabire trenera (**Odaberite trenera**);
+- pri dodavanju klijenta odabire trenera (**Odaberi trenera**);
 - nema gumb za **Poruke** – dopisivanje je samo između trenera i klijenata; prijave razgovora stižu administratoru e-mailom.
 - nema gumb za generiranje rasporeda za sljedeći tjedan (to radi trener);
 
@@ -300,12 +300,12 @@ Koje kartice administrator vidi ovisi o dozvolama računa (npr. bez dozvole za t
 | Stavka | Što radi |
 |---|---|
 | **Uredi profil** | ime, prezime, mobitel, e-mail; **Dodaj profilnu sliku** / **Promijeni profilnu sliku** / **Ukloni profilnu sliku** (slika najviše 2 MB) |
-| **Promjeni korisničko ime** | **Novo korisničko ime** |
-| **Promjeni lozinku** | **Nova lozinka** i **Potvrdi lozinku** |
+| **Promijeni korisničko ime** | **Novo korisničko ime** |
+| **Promijeni lozinku** | **Nova lozinka** i **Potvrdi lozinku** |
 | **Pravila suradnje** | prihvaćena verzija (klijenti) |
 | **Izgled** | **Sustav**, **Svijetli**, **Tamni** |
 | **Jezik** | jezik aplikacije |
-| **Odjava** | nakon potvrde (**Želite li se odjaviti?**) |
+| **Odjava** | nakon potvrde (**Želiš li se odjaviti?**) |
 
 ### Obavijesti
 
