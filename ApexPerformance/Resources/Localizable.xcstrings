@@ -204,7 +204,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nemate ovlaštenje."
+            "value" : "Nemaš ovlaštenje."
           }
         },
         "it" : {
@@ -494,7 +494,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Email već postoji."
+            "value" : "E-mail već postoji."
           }
         },
         "it" : {
@@ -985,7 +985,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Već ste u terminu"
+            "value" : "Već si u terminu"
           }
         },
         "it" : {
@@ -1437,7 +1437,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Želite li odoriti zahtjev?"
+            "value" : "Želiš li odobriti zahtjev?"
           }
         },
         "it" : {
@@ -2038,7 +2038,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Želite li otkazati ovaj termin?"
+            "value" : "Želiš li otkazati ovaj termin?"
           }
         },
         "it" : {
@@ -2066,7 +2066,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unesite razlog otkazivanja termina..."
+            "value" : "Unesi razlog otkazivanja termina…"
           }
         },
         "it" : {
@@ -2295,7 +2295,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Promjeni lozinku"
+            "value" : "Promijeni lozinku"
           }
         },
         "it" : {
@@ -2353,7 +2353,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Promjeni korisničko ime"
+            "value" : "Promijeni korisničko ime"
           }
         },
         "it" : {
@@ -3165,7 +3165,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Napiši poruku..."
+            "value" : "Napiši poruku…"
           }
         },
         "it" : {
@@ -4952,7 +4952,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jeste li sigurni da želite obrisati ovaj predložak?"
+            "value" : "Želiš li obrisati ovaj predložak?"
           }
         },
         "it" : {
@@ -5698,7 +5698,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Email je kopiran."
+            "value" : "E-mail je kopiran."
           }
         },
         "it" : {
@@ -5903,7 +5903,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Greška mreže. Pokušajte ponovno."
+            "value" : "Greška mreže. Pokušaj ponovno."
           }
         },
         "it" : {
@@ -5990,7 +5990,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zahtjev je istekao. Pokušajte ponovno."
+            "value" : "Zahtjev je istekao. Pokušaj ponovno."
           }
         },
         "it" : {
@@ -6682,7 +6682,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Generiraj raspored za slijedeći tjedan."
+            "value" : "Generiraj raspored za sljedeći tjedan."
           }
         },
         "it" : {
@@ -7677,7 +7677,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unesite ispravnu YouTube poveznicu."
+            "value" : "Unesi ispravnu YouTube poveznicu."
           }
         },
         "it" : {
@@ -8421,7 +8421,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Želite li se odjaviti?"
+            "value" : "Želiš li se odjaviti?"
           }
         },
         "it" : {
@@ -9777,7 +9777,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pratite svoj napredak kroz vrijeme"
+            "value" : "Prati svoj napredak kroz vrijeme"
           }
         },
         "it" : {
@@ -9863,7 +9863,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Status zahtjeva koje ste poslali"
+            "value" : "Status tvojih poslanih zahtjeva"
           }
         },
         "it" : {
@@ -10991,7 +10991,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Još nemate predložaka. Kreirajte novi ili spremite postojeći trening kao predložak."
+            "value" : "Još nemaš predložaka. Kreiraj novi ili spremi postojeći trening kao predložak."
           }
         },
         "it" : {
@@ -11800,7 +11800,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lozinka je uspješno izmjenjena"
+            "value" : "Lozinka je uspješno izmijenjena"
           }
         },
         "it" : {
@@ -12977,7 +12977,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Želite li odbiti zahtjev?"
+            "value" : "Želiš li odbiti zahtjev?"
           }
         },
         "it" : {
@@ -14156,7 +14156,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Odaberite vrstu termina"
+            "value" : "Odaberi vrstu termina"
           }
         },
         "it" : {
@@ -14184,7 +14184,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Odaberite klijente"
+            "value" : "Odaberi klijente"
           }
         },
         "it" : {
@@ -14212,7 +14212,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Odaberite trenera"
+            "value" : "Odaberi trenera"
           }
         },
         "it" : {
@@ -14241,7 +14241,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Odaberite dan"
+            "value" : "Odaberi dan"
           }
         },
         "it" : {
@@ -14326,7 +14326,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Odaberite vrijednost"
+            "value" : "Odaberi vrijednost"
           }
         },
         "it" : {
@@ -15678,7 +15678,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ostavite prazno za sličicu s YouTube videa."
+            "value" : "Ostavi prazno za sličicu s YouTube videa."
           }
         },
         "it" : {
@@ -15794,7 +15794,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Setovi bilježe trajanje (npr. plank) umjesto ponavljanja."
+            "value" : "Serije bilježe trajanje (npr. plank) umjesto ponavljanja."
           }
         },
         "it" : {
@@ -16792,7 +16792,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verzija %@ aplikacije Apex Performance dostupna je u App Storeu. Ažurirajte aplikaciju za najnovije mogućnosti i ispravke."
+            "value" : "Verzija %@ aplikacije Apex Performance dostupna je u App Storeu. Ažuriraj aplikaciju za najnovije mogućnosti i ispravke."
           }
         },
         "it" : {
@@ -16995,7 +16995,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Korisničko ime je uspješno izmjenjeno"
+            "value" : "Korisničko ime je uspješno izmijenjeno"
           }
         },
         "it" : {
@@ -17594,7 +17594,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uvoz je pokrenut. Rezultat ćete dobiti e-poštom."
+            "value" : "Uvoz je pokrenut. Rezultat ćeš dobiti e-poštom."
           }
         },
         "it" : {
@@ -17650,7 +17650,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Molimo upišite razlog otkazivanja u nastavku:"
+            "value" : "Upiši razlog otkazivanja u nastavku:"
           }
         },
         "it" : {
@@ -17736,7 +17736,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bit ćete odjavljeni."
+            "value" : "Odjavit ćeš se iz svog računa."
           }
         },
         "it" : {
@@ -20582,6 +20582,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Attività"
+          }
+        }
+      }
+    },
+    "1500" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zu viele Versuche. Warte kurz und versuche es erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Too many attempts. Please wait a moment and try again."
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Previše pokušaja. Pričekaj malo pa pokušaj ponovno."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Troppi tentativi. Attendi un momento e riprova."
           }
         }
       }
