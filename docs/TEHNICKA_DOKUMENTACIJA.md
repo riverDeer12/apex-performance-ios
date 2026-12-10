@@ -303,40 +303,40 @@ xcodebuild test -project ApexPerformance.xcodeproj -scheme ApexPerformance \
   -only-testing:ApexPerformanceTests
 ```
 
-Na CI-ju se `DemoAPITests` pokreću prije svakog snimanja screenshotova; ostali unit testovi nemaju stalni workflow.
+Na CI-ju workflow „Unit tests” (`.github/workflows/unit-tests.yml`) pokreće sve unit testove (`-only-testing:ApexPerformanceTests`) na svakom pull requestu prema `production` i na svakom pushu u `production` (najnoviji iPhone simulator, bez potpisivanja; promjene samo u `docs/` i `.md` ga ne pokreću). `DemoAPITests` se uz to pokreću i prije snimanja screenshotova.
 
 | Datoteka | Pokriva |
 |---|---|
-| `AuthManagerTests`, `JWTDecoderTests` | prijava/odjava, token u Keychainu, dekodiranje JWT-a, uloge i dozvole |
+| `AuthManagerTests`, `JWTDecoderTests` | prijava/odjava, token u Keychainu, dekodiranje JWT-a, uloge i dozvole, poruke neuspjele prijave (pogrešni podaci, previše pokušaja, greška servera) |
 | `DemoAPITests` | demo podaci se dekodiraju u modele aplikacije, demo prijava, paket, rekordi, favoriti |
 | `TrainingSessionTests` | trening više klijenata u istom terminu |
 | `LiveActivityLogicTests` | odluke o Live Activityju |
 | `ExternalActivityTests` | aktivnosti s drugih uređaja |
 | `UserPictureTests` | poveznice profilnih slika |
-| `TrainingFormatTests` | trajanje, udaljenost i tempo, brojevi serija i drop setovi, oznake super serija, dekodiranje starijeg API-ja, zahtjevi za spremanje treninga i predloška, prikaz vrijednosti rekorda |
+| `TrainingFormatTests` | trajanje, udaljenost i tempo, brojevi serija i drop setovi, oznake super serija, dekodiranje starijeg API-ja, zahtjevi za spremanje treninga i predloška, prikaz vrijednosti rekorda, decimalni zarez/točka prema jeziku aplikacije (`AppNumber`) |
 | `TrainingRecordsTests` | novi rekordi i najbolje težine, grupiranje povijesti rekorda |
 | `TrainingDraftTests` | obrazac treninga: dodavanje serija i drop setova, +1 pon. / +2,5 kg, ograničenja (50 serija, 9999 kg, 500 km, bilješka 500 znakova), što se sprema |
 | `ModelRulesTests` | plan i biblioteka vježbi, kategorije i pretraga vježbi, višejezični nazivi, krediti, statusi termina, cilj i plan, mjesečni osvrt, kotačići mjera, poruke, pravila suradnje |
 | `AppLogicTests` | poruke grešaka, offline/otkazano, usmjeravanje obavijesti i poveznica, vraćanje kartice na prvi ekran, usporedba verzija, datumi API-ja, podaci widgeta |
 | `LocalizationTests` | svaki hrvatski tekst preveden je na en/it/de, prijevodi imaju iste zamjenske oznake (`%@`, `%lld`), postoje tekstovi za kodove grešaka API-ja |
 
-Testovi ne zovu stvarni server; `ApexPerformanceTests.testExample` i `testPerformanceExample` su prazni predlošci Xcodea.
+Testovi ne zovu stvarni server.
 
 ---
 
 ## 9. Poznata ograničenja i nalazi
 
-Uočeno pri pisanju dokumentacije i testova; ništa od ovoga nije mijenjano u kodu.
+Uočeno pri pisanju dokumentacije i testova. Nalazi 1–9 ispravljeni su 2026-12-10 (grana `fix/preostali-nalazi`); otvoren je samo nalaz 10.
 
-| # | Što | Gdje | Zašto je bitno | Prijedlog |
-|---|---|---|---|---|
-| 1 | Pogrešno korisničko ime ili lozinka prikazuju „Greška mreže. Pokušaj ponovno.” | `AuthManager.sendLoginRequest` baca `URLError(.badServerResponse)` za svaki ne-2xx odgovor, a `mapError` to prikazuje kao mrežnu grešku | korisnik misli da nema interneta umjesto da je krivo upisao podatke | za 400/401 parsirati `ApiErrorResponse` ili baciti zasebnu grešku s porukom „Pogrešno korisničko ime ili lozinka” |
-| 2 | VoiceOver oznaka gumba za povratak glasi „Leđa” | ključ `back` u `Localizable.xcstrings` (koristi ga `UnsavedChangesGuard.swift`) | pogrešan prijevod (dio tijela umjesto „natrag”) | hr vrijednost promijeniti u „Natrag” |
-| 3 | Krediti se zovu „Sredstva”, a negdje „Preostali termini” | ključevi `credits`, `%lld credits_remaining.`, `out_of_credits` | „sredstva” zvuči kao novac; klijent može zbuniti | koristiti „Preostali termini” / „Termini u paketu” |
-| 4 | Neiskorišten kod i datoteke koje nisu u projektu | `Core/Constants/ErrorMessages.swift` (engleski tekstovi), `enum APIError` u `ApiClient.swift`, `DateManager.addTimeToDate`; datoteke koje nisu u Xcode projektu pa se ne kompiliraju: `Core/Extensions/Client.swift` (`isOutOfCredits`), `Features/Appointments/AppointmentRequest.swift` (prazna), `Features/Workouts/Workouts.swift` | zbunjuje pri održavanju (izgleda kao da se koristi) | obrisati |
-| 5 | Rezervno ime trenera „Unknown Coach” nije prevedeno | `Models/Coach.swift` | engleski tekst u hrvatskom sučelju | koristiti prevedeni ključ |
-| 6 | `print` izvan `#if DEBUG` | `JWTDecoder.decodePayload`, `LoginView` (ispis greške prijave), `TrainingSaveQueue.write` | zapisi u logu produkcijske aplikacije | omotati u `#if DEBUG` |
-| 7 | Decimalni zarez ovisi o mjestu | `SetPace` uvijek koristi `hr_HR` („5,25 km”), a `PersonalRecordFormat` jezik uređaja („72.5 kg” na engleskom uređaju) | različit zapis brojeva na istom ekranu | koristiti `AppLanguage.locale` na oba mjesta |
-| 8 | Prazni testovi iz predloška Xcodea | `ApexPerformanceTests.testExample`, `testPerformanceExample` | broje se kao testovi, a ništa ne provjeravaju | obrisati |
-| 9 | Unit testovi nemaju stalni CI | `.github/workflows` | regresije se otkrivaju tek pri snimanju screenshotova (samo `DemoAPITests`) | dodati workflow koji na PR-u pokreće `-only-testing:ApexPerformanceTests` |
-| 10 | Radnje koje mijenjaju stanje idu GET zahtjevom | odobri/odbij/otkaži termin, odobri/odbij zahtjev, pridruživanje, generiranje rasporeda (`AppointmentsView`, `AppointmentDetailsView`, `AppointmentRequestDetailsView`, `CreateAppointmentView`) | GET bi trebao biti bez posljedica (cache, ponovljeni zahtjevi); ugovor određuje backend | u dogovoru s backendom prijeći na POST/PUT, zadržati GET privremeno radi starijih verzija |
+| # | Što | Gdje | Stanje |
+|---|---|---|---|
+| 1 | Pogrešno korisničko ime ili lozinka prikazivali su „Greška mreže. Pokušaj ponovno.” (a poruka na ekranu prijave nije se ni prikazivala) | `AuthManager.sendLoginRequest`, `LoginView` | **Ispravljeno.** `AuthManager.loginError` za 400/401 čita `ApiErrorResponse` (kod 1102, a 1202 „korisnik nije pronađen” prikazuje se isto kao 1102), za 429 kod 1500 („Previše pokušaja…”); ostalo (npr. 5xx) ostaje mrežna greška. Poruka se prikazuje ispod polja za lozinku i nestaje kad se podaci promijene. Opće greške API-ja (`generalErrors`) prikazuju se bez prefiksa polja. |
+| 2 | VoiceOver oznaka gumba za povratak glasila je „Leđa” | ključ `back` | **Ispravljeno:** hr „Natrag”, it „Indietro”, de „Zurück” (it i de su također bili dio tijela). |
+| 3 | Krediti su se zvali „Sredstva”, a negdje „Preostali termini” | ključevi `credits`, `%lld credits_remaining.`, `out_of_credits`, `remaining_includes_reserved %lld %lld` | **Ispravljeno:** svuda „Preostali termini” / „Nema preostalih termina” (en „Appointments left”, it „Appuntamenti rimanenti”, de „Verbleibende Termine”). |
+| 4 | Neiskorišten kod i datoteke koje nisu u projektu | `ErrorMessages.swift`, `enum APIError`, `DateManager.addTimeToDate`, `Core/Extensions/Client.swift`, `Features/Appointments/AppointmentRequest.swift`, `Features/Workouts/Workouts.swift` | **Obrisano.** |
+| 5 | Rezervno ime trenera „Unknown Coach” nije bilo prevedeno | `Models/Coach.swift` | **Ispravljeno:** ključ `unknown_coach` („Nepoznat trener”). |
+| 6 | `print` izvan `#if DEBUG` | `JWTDecoder`, `LoginView`, `TrainingSaveQueue`, `TrainingFormView`, `TrainingTimesCard`, `TrainingLiveActivity` | **Ispravljeno:** svi ispisi su samo u Debugu. |
+| 7 | Decimalni zarez ovisio je o mjestu (`SetPace` uvijek `hr_HR`, ostalo jezik uređaja) | `SetPace`, `PersonalRecordFormat`, kotačići brojeva, mjere, napredak, Zdravlje | **Ispravljeno:** svi brojevi idu kroz `AppNumber` (`AppLanguage.swift`) s jezikom aplikacije (`AppLanguage.locale`): „72,5 kg” na hr/it/de, „72.5 kg” na en. Datumi i vremena (`.formatted(date:time:)`) i dalje prate postavke uređaja. |
+| 8 | Prazni testovi iz predloška Xcodea | `testExample`, `testPerformanceExample` | **Obrisano.** |
+| 9 | Unit testovi nisu imali stalni CI | `.github/workflows` | **Ispravljeno:** workflow „Unit tests” (`unit-tests.yml`), vidi poglavlje 8. |
+| 10 | Radnje koje mijenjaju stanje idu GET zahtjevom | odobri/odbij/otkaži termin, odobri/odbij zahtjev, pridruživanje, generiranje rasporeda (`AppointmentsView`, `AppointmentDetailsView`, `AppointmentRequestDetailsView`, `CreateAppointmentView`) | Otvoreno: GET bi trebao biti bez posljedica (cache, ponovljeni zahtjevi), a ugovor određuje backend. Prijedlog: u dogovoru s backendom prijeći na POST/PUT, zadržati GET privremeno radi starijih verzija. |

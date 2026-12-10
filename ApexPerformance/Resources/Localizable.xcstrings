@@ -76,25 +76,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld Guthaben übrig."
+            "value" : "Verbleibende Termine: %lld"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld credits remaining."
+            "value" : "Appointments left: %lld"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Preostalo je %lld sredstava"
+            "value" : "Preostalih termina: %lld"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld crediti rimasti."
+            "value" : "Appuntamenti rimanenti: %lld"
           }
         }
       }
@@ -1627,7 +1627,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rücken"
+            "value" : "Zurück"
           }
         },
         "en" : {
@@ -1639,13 +1639,13 @@
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Leđa"
+            "value" : "Natrag"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Schiena"
+            "value" : "Indietro"
           }
         }
       }
@@ -4506,25 +4506,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Guthaben"
+            "value" : "Verbleibende Termine"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Credits"
+            "value" : "Appointments Left"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sredstva"
+            "value" : "Preostali termini"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Crediti"
+            "value" : "Appuntamenti rimanenti"
           }
         }
       }
@@ -11469,25 +11469,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kein Guthaben"
+            "value" : "Keine Termine übrig"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Out of Credits"
+            "value" : "No appointments left"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nema sredstava"
+            "value" : "Nema preostalih termina"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Crediti esauriti"
+            "value" : "Nessun appuntamento rimanente"
           }
         }
       }
@@ -13022,13 +13022,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld verbleibende Einheiten, davon %2$lld gebucht"
+            "value" : "%1$lld verbleibende Termine, davon %2$lld gebucht"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld remaining sessions include %2$lld booked"
+            "value" : "%1$lld appointments left include %2$lld booked"
           }
         },
         "hr" : {
@@ -13040,7 +13040,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld sessioni rimanenti includono %2$lld prenotate"
+            "value" : "%1$lld appuntamenti rimanenti includono %2$lld prenotati"
           }
         }
       }
@@ -20610,6 +20610,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Troppi tentativi. Attendi un momento e riprova."
+          }
+        }
+      }
+    },
+    "unknown_coach" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unbekannter Coach"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unknown coach"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nepoznat trener"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coach sconosciuto"
           }
         }
       }

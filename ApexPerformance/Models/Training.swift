@@ -134,15 +134,15 @@ enum SetDuration {
     }
 }
 
-/// Distance and pace of sets over a distance, formatted like the web
-/// (Croatian decimal comma): "800 m", "5,25 km", "1:52 /500 m", "24,5 km/h".
+/// Distance and pace of sets over a distance, numbers in the app's language:
+/// "800 m", "5,25 km", "1:52 /500 m", "24,5 km/h" (a decimal point in English).
 enum SetPace {
     /// Metres below a kilometre, otherwise kilometres: "800 m", "2 km", "5,25 km".
     static func distance(_ meters: Int) -> String {
         guard meters > 0 else { return "" }
         return meters < 1000
             ? "\(meters) m"
-            : "\(number(Double(meters) / 1000, maximumFractionDigits: 2)) km"
+            : "\(AppNumber.text(Double(meters) / 1000, fractionDigits: 0...2)) km"
     }
 
     /// Pace of a set from its distance and duration, "" when one is missing.
@@ -156,23 +156,13 @@ enum SetPace {
         guard metersPerMinute > 0 else { return "" }
 
         if paceType == PaceType.kmh.rawValue {
-            return "\(number(metersPerMinute * 60 / 1000, maximumFractionDigits: 1)) km/h"
+            return "\(AppNumber.text(metersPerMinute * 60 / 1000, fractionDigits: 0...1)) km/h"
         }
 
         let isPer500m = paceType == PaceType.per500m.rawValue
         let per: Double = isPer500m ? 500 : 1000
         let seconds = Int((per / metersPerMinute * 60).rounded())
         return "\(SetDuration.text(seconds)) /\(isPer500m ? "500 m" : "km")"
-    }
-
-    private static func number(_ value: Double, maximumFractionDigits: Int) -> String {
-        let formatter = NumberFormatter()
-        formatter.locale = Locale(identifier: "hr_HR")
-        formatter.numberStyle = .decimal
-        formatter.minimumFractionDigits = 0
-        formatter.maximumFractionDigits = maximumFractionDigits
-        formatter.roundingMode = .halfUp
-        return formatter.string(from: NSNumber(value: value)) ?? "\(value)"
     }
 }
 

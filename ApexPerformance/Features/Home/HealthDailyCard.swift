@@ -72,7 +72,7 @@ struct HealthDailyCard: View {
                  value: summary?.sleepMinutes.map(Self.sleepText) ?? "–", caption: "health_last_night")
             Divider()
             tile(icon: "shoeprints.fill", title: "health_steps",
-                 value: summary?.steps.map { $0.formatted() } ?? "–", caption: "health_today")
+                 value: summary?.steps.map { AppNumber.text($0) } ?? "–", caption: "health_today")
             Divider()
             tile(icon: "heart.text.square", title: "health_resting_heart_rate",
                  value: summary?.restingHeartRate.map { "\($0) bpm" } ?? "–", caption: "health_latest")
@@ -90,7 +90,7 @@ struct HealthDailyCard: View {
             }
             .font(.subheadline)
             Spacer()
-            Text(verbatim: summary?.activeEnergyKilocalories.map { "\($0.formatted()) kcal" } ?? "–")
+            Text(verbatim: summary?.activeEnergyKilocalories.map { "\(AppNumber.text($0)) kcal" } ?? "–")
                 .font(.title3.weight(.semibold))
         }
 

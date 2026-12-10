@@ -103,4 +103,49 @@ final class AuthManagerTests: XCTestCase {
         let authManager = AuthManager()
         XCTAssertFalse(authManager.hasPermission(permission: "CanGetClients"))
     }
+
+    // MARK: - Failed login
+
+    private func localized(_ key: String) -> String {
+        String(localized: String.LocalizationValue(key))
+    }
+
+    private func loginMessage(_ statusCode: Int, _ body: String) -> String {
+        mapError(AuthManager.loginError(statusCode: statusCode, data: Data(body.utf8)))
+    }
+
+    func testWrongPasswordShowsTheApisMessageNotANetworkError() {
+        // As the API answers a wrong password (FastEndpoints ThrowError).
+        let body = #"{"statusCode":400,"message":"One or more errors occurred!","errors":{"generalErrors":["1102"]}}"#
+        XCTAssertEqual(loginMessage(400, body), localized("1102"))
+        XCTAssertNotEqual(localized("1102"), "1102", "the code has a translation")
+        XCTAssertNotEqual(loginMessage(400, body), localized("error_network"))
+    }
+
+    func testUnknownUsernameShowsTheSameMessageAsAWrongPassword() {
+        let body = #"{"statusCode":400,"message":"One or more errors occurred!","errors":{"generalErrors":["1202"]}}"#
+        XCTAssertEqual(loginMessage(400, body), localized("1102"))
+    }
+
+    func testUnauthorizedWithoutABodyIsWrongCredentials() {
+        XCTAssertEqual(loginMessage(401, ""), localized("1102"))
+    }
+
+    func testTooManyAttemptsSaysToWait() {
+        let body = #"{"statusCode":429,"message":"Too many requests.","errors":{"generalErrors":["1500"]}}"#
+        XCTAssertEqual(loginMessage(429, body), localized("1500"))
+        XCTAssertNotEqual(localized("1500"), "1500", "the code has a translation")
+        // A proxy's 429 without the API's body.
+        XCTAssertEqual(loginMessage(429, "Too Many Requests"), localized("1500"))
+    }
+
+    func testFieldErrorsOfTheLoginFormAreShownWithTheField() {
+        let body = #"{"statusCode":400,"message":"One or more errors occurred!","errors":{"password":["1000"]}}"#
+        XCTAssertEqual(loginMessage(400, body), "Password: \(localized("1000"))")
+    }
+
+    func testServerErrorsStayANetworkError() {
+        XCTAssertEqual(loginMessage(500, ""), localized("error_network"))
+        XCTAssertEqual(loginMessage(503, "<html>"), localized("error_network"))
+    }
 }

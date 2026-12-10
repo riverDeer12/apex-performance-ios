@@ -64,6 +64,8 @@ final class ExternalActivityTests: XCTestCase {
         XCTAssertEqual(totals.seconds, 2700)
         XCTAssertEqual(activities[1].sourceName, "Health Connect")
         XCTAssertEqual(activities[1].systemImage, ExternalActivityType.other.systemImage)
-        XCTAssertTrue(activities[0].summary.hasPrefix("45 min · 8,2 km · 512 kcal"), activities[0].summary)
+        withAppLanguage("hr") {
+            XCTAssertTrue(activities[0].summary.hasPrefix("45 min · 8,2 km · 512 kcal"), activities[0].summary)
+        }
     }
 }

@@ -880,7 +880,7 @@ struct TrainingExerciseCards: View {
     }
 
     private static func formatWeight(_ weight: Decimal) -> String {
-        NSDecimalNumber(decimal: weight).doubleValue.formatted(.number.precision(.fractionLength(0...2)))
+        AppNumber.text(weight, fractionDigits: 0...2)
     }
 }
 

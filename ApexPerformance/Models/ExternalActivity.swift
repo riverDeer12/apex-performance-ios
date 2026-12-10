@@ -48,7 +48,7 @@ struct ExternalActivity: Codable, Identifiable, Hashable {
         [
             Self.durationText(durationSeconds),
             distanceText,
-            activeEnergyKcal.map { "\(Int($0.rounded()).formatted()) kcal" },
+            activeEnergyKcal.map { "\(AppNumber.text($0)) kcal" },
             avgHeartRate.map { "♥ \($0)" }
         ]
         .compactMap { $0 }

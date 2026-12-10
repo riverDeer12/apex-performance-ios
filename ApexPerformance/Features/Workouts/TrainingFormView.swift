@@ -1003,7 +1003,7 @@ struct TrainingFormView: View {
     static func setDescription(_ set: Training.ExerciseSet, paceType: String? = nil) -> String {
         let reps = set.reps?.trimmingCharacters(in: .whitespaces)
         let weight = set.weight.map {
-            NSDecimalNumber(decimal: $0).doubleValue.formatted(.number.precision(.fractionLength(0...2))) + " kg"
+            AppNumber.text($0, fractionDigits: 0...2) + " kg"
         }
         if let distance = set.distanceText(paceType: paceType) {
             return [distance, weight].compactMap { $0 }.joined(separator: " · ")
@@ -1174,7 +1174,11 @@ struct TrainingFormView: View {
             // Kept on the device, nothing is lost when the form closes.
             initialFingerprint = fingerprint
         case .failed(let error):
+            #if DEBUG
             print("Training not autosaved: \(error)")
+            #else
+            _ = error
+            #endif
         }
     }
 
@@ -1505,7 +1509,7 @@ struct SetDraft: Identifiable {
         durationSeconds = set.durationSeconds
         distance = set.distanceMeters.map { String($0) } ?? ""
         reps = set.reps ?? ""
-        weight = set.weight.map { NSDecimalNumber(decimal: $0).description(withLocale: Locale.current) } ?? ""
+        weight = set.weight.map { NSDecimalNumber(decimal: $0).description(withLocale: AppLanguage.locale) } ?? ""
     }
 
     private var trimmedReps: String {
@@ -1521,7 +1525,7 @@ struct SetDraft: Identifiable {
     /// Weight for the wheel.
     var weightValue: Decimal? {
         get { parsedWeight }
-        set { weight = newValue.map { NSDecimalNumber(decimal: $0).description(withLocale: Locale.current) } ?? "" }
+        set { weight = newValue.map { NSDecimalNumber(decimal: $0).description(withLocale: AppLanguage.locale) } ?? "" }
     }
 
     // Accepts both "40,5" and "40.5".

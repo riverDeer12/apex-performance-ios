@@ -317,7 +317,9 @@ extension Training {
                     TrainingLiveActivity.ended(other, startedAt: response.startedAt ?? startedAt, endedAt: ended)
                 }
             } catch {
+                #if DEBUG
                 print("Training \(other) of the session not ended: \(error)")
+                #endif
             }
         }
     }

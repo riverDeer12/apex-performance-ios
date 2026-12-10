@@ -21,6 +21,6 @@ struct Coach: Encodable, Decodable, Identifiable {
         let first = firstName ?? ""
         let last = lastName ?? ""
         let combined = "\(first) \(last)".trimmingCharacters(in: .whitespaces)
-        return combined.isEmpty ? "Unknown Coach" : combined
+        return combined.isEmpty ? String(localized: "unknown_coach") : combined
     }
 }

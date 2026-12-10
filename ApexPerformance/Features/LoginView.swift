@@ -105,9 +105,20 @@ struct LoginView: View {
                                     .shadow(radius: 3)
                             )
                             
+                            if showError {
+                                // E.g. wrong username or password, or too many attempts.
+                                Label(errorMessage, systemImage: "exclamationmark.circle")
+                                    .font(.subheadline.weight(.semibold))
+                                    .foregroundStyle(.red)
+                                    .multilineTextAlignment(.center)
+                                    .frame(maxWidth: .infinity)
+                                    .accessibilityIdentifier("login-error")
+                            }
+                            
                             Button {
                                 Task {
                                     isLoading = true
+                                    showError = false
                                     focusedField = nil
                                     defer { isLoading = false }
                                     
@@ -122,7 +133,9 @@ struct LoginView: View {
 
                                     } catch {
                                         errorMessage = mapError(error)
+                                        #if DEBUG
                                         print(error)
+                                        #endif
                                         showError = true
                                     }
                                 }
@@ -163,6 +176,9 @@ struct LoginView: View {
                         }
                     }
                     .padding(.horizontal, 24)
+                    // The message is about what was typed before.
+                    .onChange(of: username) { showError = false }
+                    .onChange(of: password) { showError = false }
                     
                     Spacer(minLength: 0)
                 }

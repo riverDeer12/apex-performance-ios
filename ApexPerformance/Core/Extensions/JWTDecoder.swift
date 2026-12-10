@@ -45,7 +45,9 @@ final class JWTDecoder {
         do {
             return try JSONDecoder().decode(JWTPayload.self, from: data)
         } catch {
+            #if DEBUG
             print("Error decoding.")
+            #endif
             throw JWTDecoderError.invalidJSON
         }
     }

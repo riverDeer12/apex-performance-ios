@@ -96,7 +96,7 @@ struct ExternalActivityDetailSheet: View {
                             row("external_activity_distance", distance)
                         }
                         if let energy = activity.activeEnergyKcal {
-                            row("external_activity_energy", "\(Int(energy.rounded()).formatted()) kcal")
+                            row("external_activity_energy", "\(AppNumber.text(energy)) kcal")
                         }
                         if let average = activity.avgHeartRate {
                             row("external_activity_avg_hr", "\(average) bpm")

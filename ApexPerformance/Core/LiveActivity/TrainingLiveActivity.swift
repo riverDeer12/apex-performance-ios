@@ -414,7 +414,9 @@ enum TrainingLiveActivity {
             info.sorted { $0.key < $1.key }.map { "\($0.key)=\($0.value)" }.joined(separator: " ")
         var userInfo = info
         userInfo[NSLocalizedDescriptionKey] = description
+        #if DEBUG
         print(description)
+        #endif
         Crashlytics.crashlytics().record(error: NSError(domain: "LiveActivity.\(what)", code: code, userInfo: userInfo))
     }
 

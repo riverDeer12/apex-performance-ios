@@ -137,11 +137,42 @@ final class AuthManager: ObservableObject {
         
         let (data, response) = try await URLSession.shared.data(for: request)
         
-        guard let http = response as? HTTPURLResponse,
-              200..<300 ~= http.statusCode else {
+        guard let http = response as? HTTPURLResponse else {
             throw URLError(.badServerResponse)
+        }
+        guard 200..<300 ~= http.statusCode else {
+            throw Self.loginError(statusCode: http.statusCode, data: data)
         }
         
         return try JSONDecoder().decode(LoginResponse.self, from: data)
     }
+
+    /// Why login failed, with the API's error code so `mapError` shows its
+    /// text: wrong username or password ("1102") or too many attempts
+    /// ("1500"). Other answers (e.g. 5xx) stay a network error.
+    static func loginError(statusCode: Int, data: Data) -> Error {
+        switch statusCode {
+        case 400, 401:
+            guard let response = try? JSONDecoder().decode(ApiErrorResponse.self, from: data) else {
+                return ApiError.server(message: statusCode == 401 ? wrongCredentials : "error_something_went_wrong")
+            }
+            // An unknown username gets the same answer as a wrong password,
+            // so login doesn't tell which usernames exist.
+            guard response.errors?.values.contains(where: { $0.contains(userNotFound) }) == true
+                    || response.message == userNotFound else {
+                return ApiError.validation(response)
+            }
+            return ApiError.server(message: wrongCredentials)
+        case 429:
+            // The API's body has the code too, a proxy's may not.
+            return ApiError.server(message: tooManyRequests)
+        default:
+            return URLError(.badServerResponse)
+        }
+    }
+
+    // The API's error codes, translated in Localizable.
+    private static let wrongCredentials = "1102"
+    private static let userNotFound = "1202"
+    private static let tooManyRequests = "1500"
 }

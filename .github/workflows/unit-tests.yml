@@ -1,0 +1,58 @@
+# Unit tests (ApexPerformanceTests) of every pull request to production
+# and of every push to production.
+name: Unit tests
+
+on:
+  pull_request:
+    branches: [production]
+    paths-ignore:
+      - 'docs/**'
+      - '**/*.md'
+  push:
+    branches: [production]
+    paths-ignore:
+      - 'docs/**'
+      - '**/*.md'
+  workflow_dispatch:
+
+# A new push cancels the run of the same branch that is still going.
+concurrency:
+  group: unit-tests-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      - name: Unit tests
+        run: |
+          # Newest iPhone simulator of the newest iOS runtime.
+          udid=$(xcrun simctl list devices available -j | jq -r '
+            [.devices | to_entries[] | select(.key | contains("iOS"))
+             | (.key | capture("iOS-(?<major>[0-9]+)-(?<minor>[0-9]+)") | [(.major | tonumber), (.minor | tonumber)]) as $version
+             | .value[] | select(.name | startswith("iPhone"))
+             | {udid, name, $version, number: ((.name | capture("iPhone (?<n>[0-9]+)") | .n | tonumber) // 0)}]
+            | sort_by(.version, .number, .name) | last | .udid')
+          echo "Simulator: $udid"
+          set +e
+          xcodebuild test \
+            -project ApexPerformance.xcodeproj \
+            -scheme ApexPerformance \
+            -destination "platform=iOS Simulator,id=$udid" \
+            -only-testing:ApexPerformanceTests \
+            -parallel-testing-enabled NO \
+            CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= \
+            PROVISIONING_PROFILE_SPECIFIER= PROVISIONING_PROFILE= > unit-tests.log 2>&1
+          result=$?
+          grep -E "error:|Test Case .* failed|XCTAssert|Executed" unit-tests.log | sort -u | head -100
+          exit $result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unit-tests-log
+          path: unit-tests.log

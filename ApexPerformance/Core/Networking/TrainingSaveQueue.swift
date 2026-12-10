@@ -271,7 +271,9 @@ final class TrainingSaveQueue: ObservableObject {
                 try JSONEncoder().encode(entries).write(to: url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
             }
         } catch {
+            #if DEBUG
             print("Pending trainings not stored: \(error)")
+            #endif
         }
     }
 }

@@ -312,7 +312,7 @@ struct ClientProgressView: View {
             if rounded != 0 {
                 Image(systemName: rounded < 0 ? "arrow.down" : "arrow.up")
             }
-            Text(verbatim: "\(abs(rounded).formatted(.number.precision(.fractionLength(1)))) \(unit)")
+            Text(verbatim: "\(AppNumber.text(abs(rounded), fractionDigits: 1...1)) \(unit)")
         }
         .foregroundStyle(Color.apexAccent)
     }
