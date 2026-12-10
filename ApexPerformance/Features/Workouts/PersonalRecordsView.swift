@@ -231,7 +231,7 @@ struct PersonalRecordHistoryView: View {
 
 enum PersonalRecordFormat {
     static func number(_ value: Decimal) -> String {
-        NSDecimalNumber(decimal: value).doubleValue.formatted(.number.precision(.fractionLength(0...1)))
+        AppNumber.text(value, fractionDigits: 0...1)
     }
 
     static func kilograms(_ value: Decimal) -> String {

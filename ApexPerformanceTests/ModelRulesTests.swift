@@ -121,7 +121,8 @@ final class ModelRulesTests: XCTestCase {
 
     func testCoachNameWithMissingParts() {
         XCTAssertEqual(Coach(id: UUID(), firstName: "Luka", lastName: nil, email: nil, phone: nil).fullName, "Luka")
-        XCTAssertEqual(Coach(id: UUID(), firstName: " ", lastName: nil, email: nil, phone: nil).fullName, "Unknown Coach")
+        XCTAssertEqual(Coach(id: UUID(), firstName: " ", lastName: nil, email: nil, phone: nil).fullName,
+                       String(localized: "unknown_coach"))
     }
 
     func testOnlyClientsAndCoachesHaveAPhoneOnTheirProfile() {

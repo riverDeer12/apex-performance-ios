@@ -271,8 +271,7 @@ struct TrainingProgressView: View {
 
             Group {
                 if recentVolume > 0, beforeVolume > 0 {
-                    let change = (recentVolume / beforeVolume - 1)
-                        .formatted(.percent.precision(.fractionLength(0)).sign(strategy: .always(includingZero: false)))
+                    let change = AppNumber.percent(recentVolume / beforeVolume - 1, alwaysSigned: true)
                     Text("volume_change_headline \(change)")
                 } else {
                     Text("trainings_count \(recent.count)")
@@ -333,7 +332,7 @@ struct TrainingProgressView: View {
             HStack(spacing: 12) {
                 summaryValue("\(sessions.count)", label: "trainings")
                 summaryValue("\(sets)", label: "sets")
-                summaryValue("\(volume.formatted(.number.precision(.fractionLength(0)))) kg", label: "volume")
+                summaryValue("\(AppNumber.text(volume)) kg", label: "volume")
             }
         }
     }
@@ -594,8 +593,7 @@ struct TrainingProgressView: View {
     /// "Last 6,700 kg · first 5,200 kg", nil with fewer than two values.
     private static func lastAndFirstKg(_ points: [ChartPoint]) -> LocalizedStringKey? {
         guard points.count >= 2, let first = points.first, let last = points.last else { return nil }
-        let format = FloatingPointFormatStyle<Double>.number.precision(.fractionLength(0...1))
-        return "last_and_first_kg \(last.value.formatted(format)) \(first.value.formatted(format))"
+        return "last_and_first_kg \(AppNumber.text(last.value, fractionDigits: 0...1)) \(AppNumber.text(first.value, fractionDigits: 0...1))"
     }
 
     private func lineChart(_ points: [ChartPoint]) -> some View {
@@ -643,7 +641,7 @@ struct ChangeBadge: View {
             let rounded = (change * 100).rounded()
             let color: Color = rounded > 0 ? .green : (rounded < 0 ? .orange : .secondary)
             let arrow = rounded > 0 ? "↑" : (rounded < 0 ? "↓" : "→")
-            Text(verbatim: "\(arrow) \(abs(change).formatted(.percent.precision(.fractionLength(0))))")
+            Text(verbatim: "\(arrow) \(AppNumber.percent(abs(change)))")
                 .font(.subheadline.weight(.bold))
                 .foregroundStyle(color)
                 .accessibilityIdentifier("chart-change")

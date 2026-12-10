@@ -27,11 +27,13 @@ final class TrainingFormatTests: XCTestCase {
     }
 
     func testDistanceIsMetresBelowAKilometreOtherwiseKilometresWithACroatianComma() {
+        withAppLanguage("hr") {
         XCTAssertEqual(SetPace.distance(0), "")
         XCTAssertEqual(SetPace.distance(800), "800 m")
         XCTAssertEqual(SetPace.distance(2000), "2 km")
         XCTAssertEqual(SetPace.distance(5250), "5,25 km")
         XCTAssertEqual(SetPace.distance(1234), "1,23 km")
+        }
     }
 
     func testPaceFollowsTheWorkoutsPaceType() {
@@ -156,9 +158,72 @@ final class TrainingFormatTests: XCTestCase {
 
     func testRecordValuesAreShownInTheirUnit() {
         XCTAssertEqual(PersonalRecordFormat.value(record("LongestDuration", value: 95)), "1:35")
-        XCTAssertEqual(PersonalRecordFormat.value(record("LongestDistance", value: 5250)), "5,25 km")
+        withAppLanguage("hr") {
+            XCTAssertEqual(PersonalRecordFormat.value(record("LongestDistance", value: 5250)), "5,25 km")
+        }
         XCTAssertEqual(PersonalRecordFormat.value(record("FastestPace", value: 250, paceType: PaceType.per500m.rawValue)),
                        "2:00 /500 m")
         XCTAssertTrue(PersonalRecordFormat.value(record("MaxWeight", value: 80)).hasSuffix(" kg"))
+    }
+
+    // MARK: - Numbers in the app's language
+
+    func testNumbersFollowTheAppsLanguageNotTheDevice() {
+        withAppLanguage("hr") {
+            XCTAssertEqual(SetPace.distance(5250), "5,25 km")
+            XCTAssertEqual(SetPace.speed(PaceType.kmh.rawValue, metersPerMinute: 408), "24,5 km/h")
+            XCTAssertEqual(PersonalRecordFormat.kilograms(72.5), "72,5 kg")
+            XCTAssertEqual(PersonalRecordFormat.set(weight: 40.5, reps: 10), "10 × 40,5 kg")
+            XCTAssertEqual(NumberWheelField.format(82.5, step: 0.5), "82,5")
+        }
+        withAppLanguage("en") {
+            XCTAssertEqual(SetPace.distance(5250), "5.25 km")
+            XCTAssertEqual(SetPace.speed(PaceType.kmh.rawValue, metersPerMinute: 408), "24.5 km/h")
+            XCTAssertEqual(PersonalRecordFormat.kilograms(72.5), "72.5 kg")
+            XCTAssertEqual(PersonalRecordFormat.set(weight: 40.5, reps: 10), "10 × 40.5 kg")
+            XCTAssertEqual(NumberWheelField.format(82.5, step: 0.5), "82.5")
+        }
+        for language in ["de", "it"] {
+            withAppLanguage(language) {
+                XCTAssertEqual(PersonalRecordFormat.kilograms(72.5), "72,5 kg", language)
+            }
+        }
+    }
+
+    func testDistanceAndRecordShowTheSameSeparator() {
+        // A distance and a weight on the same screen.
+        for language in ["hr", "en", "it", "de"] {
+            withAppLanguage(language) {
+                let separator = AppLanguage.locale.decimalSeparator ?? ","
+                XCTAssertEqual(SetPace.distance(5250), "5\(separator)25 km", language)
+                XCTAssertEqual(PersonalRecordFormat.kilograms(72.5), "72\(separator)5 kg", language)
+            }
+        }
+    }
+
+    func testAppNumberRoundsHalfUpAndKeepsWholeNumbersShort() {
+        let croatian = Locale(identifier: "hr")
+        XCTAssertEqual(AppNumber.text(2.0, fractionDigits: 0...2, locale: croatian), "2")
+        XCTAssertEqual(AppNumber.text(1.25, fractionDigits: 0...1, locale: croatian), "1,3")
+        XCTAssertEqual(AppNumber.text(1.0, fractionDigits: 1...1, locale: Locale(identifier: "en")), "1.0")
+        XCTAssertEqual(AppNumber.text(Decimal(string: "40.25")!, fractionDigits: 0...2, locale: croatian), "40,25")
+        XCTAssertEqual(AppNumber.text(512, locale: croatian), "512")
+    }
+}
+
+extension XCTestCase {
+    /// Runs `body` with the app set to a language, then puts the setting back.
+    func withAppLanguage(_ language: String, _ body: () throws -> Void) rethrows {
+        let defaults = UserDefaults.standard
+        let previous = defaults.string(forKey: AppLanguage.storageKey)
+        defaults.set(language, forKey: AppLanguage.storageKey)
+        defer {
+            if let previous {
+                defaults.set(previous, forKey: AppLanguage.storageKey)
+            } else {
+                defaults.removeObject(forKey: AppLanguage.storageKey)
+            }
+        }
+        try body()
     }
 }

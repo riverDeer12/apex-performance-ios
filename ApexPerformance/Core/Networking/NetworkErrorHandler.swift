@@ -31,13 +31,21 @@ func mapError(_ error: Error) -> String {
         switch apiError {
         case .validation(let response):
             // The API sends error codes ("1000"), which have translations.
+            // Errors of a field start with its name, general ones
+            // (e.g. wrong username or password) are only the text.
             let messages = response.errors?
+                .sorted { $0.key < $1.key }
                 .flatMap { key, values in
-                    values.map { "\(key.capitalized): \(localized($0))" }
+                    values.map {
+                        key.caseInsensitiveCompare("generalErrors") == .orderedSame
+                            ? localized($0)
+                            : "\(key.capitalized): \(localized($0))"
+                    }
                 }
                 .joined(separator: "\n")
             
-            return messages ?? localized(response.message)
+            guard let messages, !messages.isEmpty else { return localized(response.message) }
+            return messages
             
         case .server(let message):
             return localized(message)

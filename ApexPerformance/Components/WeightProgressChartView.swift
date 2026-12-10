@@ -117,7 +117,7 @@ struct WeightProgressChartView: View {
     }
 
     private func format(_ value: Double) -> String {
-        value.formatted(.number.precision(.fractionLength(0...1)))
+        AppNumber.text(value, fractionDigits: 0...1)
     }
 }
 

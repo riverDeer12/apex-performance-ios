@@ -61,6 +61,40 @@ enum AppLanguage: String, CaseIterable, Identifiable {
     }
 }
 
+/// Numbers in the app's language, the same on every screen:
+/// "72,5" in Croatian, Italian and German, "72.5" in English.
+enum AppNumber {
+    static func text(_ value: Double, fractionDigits: ClosedRange<Int> = 0...0,
+                     locale: Locale = AppLanguage.locale) -> String {
+        let formatter = NumberFormatter()
+        formatter.locale = locale
+        formatter.numberStyle = .decimal
+        formatter.minimumFractionDigits = fractionDigits.lowerBound
+        formatter.maximumFractionDigits = fractionDigits.upperBound
+        formatter.roundingMode = .halfUp
+        return formatter.string(from: NSNumber(value: value)) ?? "\(value)"
+    }
+
+    static func text(_ value: Decimal, fractionDigits: ClosedRange<Int> = 0...0,
+                     locale: Locale = AppLanguage.locale) -> String {
+        text(NSDecimalNumber(decimal: value).doubleValue, fractionDigits: fractionDigits, locale: locale)
+    }
+
+    static func text(_ value: Int, locale: Locale = AppLanguage.locale) -> String {
+        text(Double(value), locale: locale)
+    }
+
+    /// A share as a percentage without decimals, e.g. 0.12 is "12 %" in Croatian.
+    static func percent(_ value: Double, alwaysSigned: Bool = false,
+                        locale: Locale = AppLanguage.locale) -> String {
+        let style = FloatingPointFormatStyle<Double>.Percent(locale: locale)
+            .precision(.fractionLength(0))
+        return alwaysSigned
+            ? value.formatted(style.sign(strategy: .always(includingZero: false)))
+            : value.formatted(style)
+    }
+}
+
 /// Main bundle that looks texts up in the picked language's table.
 private final class LanguageBundle: Bundle, @unchecked Sendable {
     nonisolated(unsafe) private static var languageBundle: Bundle?

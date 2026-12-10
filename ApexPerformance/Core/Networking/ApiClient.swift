@@ -153,10 +153,6 @@ final class APIClient {
 }
 
 
-enum APIError: Error {
-    case server(Int)
-}
-
 enum AuthError: Error {
     case unauthorized
 }

@@ -201,7 +201,7 @@ Ikona zahtjeva na vrhu otvara **Zahtjevi termina**. Dodir na zahtjev otvara **De
 
 ### Klijenti
 
-1. **Klijenti** prikazuje popis s **Pretraži klijente** i filtrom **Plan** (**Svi planovi**, planovi studija). Uz klijenta piše koliko mu je termina preostalo ili **Nema sredstava**.
+1. **Klijenti** prikazuje popis s **Pretraži klijente** i filtrom **Plan** (**Svi planovi**, planovi studija). Uz klijenta piše koliko mu je termina preostalo ili **Nema preostalih termina**.
 2. **Dodaj klijenta**: **Ime**, **Prezime**, **E-mail**, **Mobitel**, **Preostali termini**, **Plan**; spremite. Trener koji dodaje klijenta automatski mu postaje trener.
 
 > Slika: detalji klijenta s treninzima, ciljem i planom.
@@ -213,7 +213,7 @@ Detalji klijenta sadrže:
 | **Treninzi** | pregled, **Novi trening**, dodir otvara trening |
 | **Osobni podatci**, **Kontakt** | uređivanje imena, e-maila i mobitela (ikona kopira e-mail ili broj) |
 | **Plan** | plan klijenta (određuje biblioteku vježbi) |
-| **Sredstva** | **Preostali termini** i **Zadnje plaćanje** |
+| **Preostali termini** | broj preostalih termina i **Zadnje plaćanje** |
 | **Poruke** | otvara razgovor s klijentom |
 | **Cilj i plan** | **Uredi cilj i plan**: **Cilj**, **Aktualni blok (ovaj mjesec)**, **Fokus**, **Sljedeća procjena**, **Datum procjene**; **Obavijesti klijenta** šalje obavijest |
 | **Mjesečni review** | **Novi mjesečni review**: mjesec, godina i tekst; postojeći review za isti mjesec se mijenja |
@@ -295,7 +295,7 @@ Koje kartice administrator vidi ovisi o dozvolama računa (npr. bez dozvole za t
 
 ### Profil
 
-**Profil** (**Moj profil**) prikazuje profilnu sliku, ime i korisničko ime, kod klijenta **Sredstva** i **Plan**, te **Detalji** računa. U **Upravljanje profilom**:
+**Profil** (**Moj profil**) prikazuje profilnu sliku, ime i korisničko ime, kod klijenta **Preostali termini** i **Plan**, te **Detalji** računa. U **Upravljanje profilom**:
 
 | Stavka | Što radi |
 |---|---|

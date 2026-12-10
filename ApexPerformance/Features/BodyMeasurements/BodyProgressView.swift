@@ -273,13 +273,13 @@ struct BodyProgressView: View {
     }
 
     static func format(_ value: Double) -> String {
-        value.formatted(.number.precision(.fractionLength(1)))
+        AppNumber.text(value, fractionDigits: 1...1)
     }
 
     // For example "+1,0" or "−0,8".
     static func signed(_ value: Double) -> String {
         let rounded = (value * 10).rounded() / 10
-        let number = abs(rounded).formatted(.number.precision(.fractionLength(1)))
+        let number = AppNumber.text(abs(rounded), fractionDigits: 1...1)
         if rounded > 0 { return "+\(number)" }
         if rounded < 0 { return "−\(number)" }
         return number

@@ -51,8 +51,7 @@ struct NumberWheelField: View {
 
     static func format(_ value: Decimal, step: Decimal) -> String {
         let digits = step >= 1 ? 0 : 1
-        return NSDecimalNumber(decimal: value).doubleValue
-            .formatted(.number.precision(.fractionLength(0...digits)))
+        return AppNumber.text(value, fractionDigits: 0...digits)
     }
 }
 
@@ -97,7 +96,7 @@ private struct NumberWheelSheet: View {
     }
 
     private var decimalSeparator: String {
-        Locale.current.decimalSeparator ?? ","
+        AppLanguage.locale.decimalSeparator ?? ","
     }
 
     private var selectedValue: Decimal {
