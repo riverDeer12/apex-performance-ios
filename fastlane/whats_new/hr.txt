@@ -1,2 +1,5 @@
-• Treninzi iz Garmin Connecta, Apple Watcha, Strave i drugih aplikacija koje zapisuju u Zdravlje sada se vide u Treninzima, u napretku i kod trenera.
+• Jasna poruka kod pogrešnog korisničkog imena ili lozinke i kod previše pokušaja prijave.
+• Nova lozinka mora imati najmanje 8 znakova.
+• Preostali termini umjesto Sredstva i ispravljeni hrvatski tekstovi.
+• Brojevi s decimalnim zarezom ili točkom prema jeziku aplikacije.
 • Manja poboljšanja i ispravci.
