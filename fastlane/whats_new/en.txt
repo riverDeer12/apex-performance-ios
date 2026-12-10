@@ -1,2 +1,5 @@
-• Workouts from Garmin Connect, Apple Watch, Strava and other apps that write to Health now show in Trainings, in your progress and for your coach.
+• A clear message for a wrong username or password and for too many login attempts.
+• A new password must have at least 8 characters.
+• Credits are now called Appointments left everywhere.
+• Numbers use the decimal separator of the app's language.
 • Minor improvements and fixes.

@@ -1,2 +1,5 @@
-• Gli allenamenti da Garmin Connect, Apple Watch, Strava e altre app che scrivono in Salute ora compaiono in Allenamenti, nei progressi e per il tuo allenatore.
+• Un messaggio chiaro per nome utente o password errati e per troppi tentativi di accesso.
+• La nuova password deve avere almeno 8 caratteri.
+• I crediti ora si chiamano ovunque Appuntamenti rimanenti.
+• I numeri usano il separatore decimale della lingua dell'app.
 • Piccoli miglioramenti e correzioni.

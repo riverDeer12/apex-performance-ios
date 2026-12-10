@@ -1,2 +1,5 @@
-• Trainings aus Garmin Connect, Apple Watch, Strava und anderen Apps, die in Health schreiben, erscheinen jetzt unter Trainings, im Fortschritt und bei deinem Coach.
+• Eine klare Meldung bei falschem Benutzernamen oder Passwort und bei zu vielen Anmeldeversuchen.
+• Ein neues Passwort muss mindestens 8 Zeichen haben.
+• Guthaben heißt jetzt überall Verbleibende Termine.
+• Zahlen verwenden das Dezimaltrennzeichen der App-Sprache.
 • Kleinere Verbesserungen und Fehlerbehebungen.
