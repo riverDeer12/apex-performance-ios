@@ -18,7 +18,7 @@
 
 ## Čeka
 - Akcije termina i zahtjeva idu GET zahtjevom; prelazak na POST treba dogovoriti s backendom (na vlasniku).
-- iOS 1.20 poslati na review u App Store Connectu (na vlasniku).
+- iOS 1.20 poslana na review 2026-12-10; čeka Appleov pregled (na App Storeu).
 - Android 1.48 na zatvorenom testiranju; za produkciju treba dovoljno testera (na vlasniku).
 - Rotirati Google API ključ za slanje mailova (GitHub secret scanning). Rok 2026-11-21 je prošao, zadatak je još otvoren u Todoistu.
 
