@@ -7,7 +7,8 @@ import XCTest
 @testable import ApexPerformance
 
 /// Error messages, where notifications and links open, tab resets, App Store
-/// update check, dates as the API sends and takes them, and the widget data.
+/// update check, dates as the API sends and takes them, the widget data,
+/// the body of POST actions and exercise video links.
 final class AppLogicTests: XCTestCase {
 
     private func localized(_ key: String) -> String {
@@ -230,5 +231,52 @@ final class AppLogicTests: XCTestCase {
         )
         let decoded = try JSONDecoder().decode(HomeWidgetSnapshot.self, from: JSONEncoder().encode(snapshot))
         XCTAssertEqual(decoded, snapshot)
+    }
+
+    // MARK: - Requests
+
+    // IIS needs a Content-Length on a POST; actions without data send "{}".
+    @MainActor
+    func testActionsWithoutDataSendAnEmptyJSONObject() throws {
+        let object = try JSONSerialization.jsonObject(with: APIClient.emptyBody) as? [String: Any]
+        XCTAssertNotNil(object)
+        XCTAssertEqual(object?.count, 0)
+        XCTAssertFalse(APIClient.emptyBody.isEmpty)
+    }
+
+    // MARK: - Exercise videos
+
+    func testEveryYouTubeLinkFormatGivesTheVideoId() {
+        let links = [
+            "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+            "https://m.youtube.com/watch?v=dQw4w9WgXcQ&t=42s",
+            "https://www.youtube.com/watch?t=42&v=dQw4w9WgXcQ",
+            "https://youtu.be/dQw4w9WgXcQ?si=abc",
+            "https://www.youtube.com/shorts/dQw4w9WgXcQ",
+            "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            "https://www.youtube.com/live/dQw4w9WgXcQ",
+            "HTTPS://WWW.YOUTUBE.COM/WATCH?V=dQw4w9WgXcQ"
+        ]
+        for link in links {
+            XCTAssertEqual(YouTubeVideo.id(from: link), "dQw4w9WgXcQ", link)
+        }
+        XCTAssertEqual(YouTubeVideo.id(from: "https://youtu.be/a_b-c1d2"), "a_b-c1d2")
+    }
+
+    func testOtherLinksHaveNoVideo() {
+        XCTAssertNil(YouTubeVideo.id(from: nil))
+        XCTAssertNil(YouTubeVideo.id(from: ""))
+        XCTAssertNil(YouTubeVideo.id(from: "https://vimeo.com/123456789"))
+        XCTAssertNil(YouTubeVideo.id(from: "https://www.youtube.com/channel/abcdefgh"))
+        // Too short to be a video id.
+        XCTAssertNil(YouTubeVideo.id(from: "https://youtu.be/abc"))
+    }
+
+    // The id goes into the player's HTML, so it never carries markup.
+    func testTheVideoIdHasOnlySafeCharacters() throws {
+        let id = try XCTUnwrap(YouTubeVideo.id(from: #"https://youtu.be/abcdef"><script>alert(1)</script>"#))
+        XCTAssertEqual(id, "abcdef")
+        let allowed = CharacterSet(charactersIn: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-")
+        XCTAssertTrue(id.unicodeScalars.allSatisfy(allowed.contains))
     }
 }

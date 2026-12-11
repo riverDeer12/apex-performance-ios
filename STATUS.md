@@ -9,12 +9,12 @@
 - **Zadnje ažurirano:** 2026-12-11
 
 ## Zadnje isporučeno
+- 2026-12-11 Dokumentacija usklađena s POST radnjama; novi unit testovi (prazno tijelo POST-a, YouTube poveznice)
 - 2026-12-11 Rotiran Google API ključ za slanje mailova (GitHub secret scanning); zadatak riješen
 - 2026-12-11 Odobravanje, odbijanje, otkazivanje, pridruživanje i generiranje rasporeda idu POST-om (ulazi u sljedeći store build)
 - 2026-12-10 Store build 1.20: jasne poruke kod prijave, lozinka od najmanje 8 znakova, ispravljeni tekstovi
 - 2026-12-10 Nalazi iz dokumentacije: jasna poruka kod pogrešne lozinke i previše pokušaja, „Natrag”, „Preostali termini”, brojevi prema jeziku aplikacije, čišćenje koda, stalni CI za unit testove
 - 2026-12-09 Tehnička dokumentacija, korisnički priručnik i unit testovi
-- 2026-12-09 Hrvatski tekstovi: ispravljeni tipfeleri, svuda „ti” umjesto „Vi”; poruka za previše pokušaja (1500)
 
 ## Čeka
 - iOS 1.20 poslana na review 2026-12-10; čeka Appleov pregled (na App Storeu).
