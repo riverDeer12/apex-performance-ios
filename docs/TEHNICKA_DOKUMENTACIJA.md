@@ -95,15 +95,15 @@ Web i Android aplikacija ne komuniciraju s iOS aplikacijom izravno; sve ide prek
 | Područje | Endpointi (relativno na `API_URL`) |
 |---|---|
 | Prijava i račun | `POST authentication/login`, `POST authentication/forgot-password`, `POST authentication/change-username`, `POST users/reset-password`, `GET/PUT profile`, `PUT/DELETE profile/picture`, `GET users/{id}/picture` |
-| Termini | `GET/POST appointments`, `GET appointments/my-requests`, `GET appointments/approve/{id}`, `…/decline/{id}`, `…/cancel/{id}`, `GET recurring-appointments/generate-next-week`, `POST time-slots/available`, `GET appointment-types` |
-| Zahtjevi | `GET appointment-requests`, `GET appointment-requests/pending`, `GET …/approve/{id}`, `GET …/decline/{id}`, `POST …/cancelation/{id}` (razlog), `GET …/join/{id}` |
+| Termini | `GET/POST appointments`, `GET appointments/my-requests`, `POST appointments/approve/{id}`, `…/decline/{id}`, `…/cancel/{id}`, `POST recurring-appointments/generate-next-week`, `POST time-slots/available`, `GET appointment-types` |
+| Zahtjevi | `GET appointment-requests`, `GET appointment-requests/pending`, `POST …/approve/{id}`, `POST …/decline/{id}`, `POST …/cancelation/{id}` (razlog), `POST …/join/{id}` |
 | Klijenti i treneri | `GET/POST clients`, `GET/PUT clients/{id}`, `GET clients/current-client`, `GET coaches/all`, `coaches/client`, `coaches/current-coach` |
 | Treninzi | `GET/POST trainings`, `PUT/DELETE trainings/{id}`, `PUT trainings/{id}/completion`, `PUT trainings/{id}/times`, `PUT trainings/{id}/heart-rate`, `GET trainings/{id}/session`, `training-templates` (+ `/{id}`, `/{id}/assign`), `GET personal-records` |
 | Vježbe | `workouts` (+ `/{id}`, `/{id}/favorite`, `/suggested`, `/guess-muscles`, `/import`), `GET workout-types` |
 | Napredak | `body-measurements`, `functional-movement-screens`, `client-goals` (+ `/my`, `/{clientId}`), `monthly-reviews`, `external-activities` |
 | Ostalo | `chat/…` (razgovori, poruke, slike, blokiranje, prijava), `notifications` (+ `/read-all`), `rules`, `rules/accept`, `fcm-tokens`, `live-activity-tokens` |
 
-Točne metode i tijela zahtjeva vidljivi su u modelima (`Models/`) i ekranima; ugovor API-ja dokumentiran je u backend repozitoriju.
+Radnje koje mijenjaju podatke, a ne šalju ništa (odobri, odbij, otkaži, pridruži se, generiraj sljedeći tjedan), idu `POST`-om s praznim JSON tijelom `{}` (`APIClient.emptyBody`). Točne metode i tijela zahtjeva vidljivi su u modelima (`Models/`) i ekranima; ugovor API-ja dokumentiran je u backend repozitoriju.
 
 ### Autentikacija i sesija
 
@@ -317,7 +317,7 @@ Na CI-ju workflow „Unit tests” (`.github/workflows/unit-tests.yml`) pokreće
 | `TrainingRecordsTests` | novi rekordi i najbolje težine, grupiranje povijesti rekorda |
 | `TrainingDraftTests` | obrazac treninga: dodavanje serija i drop setova, +1 pon. / +2,5 kg, ograničenja (50 serija, 9999 kg, 500 km, bilješka 500 znakova), što se sprema |
 | `ModelRulesTests` | plan i biblioteka vježbi, kategorije i pretraga vježbi, višejezični nazivi, krediti, statusi termina, cilj i plan, mjesečni osvrt, kotačići mjera, poruke, pravila suradnje |
-| `AppLogicTests` | poruke grešaka, offline/otkazano, usmjeravanje obavijesti i poveznica, vraćanje kartice na prvi ekran, usporedba verzija, datumi API-ja, podaci widgeta |
+| `AppLogicTests` | poruke grešaka, offline/otkazano, usmjeravanje obavijesti i poveznica, vraćanje kartice na prvi ekran, usporedba verzija, datumi API-ja, podaci widgeta, prazno JSON tijelo POST radnji, ID videa iz YouTube poveznica (svi oblici, samo sigurni znakovi u HTML-u playera) |
 | `LocalizationTests` | svaki hrvatski tekst preveden je na en/it/de, prijevodi imaju iste zamjenske oznake (`%@`, `%lld`), postoje tekstovi za kodove grešaka API-ja |
 
 Testovi ne zovu stvarni server.
