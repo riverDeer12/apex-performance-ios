@@ -1,5 +1,2 @@
-• Jasna poruka kod pogrešnog korisničkog imena ili lozinke i kod previše pokušaja prijave.
-• Nova lozinka mora imati najmanje 8 znakova.
-• Preostali termini umjesto Sredstva i ispravljeni hrvatski tekstovi.
-• Brojevi s decimalnim zarezom ili točkom prema jeziku aplikacije.
+• Pouzdanije odobravanje, odbijanje i otkazivanje termina te pridruživanje terminu.
 • Manja poboljšanja i ispravci.

@@ -9,15 +9,15 @@
 - **Zadnje ažurirano:** 2026-12-11
 
 ## Zadnje isporučeno
+- 2026-12-11 Novi App Store screenshotovi (aktivnosti s drugih uređaja, osobni rekordi, pregled dana prvi) i What's New za sljedeću verziju
+- 2026-12-11 iOS 1.20 odobrena i objavljena na App Storeu
 - 2026-12-11 Dokumentacija usklađena s POST radnjama; novi unit testovi (prazno tijelo POST-a, YouTube poveznice)
 - 2026-12-11 Rotiran Google API ključ za slanje mailova (GitHub secret scanning); zadatak riješen
 - 2026-12-11 Odobravanje, odbijanje, otkazivanje, pridruživanje i generiranje rasporeda idu POST-om (ulazi u sljedeći store build)
 - 2026-12-10 Store build 1.20: jasne poruke kod prijave, lozinka od najmanje 8 znakova, ispravljeni tekstovi
-- 2026-12-10 Nalazi iz dokumentacije: jasna poruka kod pogrešne lozinke i previše pokušaja, „Natrag”, „Preostali termini”, brojevi prema jeziku aplikacije, čišćenje koda, stalni CI za unit testove
-- 2026-12-09 Tehnička dokumentacija, korisnički priručnik i unit testovi
 
 ## Čeka
-- iOS 1.20 poslana na review 2026-12-10; čeka Appleov pregled (na App Storeu).
+- iOS store build 1.21 s novim screenshotovima: pokreće se; nakon obrade slanje na review (na vlasniku).
 - Android 1.48 na zatvorenom testiranju; za produkciju treba dovoljno testera (na vlasniku).
 
 ## Klijent

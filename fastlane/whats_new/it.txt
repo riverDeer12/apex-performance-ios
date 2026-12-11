@@ -1,5 +1,2 @@
-• Un messaggio chiaro per nome utente o password errati e per troppi tentativi di accesso.
-• La nuova password deve avere almeno 8 caratteri.
-• I crediti ora si chiamano ovunque Appuntamenti rimanenti.
-• I numeri usano il separatore decimale della lingua dell'app.
+• Approvazione, rifiuto e annullamento degli appuntamenti e partecipazione a un appuntamento più affidabili.
 • Piccoli miglioramenti e correzioni.

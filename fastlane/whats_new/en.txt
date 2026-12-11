@@ -1,5 +1,2 @@
-• A clear message for a wrong username or password and for too many login attempts.
-• A new password must have at least 8 characters.
-• Credits are now called Appointments left everywhere.
-• Numbers use the decimal separator of the app's language.
+• More reliable approving, declining and cancelling of appointments, and joining an appointment.
 • Minor improvements and fixes.
