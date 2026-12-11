@@ -242,6 +242,17 @@ final class AppStoreScreenshotTests: XCTestCase {
                 trainingProgress.tap()
                 waitForContent()
                 takeScreenshot("client", "training-progress")
+                goBack()
+            }
+
+            // Personal records from completed trainings.
+            let records = app.buttons["personal-records-row"].firstMatch
+            if !records.exists { app.swipeUp() }
+            if records.waitForExistence(timeout: 5) {
+                records.tap()
+                waitForContent()
+                takeScreenshot("client", "personal-records")
+                goBack()
             }
         }
 
@@ -272,6 +283,19 @@ final class AppStoreScreenshotTests: XCTestCase {
         tab("Trainings").tap()
         waitForContent()
         takeScreenshot("client", "trainings")
+
+        // Workouts from other devices (Apple Health), then back to all.
+        let filter = app.segmentedControls["trainings-filter"].firstMatch
+        if filter.waitForExistence(timeout: 5) {
+            let other = filter.buttons["Other activities"]
+            if other.exists {
+                other.tap()
+                waitForContent(seconds: 2)
+                takeScreenshot("client", "external-activities")
+                filter.buttons.element(boundBy: 0).tap()
+                waitForContent(seconds: 1)
+            }
+        }
 
         let trainingRow = app.buttons["training-row"].firstMatch
         if trainingRow.waitForExistence(timeout: 5) {
