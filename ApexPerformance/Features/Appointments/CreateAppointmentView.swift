@@ -613,7 +613,7 @@ struct CreateAppointmentView: View {
         
         let url = AppEnvironment.apiURL.appendingPathComponent("appointment-requests/join/\(appointmentId)")
         
-        let response: StatusResponse = try await APIClient.shared.request(url, method: HTTPMethod.get, body: nil)
+        let response: StatusResponse = try await APIClient.shared.request(url, method: .post, body: APIClient.emptyBody)
         
         return response
     }

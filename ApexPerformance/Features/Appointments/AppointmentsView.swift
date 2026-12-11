@@ -604,7 +604,7 @@ struct AppointmentsView: View {
         
         do {
             let url = AppEnvironment.apiURL.appendingPathComponent("appointment-requests/\(action)/\(request.id.uuidString)")
-            let _: StatusResponse = try await APIClient.shared.request(url)
+            let _: StatusResponse = try await APIClient.shared.request(url, method: .post, body: APIClient.emptyBody)
             
             toastManager.show(
                 action == "approve" ? "request_approved_successfully" : "request_rejected_successfully",
@@ -873,7 +873,7 @@ struct AppointmentsView: View {
         
         do {
             let url = AppEnvironment.apiURL.appendingPathComponent("appointments/approve/\(appointment.id.uuidString)")
-            let _: StatusResponse = try await APIClient.shared.request(url)
+            let _: StatusResponse = try await APIClient.shared.request(url, method: .post, body: APIClient.emptyBody)
             
             toastManager.show("appointment_approved_successfully", type: .success)
             
@@ -891,7 +891,7 @@ struct AppointmentsView: View {
         
         do {
             let url = AppEnvironment.apiURL.appendingPathComponent("appointments/decline/\(appointment.id.uuidString)")
-            let _: StatusResponse = try await APIClient.shared.request(url)
+            let _: StatusResponse = try await APIClient.shared.request(url, method: .post, body: APIClient.emptyBody)
             
             toastManager.show("appointment_declined_successfully", type: .success)
             
@@ -909,7 +909,7 @@ struct AppointmentsView: View {
         
         do {
             let url = AppEnvironment.apiURL.appendingPathComponent("recurring-appointments/generate-next-week")
-            let _: Int = try await APIClient.shared.request(url)
+            let _: Int = try await APIClient.shared.request(url, method: .post, body: APIClient.emptyBody)
             
             toastManager.show("recurring_appointments_generated_successfully", type: .success)
 

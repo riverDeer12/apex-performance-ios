@@ -1789,12 +1789,12 @@ fileprivate struct Fixtures {
         if route("GET", "appointment-types") != nil {
             return .json(appointmentTypes)
         }
-        if route("GET", "recurring-appointments/generate-next-week") != nil {
+        if route("POST", "recurring-appointments/generate-next-week") != nil {
             // Number of appointments created.
             return Reply(data: Data("3".utf8))
         }
-        // Approving, declining, canceling and joining are GET requests.
-        if route("GET", "appointments/*/*") != nil || route("GET", "appointment-requests/*/*") != nil {
+        // Approving, declining, canceling and joining are POST requests without data.
+        if route("POST", "appointments/*/*") != nil || route("POST", "appointment-requests/*/*") != nil {
             return statusReply
         }
         if route("POST", "time-slots/available") != nil {
@@ -2077,7 +2077,7 @@ extension DemoAPI {
             check([TimeSlot].self, "time-slots/available", method: "POST", as: .client,
                   body: jsonBody(["coaches": [coachId.uuidString], "day": "2026-10-21"])),
             check(StatusResponse.self, "appointments", method: "POST", as: .client, body: jsonBody([:])),
-            check(StatusResponse.self, "appointment-requests/join/\(id(.appointment, 21).uuidString)", as: .client),
+            check(StatusResponse.self, "appointment-requests/join/\(id(.appointment, 21).uuidString)", method: "POST", as: .client),
             check([ChatConversation].self, "chat/conversations", as: .client),
             check([ChatMessage].self, "chat/conversations/\(conversation)/messages?take=50", as: .client),
             check([ChatContact].self, "chat/contacts", as: .client),
@@ -2103,9 +2103,9 @@ extension DemoAPI {
             check(Client.self, "clients/\(marko)", method: "PUT", as: .coach, body: clientBody),
             check(AppointmentsStatus.self, "appointments", as: .coach),
             check([AppointmentRequest].self, "appointment-requests/pending", as: .coach),
-            check(StatusResponse.self, "appointments/approve/\(id(.appointment, 3).uuidString)", as: .coach),
-            check(StatusResponse.self, "appointment-requests/approve/\(id(.request, 10).uuidString)", as: .coach),
-            check(Int.self, "recurring-appointments/generate-next-week", as: .coach),
+            check(StatusResponse.self, "appointments/approve/\(id(.appointment, 3).uuidString)", method: "POST", as: .coach),
+            check(StatusResponse.self, "appointment-requests/approve/\(id(.request, 10).uuidString)", method: "POST", as: .coach),
+            check(Int.self, "recurring-appointments/generate-next-week", method: "POST", as: .coach),
             check([Training].self, "trainings", as: .coach),
             check(Training.self, "trainings", method: "POST", as: .coach, body: trainingBody),
             check(Training.self, "trainings/\(training)", method: "PUT", as: .coach, body: trainingBody),

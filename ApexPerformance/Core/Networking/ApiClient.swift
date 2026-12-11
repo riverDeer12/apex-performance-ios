@@ -46,6 +46,11 @@ final class APIClient {
         return decoder
     }()
     
+    /// Body of a POST that sends no data, e.g. approving an appointment. Actions that change
+    /// data never go by GET; an empty JSON body also gives the request a Content-Length,
+    /// which the server (IIS) requires on a POST.
+    static let emptyBody = Data("{}".utf8)
+
     func request<T: Decodable>(
         _ url: URL,
         method: HTTPMethod = .get,

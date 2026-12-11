@@ -206,7 +206,7 @@ struct AppointmentRequestDetailsView: View {
     
     private func processRequest(action: String) async throws {
         let url = AppEnvironment.apiURL.appendingPathComponent("appointment-requests/\(action)/\(request.id.uuidString)")
-        let _: StatusResponse = try await APIClient.shared.request(url)
+        let _: StatusResponse = try await APIClient.shared.request(url, method: .post, body: APIClient.emptyBody)
     }
 }
 

@@ -326,7 +326,7 @@ Testovi ne zovu stvarni server.
 
 ## 9. Poznata ograničenja i nalazi
 
-Uočeno pri pisanju dokumentacije i testova. Nalazi 1–9 ispravljeni su 2026-12-10 (grana `fix/preostali-nalazi`); otvoren je samo nalaz 10.
+Uočeno pri pisanju dokumentacije i testova. Nalazi 1–9 ispravljeni su 2026-12-10 (grana `fix/preostali-nalazi`), nalaz 10 2026-12-11.
 
 | # | Što | Gdje | Stanje |
 |---|---|---|---|
@@ -339,4 +339,4 @@ Uočeno pri pisanju dokumentacije i testova. Nalazi 1–9 ispravljeni su 2026-12
 | 7 | Decimalni zarez ovisio je o mjestu (`SetPace` uvijek `hr_HR`, ostalo jezik uređaja) | `SetPace`, `PersonalRecordFormat`, kotačići brojeva, mjere, napredak, Zdravlje | **Ispravljeno:** svi brojevi idu kroz `AppNumber` (`AppLanguage.swift`) s jezikom aplikacije (`AppLanguage.locale`): „72,5 kg” na hr/it/de, „72.5 kg” na en. Datumi i vremena (`.formatted(date:time:)`) i dalje prate postavke uređaja. |
 | 8 | Prazni testovi iz predloška Xcodea | `testExample`, `testPerformanceExample` | **Obrisano.** |
 | 9 | Unit testovi nisu imali stalni CI | `.github/workflows` | **Ispravljeno:** workflow „Unit tests” (`unit-tests.yml`), vidi poglavlje 8. |
-| 10 | Radnje koje mijenjaju stanje idu GET zahtjevom | odobri/odbij/otkaži termin, odobri/odbij zahtjev, pridruživanje, generiranje rasporeda (`AppointmentsView`, `AppointmentDetailsView`, `AppointmentRequestDetailsView`, `CreateAppointmentView`) | Otvoreno: GET bi trebao biti bez posljedica (cache, ponovljeni zahtjevi), a ugovor određuje backend. Prijedlog: u dogovoru s backendom prijeći na POST/PUT, zadržati GET privremeno radi starijih verzija. |
+| 10 | Radnje koje mijenjaju stanje idu GET zahtjevom | odobri/odbij/otkaži termin, odobri/odbij zahtjev, pridruživanje, generiranje rasporeda (`AppointmentsView`, `AppointmentDetailsView`, `AppointmentRequestDetailsView`, `CreateAppointmentView`) | **Ispravljeno (2026-12-11):** te radnje idu `POST`-om s praznim JSON tijelom (`APIClient.emptyBody`); demo API i `DemoAPITests` isto. API još neko vrijeme prima i GET za starije verzije aplikacije. |

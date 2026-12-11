@@ -210,7 +210,7 @@ struct AppointmentDetailsView: View {
     private func cancelAppointmentRequest() async throws -> StatusResponse {
         let url = AppEnvironment.apiURL.appendingPathComponent("appointments/cancel/" + appointment.id.uuidString)
         
-        let response: StatusResponse = try await APIClient.shared.request(url)
+        let response: StatusResponse = try await APIClient.shared.request(url, method: .post, body: APIClient.emptyBody)
         
         return response;
     }
