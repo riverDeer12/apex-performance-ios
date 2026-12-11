@@ -5,11 +5,11 @@
 - **Projekt:** Apex Performance – iOS
 - **Klijent:** Apex Performance (fitness studio)
 - **Status:** Aktivan
-- **Verzija:** 1.20
+- **Verzija:** 1.21
 - **Zadnje ažurirano:** 2026-12-11
 
 ## Zadnje isporučeno
-- 2026-12-11 Novi App Store screenshotovi (aktivnosti s drugih uređaja, osobni rekordi, pregled dana prvi) i What's New za sljedeću verziju
+- 2026-12-11 Store build 1.21 (25): novi App Store screenshotovi (pregled dana, aktivnosti s drugih uređaja, osobni rekordi prvi), What's New i build postavljeni u App Store Connect
 - 2026-12-11 iOS 1.20 odobrena i objavljena na App Storeu
 - 2026-12-11 Dokumentacija usklađena s POST radnjama; novi unit testovi (prazno tijelo POST-a, YouTube poveznice)
 - 2026-12-11 Rotiran Google API ključ za slanje mailova (GitHub secret scanning); zadatak riješen
@@ -17,7 +17,7 @@
 - 2026-12-10 Store build 1.20: jasne poruke kod prijave, lozinka od najmanje 8 znakova, ispravljeni tekstovi
 
 ## Čeka
-- iOS store build 1.21 s novim screenshotovima: pokreće se; nakon obrade slanje na review (na vlasniku).
+- iOS 1.21 pripremljena u App Store Connectu; slanje na review (na vlasniku).
 - Android 1.48 na zatvorenom testiranju; za produkciju treba dovoljno testera (na vlasniku).
 
 ## Klijent
