@@ -4,6 +4,8 @@ Apex Performance je aplikacija studija za personalne treninge. U njoj klijenti r
 
 Priručnik opisuje aplikaciju na hrvatskom jeziku; nazivi gumba i ekrana napisani su **podebljano**, točno kako ih aplikacija prikazuje.
 
+Slike u priručniku snimljene su na iPhoneu s aplikacijom na engleskom jeziku i s izmišljenim demo podacima (osobe na slikama ne postoje). Na hrvatskom su raspored i gumbi isti, samo su natpisi prevedeni.
+
 ## Sadržaj
 
 1. [Početak rada](#1-početak-rada)
@@ -27,7 +29,8 @@ Račun ne otvarate sami: klijenta u aplikaciju dodaje trener ili administrator s
 2. Upišite **Korisničko ime** i **Lozinka** (ikona oka prikazuje ili skriva lozinku).
 3. Dodirnite **Prijava**.
 
-> Slika: ekran za prijavu s poljima Korisničko ime i Lozinka.
+<p align="center"><img src="slike/client-language.jpg" width="280" alt="Ekran za prijavu s otvorenim izbornikom jezika"></p>
+<p align="center"><em>Ekran za prijavu: korisničko ime, lozinka i izbornik jezika (ikona globusa).</em></p>
 
 Ako ste dugo bili prijavljeni, aplikacija vas može odjaviti uz poruku **Sesija je istekla. Prijavi se ponovno.** – samo se ponovno prijavite.
 
@@ -71,11 +74,15 @@ Klijenti na individualnim treninzima moraju prije korištenja aplikacije prihvat
 3. Ako prihvaćate kao roditelj ili skrbnik maloljetnog klijenta, označite **Prihvaćam kao roditelj/skrbnik maloljetnog klijenta** i upišite **Ime i prezime roditelja/skrbnika**. Za klijente od 14 do 18 godina možete označiti i **Odobravam da klijent (14–18 godina) samostalno dolazi na treninge i odlazi s njih**.
 4. Dodirnite **Prihvaćam**.
 
+<p align="center"><img src="slike/client-cooperation-rules.jpg" width="280" alt="Prihvaćanje pravila suradnje"></p>
+<p align="center"><em>Pravila suradnje prije prvog korištenja.</em></p>
+
 Ako se pravila u međuvremenu promijene, aplikacija javi **Pravila su u međuvremenu promijenjena, pročitaj novu verziju.** i traži ponovno prihvaćanje. Prihvaćena verzija vidi se u **Profil**u.
 
 ### Početna
 
-> Slika: početna klijenta s karticom sljedećeg treninga i paketom.
+<p align="center"><img src="slike/client-home.jpg" width="280" alt="Početna klijenta"></p>
+<p align="center"><em>Početna: sljedeći trening, paket, cilj i prečaci.</em></p>
 
 Na početnoj su:
 
@@ -97,6 +104,9 @@ Na početnoj su:
 
 Ispod su **Nadolazeći termini** (i oni **Na čekanju**) te gumb **Rezerviraj termin**. Kad paket uskoro istječe ili je istekao, stiže obavijest koja otvara ovaj ekran.
 
+<p align="center"><img src="slike/client-package.jpg" width="280" alt="Moj paket"></p>
+<p align="center"><em>Moj paket s odrađenim, rezerviranim i preostalim terminima.</em></p>
+
 ### Rezervacija termina
 
 1. **Termini** › **Rezerviraj termin** (ili isti gumb na **Početna**).
@@ -117,6 +127,9 @@ Rezervacija čeka potvrdu trenera i vidi se pod **Čeka potvrdu trenera**. Kad j
 - Za otkazivanje: u detaljima termina **Pošalji zahtjev za otkazivanje**, upišite razlog i dodirnite **Pošalji zahtjev**. Termin otkazuje trener; vi šaljete zahtjev.
 - Ikona zahtjeva na vrhu ekrana **Termini** otvara **Zahtjevi termina** s vašim poslanim zahtjevima i statusom: **Na čekanju**, **U obradi**, **Odobren**, **Odbijen**, **Otkazan**.
 
+<p align="center"><img src="slike/client-appointments.jpg" width="260" alt="Termini klijenta"> &nbsp; <img src="slike/client-requests.jpg" width="260" alt="Zahtjevi termina"></p>
+<p align="center"><em>Lijevo: kalendar termina s gumbom za rezervaciju. Desno: poslani zahtjevi i njihov status.</em></p>
+
 ### Treninzi
 
 Kartica **Treninzi** (**Moji treninzi**):
@@ -125,6 +138,9 @@ Kartica **Treninzi** (**Moji treninzi**):
 - **Odrađeni treninzi** – treninzi koje je trener označio kao odrađene. Planirani trening postaje vidljiv tek tada (**Trening će biti vidljiv kad ga trener označi kao završen.**).
 - Prekidač **Prikaz**: **Svi** ili **Ostale aktivnosti** (aktivnosti s drugih uređaja).
 - **Pretraži treninge** traži po nazivu i vježbama.
+
+<p align="center"><img src="slike/client-trainings.jpg" width="260" alt="Moji treninzi"> &nbsp; <img src="slike/client-training-details.jpg" width="260" alt="Detalji treninga"></p>
+<p align="center"><em>Lijevo: popis treninga. Desno: detalji odrađenog treninga s vježbama i serijama.</em></p>
 
 Dodir na trening otvara vježbe i serije (ponavljanja, kg, vrijeme ili udaljenost), **Bilješke**, **Vrijeme treninga** (početak, kraj, trajanje) i **Puls** ako ga je mobitel izmjerio. Vježbe u super seriji označene su kao „2a”, „2b”; **Drop set** je serija s manjom težinom odmah nakon prethodne. Dodir na vježbu otvara opis i video.
 
@@ -140,6 +156,9 @@ Dodir na trening otvara vježbe i serije (ponavljanja, kg, vrijeme ili udaljenos
 - **Mjesečni osvrt trenera** i **Prethodni osvrti**.
 - **Tjelesna masa**, **Opsezi tijela** i **Prikaži sve mjere** (mjere upisuje trener).
 
+<p align="center"><img src="slike/client-body-progress.jpg" width="250" alt="Napredak"> &nbsp; <img src="slike/client-training-progress.jpg" width="250" alt="Trenažni napredak"> &nbsp; <img src="slike/client-personal-records.jpg" width="250" alt="Osobni rekordi"></p>
+<p align="center"><em>Napredak, trenažni napredak i osobni rekordi.</em></p>
+
 ### Biblioteka vježbi
 
 S **Početna** otvarate vježbe s uputama i videom. Što vidite ovisi o planu:
@@ -151,6 +170,9 @@ S **Početna** otvarate vježbe s uputama i videom. Što vidite ovisi o planu:
 | Membership | nema biblioteke |
 
 Zvjezdicom označite vježbu kao favorit (**Dodaj u favorite**), a filtar **Favoriti** prikazuje samo njih.
+
+<p align="center"><img src="slike/client-workout.jpg" width="260" alt="Vježba s videom"> &nbsp; <img src="slike/client-workout-muscles.jpg" width="260" alt="Mišići koje vježba zahvaća"></p>
+<p align="center"><em>Vježba s opisom i videom te mišići koje zahvaća.</em></p>
 
 ### Apple Health (iPhone)
 
@@ -164,6 +186,9 @@ Povezivanje je dobrovoljno i radi se samo na iPhoneu.
 
 Aktivnost koju ne želite dijeliti otvorite i dodirnite **Ukloni iz Apexa** – ostaje u Apple Healthu i aplikaciji koja ju je zapisala. Aktivnost sa sata koja se poklapa s Apex treningom ne prikazuje se dvaput. Apex ništa ne zapisuje u Apple Health.
 
+<p align="center"><img src="slike/client-external-activities.jpg" width="280" alt="Aktivnosti s drugih uređaja"></p>
+<p align="center"><em>Treninzi › Ostale aktivnosti: aktivnosti s Garmina, Apple Watcha i Strave.</em></p>
+
 ### Poruke s trenerom
 
 1. Gumb za **Poruke** na vrhu ekrana otvara popis razgovora.
@@ -171,6 +196,9 @@ Aktivnost koju ne želite dijeliti otvorite i dodirnite **Ukloni iz Apexa** – 
 3. Upišite poruku (**Napiši poruku...**) i **Pošalji**. Preko **Priloži** šaljete **Slika ili GIF** (do 10 MB).
 
 U izborniku razgovora (**Opcije razgovora**) možete **Blokiraj razgovor** (ni vi ni trener ne možete pisati dok ga ne odblokirate; poruke ostaju) i **Prijavi razgovor** (prijava i zadnje poruke idu administratoru). Ako je trener isključio chat, piše **Ovaj chat je isključen, nove poruke se ne mogu slati.** Poruke se spremaju šifrirane.
+
+<p align="center"><img src="slike/client-chat.jpg" width="280" alt="Razgovor s trenerom"></p>
+<p align="center"><em>Razgovor s trenerom: poruke, slike i podijeljene vježbe.</em></p>
 
 ---
 
@@ -180,7 +208,8 @@ Trener ima kartice **Termini**, **Treninzi**, **Vježbe**, **Klijenti** i **Prof
 
 ### Termini
 
-> Slika: pregled „Danas” s današnjim terminima i treninzima u tijeku.
+<p align="center"><img src="slike/coach-today.jpg" width="260" alt="Pregled Danas"> &nbsp; <img src="slike/coach-appointments.jpg" width="260" alt="Kalendar termina"></p>
+<p align="center"><em>Lijevo: pregled „Danas” s današnjim terminima i treninzima u tijeku. Desno: kalendar.</em></p>
 
 Na vrhu odaberite **Danas** ili **Kalendar**.
 
@@ -204,7 +233,8 @@ Ikona zahtjeva na vrhu otvara **Zahtjevi termina**. Dodir na zahtjev otvara **De
 1. **Klijenti** prikazuje popis s **Pretraži klijente** i filtrom **Plan** (**Svi planovi**, planovi studija). Uz klijenta piše koliko mu je termina preostalo ili **Nema preostalih termina**.
 2. **Dodaj klijenta**: **Ime**, **Prezime**, **E-mail**, **Mobitel**, **Preostali termini**, **Plan**; spremite. Trener koji dodaje klijenta automatski mu postaje trener.
 
-> Slika: detalji klijenta s treninzima, ciljem i planom.
+<p align="center"><img src="slike/coach-clients.jpg" width="260" alt="Popis klijenata"> &nbsp; <img src="slike/coach-client-details.jpg" width="260" alt="Detalji klijenta"></p>
+<p align="center"><em>Lijevo: popis klijenata. Desno: detalji klijenta s treninzima, aktivnostima i rekordima.</em></p>
 
 Detalji klijenta sadrže:
 
@@ -224,13 +254,17 @@ Detalji klijenta sadrže:
 
 Promjene osnovnih podataka spremaju se gumbom na vrhu ekrana (**Uspješno ažurirani korisnički podatci.**).
 
+<p align="center"><img src="slike/coach-client-progress.jpg" width="260" alt="Napredak klijenta"> &nbsp; <img src="slike/coach-client-measurements-fms.jpg" width="260" alt="Mjere i FMS"></p>
+<p align="center"><em>Niže u detaljima klijenta: tjelesna masa, mjere i FMS.</em></p>
+
 ### Treninzi
 
 Kartica **Treninzi** prikazuje **Treninzi svih klijenata** s **Pretraži treninge**, filtrom **Status** (**Svi**, **Planiran**, **Odrađen**) i **Filtriraj po klijentu**. Odatle su dostupni i **Predlošci treninga** i **Osobni rekordi**.
 
 #### Novi trening
 
-> Slika: obrazac treninga s vježbama i serijama.
+<p align="center"><img src="slike/coach-training-form.jpg" width="280" alt="Obrazac treninga"></p>
+<p align="center"><em>Obrazac treninga: serije, „Prošli put” desno, brzi gumbi i kopiranje serija.</em></p>
 
 1. **Treninzi** › **Novi trening** › odaberite klijenta (ili **Novi trening** u detaljima klijenta).
 2. Po želji **Iz predloška** (popunjava naziv, bilješku i vježbe) ili **Ponovi zadnji trening**.
@@ -272,6 +306,9 @@ Dugi pritisak na trening ili izbornik **Radnje treninga**: **Uredi trening**, **
 - Nova vježba / uređivanje: **Naziv** i **Opis** (**Hrvatski**, **Engleski**), **Poveznica na video (YouTube)**, **Poveznica na sličicu** (prazno = sličica s YouTubea), **Kategorija**, **Vrste vježbi**, **Zahvaćeni mišići** (**Primarni** / **Sekundarni**; ako ih ne odaberete, odrede se prema nazivu), **Udaljenost i pace** (za hodanje, veslanje, bicikl).
 - Vježba se briše u detaljima (**Obriši vježbu**) ili dugim pritiskom na popisu.
 
+<p align="center"><img src="slike/coach-workouts.jpg" width="260" alt="Biblioteka vježbi"> &nbsp; <img src="slike/coach-workout-categories.jpg" width="260" alt="Vježbe jedne kategorije"></p>
+<p align="center"><em>Lijevo: sve vježbe s favoritima. Desno: vježbe odabrane kategorije.</em></p>
+
 ### Poruke s klijentima
 
 Gumb **Poruke** › **Novi razgovor** › **Odaberi klijenta**, ili **Poruke** u detaljima klijenta. U razgovoru možete slati tekst, slike i GIF-ove te **Podijeli vježbu**. Prekidač **Chat uključen** u izborniku razgovora uključuje ili isključuje pisanje; isključen chat klijent može samo čitati. Ako je klijent blokirao razgovor, piše **Klijent je blokirao ovaj razgovor.** i ne možete ga uključiti.
@@ -307,11 +344,17 @@ Koje kartice administrator vidi ovisi o dozvolama računa (npr. bez dozvole za t
 | **Jezik** | jezik aplikacije |
 | **Odjava** | nakon potvrde (**Želiš li se odjaviti?**) |
 
+<p align="center"><img src="slike/client-profile.jpg" width="280" alt="Profil"></p>
+<p align="center"><em>Profil klijenta s preostalim terminima i upravljanjem profilom.</em></p>
+
 ### Obavijesti
 
 Zvonce na vrhu ekrana pokazuje broj nepročitanih obavijesti. Dodir otvara **Obavijesti**; dodir na obavijest otvara ono na što se odnosi (trening, termin, poruku, paket…). U izborniku **Opcije obavijesti**: **Označi sve kao pročitano** i **Obriši pročitane**.
 
 Iste obavijesti stižu i na mobitel; dodir na njih otvara odgovarajući ekran.
+
+<p align="center"><img src="slike/client-notifications.jpg" width="280" alt="Obavijesti"></p>
+<p align="center"><em>Obavijesti iza zvonca.</em></p>
 
 ### Widget na početnom zaslonu
 
@@ -331,8 +374,10 @@ Ako zatvarate obrazac s nespremljenim promjenama, aplikacija pita **Odbaciti pro
 
 ## 6. Česta pitanja i rješavanje problema
 
-**Ne mogu se prijaviti, piše „Greška mreže”.**
-Provjerite internetsku vezu. Ista poruka trenutno se prikazuje i kad su korisničko ime ili lozinka pogrešni, pa ih provjerite ili zatražite novu lozinku preko **Zaboravljena lozinka?**.
+**Ne mogu se prijaviti.**
+- **Pogrešno korisničko ime ili lozinka.** – provjerite podatke ili zatražite novu lozinku preko **Zaboravljena lozinka?**.
+- **Previše pokušaja. Pričekaj malo pa pokušaj ponovno.** – pričekajte nekoliko minuta.
+- **Greška mreže. Pokušaj ponovno.** – provjerite internetsku vezu.
 
 **Ne vidim trening koji smo danas odradili.**
 Klijent vidi trening kad ga trener pokrene (**Treninzi u tijeku**) ili označi kao odrađen. Planirani trening nije vidljiv klijentu.
