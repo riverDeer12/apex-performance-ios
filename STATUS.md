@@ -9,12 +9,12 @@
 - **Zadnje ažurirano:** 2026-12-13
 
 ## Zadnje isporučeno
+- 2026-12-13 CLAUDE.md: prije svakog rada povlači se zadnje stanje `production`
 - 2026-12-12 iOS 1.21 (25) odobrena i objavljena na App Storeu
 - 2026-12-11 Store build 1.21 (25): novi App Store screenshotovi (pregled dana, aktivnosti s drugih uređaja, osobni rekordi prvi), What's New i build postavljeni u App Store Connect
 - 2026-12-11 iOS 1.20 odobrena i objavljena na App Storeu
 - 2026-12-11 Dokumentacija usklađena s POST radnjama; novi unit testovi (prazno tijelo POST-a, YouTube poveznice)
 - 2026-12-11 Rotiran Google API ključ za slanje mailova (GitHub secret scanning); zadatak riješen
-- 2026-12-11 Odobravanje, odbijanje, otkazivanje, pridruživanje i generiranje rasporeda idu POST-om (ulazi u sljedeći store build)
 
 ## Čeka
 - Ništa otvoreno za iOS: 1.21 je objavljena na App Storeu.

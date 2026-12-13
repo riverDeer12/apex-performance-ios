@@ -1,5 +1,11 @@
 # Apex Performance iOS
 
+## Before any work
+
+1. Before starting any work, `git checkout production && git pull origin production --ff-only`
+   so the change is made on the latest code (no need for the user to ask). Then branch off
+   `production` for the change.
+
 ## App Store releases
 
 A release is the TestFlight workflow run on `production` with `app: store`.
