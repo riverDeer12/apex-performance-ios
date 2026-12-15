@@ -6,6 +6,15 @@
    so the change is made on the latest code (no need for the user to ask). Then branch off
    `production` for the change.
 
+## Branches cleanup
+
+Always delete branches that are already merged into `production` or no longer needed,
+locally and on GitHub, without being asked (after merging a PR, delete its branch).
+Never delete `production`, `store-screenshots` or `store-status` (workflows write to the
+last two). A merged branch (`git branch -r --merged origin/production`) is safe to delete;
+an unmerged one only when it is clearly obsolete — if unsure, or it may still be in use,
+ask first. Report which branches were deleted.
+
 ## App Store releases
 
 A release is the TestFlight workflow run on `production` with `app: store`.
