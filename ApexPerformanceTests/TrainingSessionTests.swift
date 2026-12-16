@@ -339,4 +339,48 @@ final class TrainingSessionTests: XCTestCase {
         session.remove(marko.id)
         XCTAssertNil(session.takeExercisesToCopy(into: ivan.id))
     }
+
+    func testTrainingWithoutANameGetsTheOthersName() throws {
+        var session = session(ana, marko)
+        session.update(ana.id) { $0.trainingName = "Noge" }
+        session.noteExercises([exercise(squat)], of: ana.id)
+        let copy = try XCTUnwrap(session.takeExercisesToCopy(into: marko.id))
+        XCTAssertEqual(copy.trainingName, "Noge")
+
+        // Its own name is kept; only the name is copied when the exercises are there.
+        session.update(marko.id) { $0.trainingName = "Leđa" }
+        session.noteExercises([exercise(squat), exercise(bench)], of: ana.id)
+        XCTAssertNil(session.takeExercisesToCopy(into: marko.id)?.trainingName)
+
+        var other = self.session(ana, ivan)
+        other.update(ana.id) { $0.trainingName = "Noge" }
+        let nameOnly = try XCTUnwrap(other.takeExercisesToCopy(into: ivan.id))
+        XCTAssertTrue(nameOnly.exercises.isEmpty)
+        XCTAssertEqual(nameOnly.trainingName, "Noge")
+    }
+
+    // MARK: - What keeps Save from saving
+
+    func testSaveShowsTheFirstIncompleteTraining() throws {
+        var session = session(ana, marko, ivan)
+        // Nothing told yet: the shown one (Ivan, added last) needs its name.
+        XCTAssertEqual(session.firstIncomplete?.participant.id, ivan.id)
+        session.update(ana.id) { $0.isValid = true }
+        session.update(marko.id) { $0.problem = .exerciseNotPicked }
+        session.update(ivan.id) { $0.problem = .missingName }
+        // Ivan is shown: his training is told first.
+        var incomplete = try XCTUnwrap(session.firstIncomplete)
+        XCTAssertEqual(incomplete.participant.id, ivan.id)
+        XCTAssertEqual(incomplete.problem, .missingName)
+
+        session.select(ana.id)
+        incomplete = try XCTUnwrap(session.firstIncomplete)
+        XCTAssertEqual(incomplete.participant.id, marko.id)
+        XCTAssertEqual(incomplete.problem, .exerciseNotPicked)
+
+        session.update(marko.id) { $0.isValid = true }
+        session.update(ivan.id) { $0.isValid = true }
+        XCTAssertNil(session.firstIncomplete?.participant)
+        XCTAssertTrue(session.canSave)
+    }
 }

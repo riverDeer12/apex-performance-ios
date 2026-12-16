@@ -151,7 +151,8 @@ struct TrainingSessionFormView: View {
                             }
                         }
                     }
-                    .disabled(!session.canSave)
+                    // Not greyed out: a tap on an unfinished training tells what is missing.
+                    .disabled(session.isSaving)
                     .accessibilityIdentifier("training-session-save")
                 }
                 ToolbarItem(placement: .cancellationAction) {
@@ -216,6 +217,7 @@ struct TrainingSessionFormView: View {
                     participant.saved = report.saved
                     participant.isQueued = report.isQueued
                     participant.queueKey = report.queueKey
+                    participant.problem = report.problem
                 }
                 session.noteExercises(report.exercises, of: id)
             },
@@ -567,9 +569,25 @@ struct TrainingSessionFormView: View {
     // MARK: - Save
 
     private func saveAll() {
+        if let incomplete = session.firstIncomplete {
+            // The training that can't be saved yet is shown, with what it needs.
+            withAnimation(.easeInOut(duration: 0.15)) { session.select(incomplete.participant.id) }
+            toastManager.show(Self.problemMessage(incomplete.problem, name: incomplete.participant.shortName),
+                              type: .error)
+            return
+        }
         startsOnSave = session.participants.contains(where: \.startsOnSave)
         guard !session.beginSaveAll().isEmpty else { return }
         saveRequest += 1
+    }
+
+    /// "Marko: write the training's name".
+    static func problemMessage(_ problem: TrainingSession.TrainingProblem, name: String) -> LocalizedStringKey {
+        switch problem {
+        case .missingName: return "training_missing_name \(name)"
+        case .exerciseNotPicked: return "training_missing_exercise \(name)"
+        case .invalidValues: return "training_invalid_values \(name)"
+        }
     }
 
     private func record(_ outcome: TrainingSession.SaveOutcome, for id: UUID) {

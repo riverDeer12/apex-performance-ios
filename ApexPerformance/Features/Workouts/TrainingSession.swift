@@ -41,6 +41,8 @@ struct TrainingSession {
         var existing: Training? = nil
         // Exercises with a workout picked, in the training's order.
         var exercises: [SessionExercise] = []
+        // What keeps the training from being saved, nil when it can be.
+        var problem: TrainingProblem? = nil
 
         init(id: UUID = UUID(), clientId: UUID, firstName: String?, lastName: String?, pictureUrl: String? = nil) {
             self.id = id
@@ -109,6 +111,17 @@ struct TrainingSession {
         // The client they were entered for first: "Copied from Ana".
         let fromName: String
         let exercises: [SessionExercise]
+        // The others' training name, for a training without one yet.
+        var trainingName: String? = nil
+    }
+
+    /// Why a client's training can't be saved yet, told when Save is tapped.
+    enum TrainingProblem: Equatable {
+        case missingName
+        // An exercise without a workout picked.
+        case exerciseNotPicked
+        // A value out of its limits (reps, weight, distance, note, sets).
+        case invalidValues
     }
 
     enum SaveOutcome: Equatable {
@@ -252,7 +265,8 @@ struct TrainingSession {
     /// have yet, each from the client it was entered for first, with its sets
     /// (the coach changes the reps or weights that differ). Each workout is
     /// copied once, so one the coach removed doesn't come back. A saved
-    /// training opened to edit gets nothing. Nil when there is nothing to copy.
+    /// training opened to edit gets nothing. A training without a name gets
+    /// the others' name too. Nil when there is nothing to copy.
     mutating func takeExercisesToCopy(into id: UUID) -> ExerciseCopy? {
         guard isShared, !isSaving, let target = participant(id), target.existing == nil else { return nil }
         var done = copied[id, default: []]
@@ -280,8 +294,16 @@ struct TrainingSession {
             }
         }
         copied[id] = done
-        guard !result.isEmpty else { return nil }
-        return ExerciseCopy(fromName: sources.map(\.shortName).joined(separator: ", "), exercises: result)
+
+        // Trainings done together are usually called the same.
+        var trainingName: String?
+        if target.trainingName.isEmpty {
+            let named = (sources + participants.filter { $0.id != id }).first { !$0.trainingName.isEmpty }
+            trainingName = named?.trainingName
+        }
+        guard !result.isEmpty || trainingName != nil else { return nil }
+        return ExerciseCopy(fromName: sources.map(\.shortName).joined(separator: ", "), exercises: result,
+                            trainingName: trainingName)
     }
 
     /// The client the workout was entered for first, or the first one who has it.
@@ -334,6 +356,14 @@ struct TrainingSession {
 
     var canSave: Bool {
         !isSaving && participants.allSatisfy(\.isValid)
+    }
+
+    /// The first training that can't be saved yet, the shown one first, and why:
+    /// Save shows it and tells what is missing.
+    var firstIncomplete: (participant: Participant, problem: TrainingProblem)? {
+        let ordered = [active] + others
+        guard let participant = ordered.first(where: { !$0.isValid }) else { return nil }
+        return (participant, participant.problem ?? .missingName)
     }
 
     var hasChanges: Bool {

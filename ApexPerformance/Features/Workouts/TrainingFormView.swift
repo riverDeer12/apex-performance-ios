@@ -1094,8 +1094,16 @@ struct TrainingFormView: View {
             saved: autosaved,
             isQueued: isQueued,
             queueKey: saveKey,
-            exercises: exercises.compactMap(\.sessionExercise)
+            exercises: exercises.compactMap(\.sessionExercise),
+            problem: problem
         )
+    }
+
+    /// What keeps the training from being saved, nil when it can be.
+    private var problem: TrainingSession.TrainingProblem? {
+        if trimmed(name).isEmpty { return .missingName }
+        if exercises.contains(where: { $0.workoutId == nil }) { return .exerciseNotPicked }
+        return exercises.allSatisfy(\.isValid) ? nil : .invalidValues
     }
 
     // Copies already taken in, so showing the form again doesn't add them twice.
@@ -1108,6 +1116,10 @@ struct TrainingFormView: View {
         appliedCopies.insert(copy.id)
         // Taken first, so the copies count as changes of the form.
         if initialFingerprint == nil { initialFingerprint = fingerprint }
+        // The others' training name, when this one has none yet.
+        if trimmed(name).isEmpty, let trainingName = copy.trainingName {
+            name = trainingName
+        }
         let have = Set(exercises.compactMap(\.workoutId))
         let new = copy.exercises.filter { !have.contains($0.workoutId) }
         guard !new.isEmpty else { return }
@@ -1406,6 +1418,7 @@ struct TrainingFormReport: Equatable {
     var queueKey: UUID
     // Exercises with a workout picked, copied into the other clients' trainings.
     var exercises: [TrainingSession.SessionExercise] = []
+    var problem: TrainingSession.TrainingProblem? = nil
 }
 
 // MARK: - Drafts
