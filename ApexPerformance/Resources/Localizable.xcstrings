@@ -19224,6 +19224,35 @@
         }
       }
     },
+    "exercises_copied_from %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Übungen von %@ übernommen – ändere, was anders ist"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exercises copied from %@ – change what is different"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vježbe kopirane od: %@ – promijeni što je drugačije"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esercizi copiati da %@ – modifica ciò che è diverso"
+          }
+        }
+      }
+    },
     "training_session_no_sets %@" : {
       "extractionState" : "manual",
       "localizations" : {

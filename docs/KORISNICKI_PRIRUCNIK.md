@@ -283,6 +283,8 @@ Ograničenja: najviše 50 serija po vježbi, težina do 9999 kg, udaljenost do 5
 
 U obrascu novog treninga **Dodaj klijenta** dodaje drugog klijenta: svaki ima svoj trening (**Odvojeni treninzi · jedno vrijeme**), a vrijeme je zajedničko. Klijente mijenjate karticama na vrhu; ispod vježbi piše što rade ostali (npr. zadnja serija). Dugi pritisak na karticu klijenta nudi **Zatvori karticu**, **Ukloni iz termina** ili **Obriši trening**. **Spremi** sprema sve treninge.
 
+Klijenti koji treniraju zajedno najčešće rade iste vježbe. Kad otvorite karticu drugog klijenta, njegov novi trening dobije vježbe koje ste već unijeli ostalima, sa serijama, ponavljanjima i kilažama, i to od klijenta kojem je vježba prvo unesena (**Vježbe kopirane od: …**). Promijenite samo ono što je drugačije. Vježba koju klijent već ima ne kopira se ponovno, a vježba koju ste mu obrisali ne vraća se. U već spremljene treninge ništa se ne kopira.
+
 #### Vrijeme treninga i puls
 
 U treningu kartica **Vrijeme treninga** ima **Započni trening** i **Završi trening** (te **Poništi vrijeme treninga**). Dok trening traje, prikazuje se na zaključanom zaslonu i u Dynamic Islandu s gumbom **Završi trening**. Ako trening traje već sat vremena, stiže podsjetnik s istim gumbom. Puls (**Najniži**, **Prosjek**, **Najviši**) stiže s klijentovog mobitela kad klijent otvori svoje treninge.

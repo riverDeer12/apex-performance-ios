@@ -184,6 +184,10 @@ struct TrainingFormView: View {
                 .onChange(of: setsFingerprint) { old, new in
                     noteLastSet(old: old, new: new)
                 }
+                // Exercises entered for another client of the session.
+                .onChange(of: session.exerciseCopy?.id, initial: true) { _, _ in
+                    if let copy = session.exerciseCopy { applyCopy(copy) }
+                }
         } else {
             NavigationStack {
                 formContent
@@ -1089,8 +1093,37 @@ struct TrainingFormView: View {
             startsOnSave: startsOnSave,
             saved: autosaved,
             isQueued: isQueued,
-            queueKey: saveKey
+            queueKey: saveKey,
+            exercises: exercises.compactMap(\.sessionExercise)
         )
+    }
+
+    // Copies already taken in, so showing the form again doesn't add them twice.
+    @State private var appliedCopies: Set<UUID> = []
+
+    /// Adds the exercises entered for another client, with their sets, after
+    /// this training's own; the coach then changes what is different.
+    private func applyCopy(_ copy: TrainingSession.ExerciseCopy) {
+        guard !appliedCopies.contains(copy.id) else { return }
+        appliedCopies.insert(copy.id)
+        // Taken first, so the copies count as changes of the form.
+        if initialFingerprint == nil { initialFingerprint = fingerprint }
+        let have = Set(exercises.compactMap(\.workoutId))
+        let new = copy.exercises.filter { !have.contains($0.workoutId) }
+        guard !new.isEmpty else { return }
+        var drafts = new.map(ExerciseDraft.init(copying:))
+        // A new empty exercise at the end (no workout picked yet) stays last,
+        // unless it is in a superset with the one before it.
+        var position = exercises.count
+        if let last = exercises.last, last.workoutId == nil, !last.isSupersetWithPrevious,
+           last.sets.allSatisfy({ $0.request == nil }) {
+            position -= 1
+        }
+        if position == 0 { drafts[0].isSupersetWithPrevious = false }
+        withAnimation {
+            exercises.insert(contentsOf: drafts, at: position)
+        }
+        toastManager.show("exercises_copied_from \(copy.fromName)", type: .info)
     }
 
     // The sets of every exercise, to tell which one the coach just changed.
@@ -1352,6 +1385,8 @@ struct TrainingSessionContext {
     let activityKey: String?
     // Changes when the session's Save is tapped: every form saves its training.
     let saveRequest: Int
+    // Exercises entered for the other clients, for this client's training.
+    var exerciseCopy: TrainingSession.ExerciseCopy? = nil
     // A name was written: the session's time starts.
     let onStart: () -> Void
     let onReport: (TrainingFormReport) -> Void
@@ -1369,6 +1404,8 @@ struct TrainingFormReport: Equatable {
     var saved: Training?
     var isQueued: Bool
     var queueKey: UUID
+    // Exercises with a workout picked, copied into the other clients' trainings.
+    var exercises: [TrainingSession.SessionExercise] = []
 }
 
 // MARK: - Drafts
@@ -1393,6 +1430,38 @@ struct ExerciseDraft: Identifiable {
         isSupersetWithPrevious = exercise.isSupersetWithPrevious
         savedPaceType = exercise.paceType
         sets = exercise.sets.sorted { $0.order < $1.order }.map(SetDraft.init)
+    }
+
+    /// An exercise entered for another client of the session, with its sets;
+    /// its note is that client's, so it isn't copied.
+    init(copying exercise: TrainingSession.SessionExercise) {
+        workoutId = exercise.workoutId
+        isSupersetWithPrevious = exercise.isSupersetWithPrevious
+        savedPaceType = exercise.paceType
+        sets = exercise.sets.map { copied in
+            var set = SetDraft()
+            set.reps = copied.reps
+            set.weight = copied.weight
+            set.isDropSet = copied.isDropSet
+            set.durationSeconds = copied.durationSeconds
+            set.distance = copied.distance
+            return set
+        }
+        if sets.isEmpty { sets = [SetDraft()] }
+    }
+
+    /// The exercise for the session, once its workout is picked.
+    var sessionExercise: TrainingSession.SessionExercise? {
+        guard let workoutId else { return nil }
+        return TrainingSession.SessionExercise(
+            workoutId: workoutId,
+            isSupersetWithPrevious: isSupersetWithPrevious,
+            paceType: savedPaceType,
+            sets: sets.map {
+                TrainingSession.SessionExercise.ExerciseSet(reps: $0.reps, weight: $0.weight, isDropSet: $0.isDropSet,
+                                                            durationSeconds: $0.durationSeconds, distance: $0.distance)
+            }
+        )
     }
 
     var isValid: Bool {
