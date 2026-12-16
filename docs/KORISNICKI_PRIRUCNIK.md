@@ -281,9 +281,9 @@ Ograničenja: najviše 50 serija po vježbi, težina do 9999 kg, udaljenost do 5
 
 #### Zajednički termin (više klijenata istovremeno)
 
-U obrascu novog treninga **Dodaj klijenta** dodaje drugog klijenta: svaki ima svoj trening (**Odvojeni treninzi · jedno vrijeme**), a vrijeme je zajedničko. Klijente mijenjate karticama na vrhu; ispod vježbi piše što rade ostali (npr. zadnja serija). Dugi pritisak na karticu klijenta nudi **Zatvori karticu**, **Ukloni iz termina** ili **Obriši trening**. **Spremi** sprema sve treninge.
+U obrascu novog treninga **Dodaj klijenta** dodaje drugog klijenta: svaki ima svoj trening (**Odvojeni treninzi · jedno vrijeme**), a vrijeme je zajedničko. Klijente mijenjate karticama na vrhu; ispod vježbi piše što rade ostali (npr. zadnja serija). Dugi pritisak na karticu klijenta nudi **Zatvori karticu**, **Ukloni iz termina** ili **Obriši trening**. **Spremi** (kvačica gore desno) sprema sve treninge. Ako nekom treningu nešto nedostaje, aplikacija otvori karticu tog klijenta i napiše što treba (npr. **Marko: upiši naziv treninga**).
 
-Klijenti koji treniraju zajedno najčešće rade iste vježbe. Kad otvorite karticu drugog klijenta, njegov novi trening dobije vježbe koje ste već unijeli ostalima, sa serijama, ponavljanjima i kilažama, i to od klijenta kojem je vježba prvo unesena (**Vježbe kopirane od: …**). Promijenite samo ono što je drugačije. Vježba koju klijent već ima ne kopira se ponovno, a vježba koju ste mu obrisali ne vraća se. U već spremljene treninge ništa se ne kopira.
+Klijenti koji treniraju zajedno najčešće rade iste vježbe. Kad otvorite karticu drugog klijenta, njegov novi trening dobije vježbe koje ste već unijeli ostalima, sa serijama, ponavljanjima i kilažama, i to od klijenta kojem je vježba prvo unesena (**Vježbe kopirane od: …**), a ako klijent još nema naziv treninga, dobije i naziv. Promijenite samo ono što je drugačije. Vježba koju klijent već ima ne kopira se ponovno, a vježba koju ste mu obrisali ne vraća se. U već spremljene treninge ništa se ne kopira.
 
 #### Vrijeme treninga i puls
 
