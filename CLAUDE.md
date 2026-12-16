@@ -6,6 +6,11 @@
    so the change is made on the latest code (no need for the user to ask). Then branch off
    `production` for the change.
 
+2. Push every change as soon as it is done: commit it (with `STATUS.md`), push the branch, open a PR
+   into `production` and merge it once its checks pass, without asking. Don't leave a change only in the
+   local checkout and don't hold it back to batch with later work. A change that doesn't build or fails tests
+   isn't done: fix it first. TestFlight and App Store releases still run only when asked.
+
 ## App Store releases
 
 A release is the TestFlight workflow run on `production` with `app: store`.
