@@ -1,2 +1,3 @@
-• More reliable approving, declining and cancelling of appointments, and joining an appointment.
+• Shared session: an exercise entered for one client is copied to the other clients with its sets, so the coach only changes what is different, such as weight or reps.
+• Shared session: Save tells which client is missing what and opens their training.
 • Minor improvements and fixes.

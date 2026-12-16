@@ -5,19 +5,19 @@
 - **Projekt:** Apex Performance – iOS
 - **Klijent:** Apex Performance (fitness studio)
 - **Status:** Aktivan
-- **Verzija:** 1.21
+- **Verzija:** 1.22 (u pripremi)
 - **Zadnje ažurirano:** 2026-12-16
 
 ## Zadnje isporučeno
+- 2026-12-16 Store build 1.22: What's New (kopiranje vježbi u zajedničkom terminu, poruka na Spremi), bez novih screenshotova
 - 2026-12-16 Radni tijek: svaka izmjena odmah ide u PR i merge u production, bez skupljanja
 - 2026-12-16 Trening više klijenata: kopira se i naziv treninga; kvačica kaže kojem klijentu što nedostaje; mergeano, TestFlight build testne aplikacije
 - 2026-12-16 Trening više klijenata: vježbe unesene jednom klijentu kopiraju se ostalima sa serijama; mergeano, testovi prošli, TestFlight build testne aplikacije
 - 2026-12-13 Korisnički priručnik sa screenshotovima (26 ekrana) i u PDF-u
 - 2026-12-13 CLAUDE.md: prije svakog rada povlači se zadnje stanje `production`
-- 2026-12-12 iOS 1.21 (25) odobrena i objavljena na App Storeu
 
 ## Čeka
-- Isprobati trening više klijenata (kopiranje vježbi i naziva, spremanje) na TestFlightu (na vlasniku), pa store build.
+- Store build 1.22: kad Apple obradi build, poslati na pregled u App Store Connectu (na vlasniku).
 - Android 1.49 na zatvorenom testiranju; za produkciju treba dovoljno testera (na vlasniku).
 
 ## Klijent

@@ -1,2 +1,3 @@
-• Zuverlässigeres Bestätigen, Ablehnen und Absagen von Terminen sowie Teilnehmen an einem Termin.
+• Gemeinsame Einheit: Eine für einen Kunden eingegebene Übung wird mit ihren Sätzen zu den anderen Kunden kopiert, sodass der Coach nur ändert, was anders ist, z. B. Gewicht oder Wiederholungen.
+• Gemeinsame Einheit: Speichern zeigt, welchem Kunden was fehlt, und öffnet sein Training.
 • Kleinere Verbesserungen und Fehlerbehebungen.
