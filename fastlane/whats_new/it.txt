@@ -1,2 +1,3 @@
-• Approvazione, rifiuto e annullamento degli appuntamenti e partecipazione a un appuntamento più affidabili.
+• Sessione condivisa: un esercizio inserito per un cliente viene copiato agli altri clienti con le sue serie, così l'allenatore cambia solo ciò che è diverso, ad esempio peso o ripetizioni.
+• Sessione condivisa: Salva indica a quale cliente manca cosa e apre il suo allenamento.
 • Piccoli miglioramenti e correzioni.

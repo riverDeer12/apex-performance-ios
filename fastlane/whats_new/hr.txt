@@ -1,2 +1,3 @@
-• Pouzdanije odobravanje, odbijanje i otkazivanje termina te pridruživanje terminu.
+• Zajednički termin: vježba unesena jednom klijentu kopira se ostalim klijentima sa serijama, pa trener promijeni samo ono što je drugačije, npr. kilažu ili ponavljanja.
+• Zajednički termin: Spremi kaže kojem klijentu što nedostaje i otvori njegov trening.
 • Manja poboljšanja i ispravci.
