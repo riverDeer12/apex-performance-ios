@@ -192,7 +192,7 @@ Na vrhu ekrana kartica su gumb za poruke (klijent i trener) i zvonce obavijesti 
 | Detalji termina | `AppointmentDetailsView.swift` | klijent šalje zahtjev za otkazivanje s razlogom; osoblje otkazuje termin | svi |
 | Zahtjevi | `AppointmentRequestsView.swift`, `AppointmentRequestDetailsView.swift` | klijent: poslani zahtjevi i status; osoblje: zahtjevi na čekanju, prihvati/odbij | svi |
 | Treninzi (osoblje) | `Features/Workouts/StaffTrainingsView.swift` | pretraga, filtri (status, klijent), novi trening, predlošci, osobni rekordi | trener, admin |
-| Obrazac treninga | `TrainingFormView.swift`, `TrainingSessionFormView.swift`, `TrainingSession.swift` | vježbe, serije, drop set, super serija, „Prošli put”, ponovi zadnji trening, iz predloška; više klijenata u istom terminu („+ Klijent”); trening počinje upisom naziva; spremanje bez veze | trener, admin |
+| Obrazac treninga | `TrainingFormView.swift`, `TrainingSessionFormView.swift`, `TrainingSession.swift` | vježbe, serije, drop set, super serija, „Prošli put”, ponovi zadnji trening, iz predloška; više klijenata u istom terminu („+ Klijent”), a kartica drugog klijenta dobije kopije vježbi unesenih ostalima (`TrainingSession.takeExercisesToCopy`); trening počinje upisom naziva; spremanje bez veze | trener, admin |
 | Vrijeme i puls | `TrainingTimesCard.swift` | početak/kraj treninga, puls s klijentovog mobitela | osoblje bilježi, klijent vidi |
 | Predlošci | `TrainingTemplatesView.swift` | izrada, uređivanje, brisanje, dodjela klijentima za datum | trener, admin |
 | Treninzi klijenta | `CompletedTrainingsView.swift`, `ExternalActivityViews.swift` | treninzi u tijeku i odrađeni, aktivnosti s drugih uređaja, proslava novog rekorda | klijent |

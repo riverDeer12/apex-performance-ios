@@ -242,4 +242,101 @@ final class TrainingSessionTests: XCTestCase {
         XCTAssertNil(TrainingSession(editing: [], selected: nil, startedAt: nil))
         XCTAssertEqual(TrainingSession(editing: [first, second], selected: UUID(), startedAt: nil)?.activeId, ana.id)
     }
+
+    // MARK: - Copying exercises
+
+    private let squat = UUID(), bench = UUID(), row = UUID()
+
+    private func exercise(_ workoutId: UUID, weight: String = "60", superset: Bool = false) -> TrainingSession.SessionExercise {
+        TrainingSession.SessionExercise(workoutId: workoutId, isSupersetWithPrevious: superset,
+                                        sets: [.init(reps: "10", weight: weight), .init(reps: "8", weight: weight)])
+    }
+
+    func testOtherClientGetsTheExercisesWithTheirSets() throws {
+        var session = session(ana, marko)
+        session.noteExercises([exercise(squat), exercise(bench, weight: "40")], of: ana.id)
+        let copy = try XCTUnwrap(session.takeExercisesToCopy(into: marko.id))
+        XCTAssertEqual(copy.fromName, "Ana")
+        XCTAssertEqual(copy.exercises.map(\.workoutId), [squat, bench])
+        XCTAssertEqual(copy.exercises[1].sets.map(\.weight), ["40", "40"])
+        XCTAssertEqual(copy.exercises[0].sets.map(\.reps), ["10", "8"])
+    }
+
+    func testExercisesAreCopiedOnce() {
+        var session = session(ana, marko)
+        session.noteExercises([exercise(squat)], of: ana.id)
+        XCTAssertNotNil(session.takeExercisesToCopy(into: marko.id))
+        // The coach removed it for Marko: it doesn't come back.
+        session.noteExercises([], of: marko.id)
+        XCTAssertNil(session.takeExercisesToCopy(into: marko.id))
+        // A new one of Ana's comes, alone.
+        session.noteExercises([exercise(squat), exercise(bench)], of: ana.id)
+        XCTAssertEqual(session.takeExercisesToCopy(into: marko.id)?.exercises.map(\.workoutId), [bench])
+    }
+
+    func testAnExerciseTheClientHasIsNotCopied() {
+        var session = session(ana, marko)
+        session.noteExercises([exercise(squat)], of: ana.id)
+        session.noteExercises([exercise(squat, weight: "50")], of: marko.id)
+        XCTAssertNil(session.takeExercisesToCopy(into: marko.id))
+    }
+
+    func testCopiesComeFromTheClientTheExerciseWasEnteredForFirst() throws {
+        var session = session(ana, marko, ivan)
+        session.noteExercises([exercise(squat, weight: "50")], of: marko.id)
+        session.noteExercises([exercise(squat, weight: "70"), exercise(bench)], of: ana.id)
+        let copy = try XCTUnwrap(session.takeExercisesToCopy(into: ivan.id))
+        XCTAssertEqual(copy.exercises.map(\.workoutId), [bench, squat])
+        XCTAssertEqual(copy.exercises.first { $0.workoutId == squat }?.sets.first?.weight, "50")
+        XCTAssertEqual(copy.fromName, "Ana, Marko")
+    }
+
+    func testExercisesGoBothWays() {
+        var session = session(ana, marko)
+        session.noteExercises([exercise(squat)], of: ana.id)
+        _ = session.takeExercisesToCopy(into: marko.id)
+        session.noteExercises([exercise(squat), exercise(bench)], of: marko.id)
+        XCTAssertEqual(session.takeExercisesToCopy(into: ana.id)?.exercises.map(\.workoutId), [bench])
+    }
+
+    func testSupersetIsKeptOnlyAfterTheSameExercise() throws {
+        var session = session(ana, marko)
+        session.noteExercises([exercise(squat), exercise(bench, superset: true), exercise(row, superset: true)], of: ana.id)
+        // Marko does the squat already and lost nothing: the superset goes on after it.
+        session.noteExercises([exercise(squat)], of: marko.id)
+        let copy = try XCTUnwrap(session.takeExercisesToCopy(into: marko.id))
+        XCTAssertEqual(copy.exercises.map(\.isSupersetWithPrevious), [true, true])
+
+        var other = self.session(ana, ivan)
+        other.noteExercises([exercise(squat), exercise(bench, superset: true)], of: ana.id)
+        other.noteExercises([exercise(row)], of: ivan.id)
+        // Ivan's last exercise is the row: the squat starts a new one, the bench follows it.
+        let ivanCopy = try XCTUnwrap(other.takeExercisesToCopy(into: ivan.id))
+        XCTAssertEqual(ivanCopy.exercises.map(\.isSupersetWithPrevious), [false, true])
+    }
+
+    func testOnlyNewTrainingsOfASessionGetCopies() {
+        var alone = session(ana)
+        alone.noteExercises([exercise(squat)], of: ana.id)
+        XCTAssertNil(alone.takeExercisesToCopy(into: ana.id))
+
+        var first = ana, second = marko
+        first.existing = training(startedAt: .now)
+        second.existing = training(startedAt: .now)
+        guard var edited = TrainingSession(editing: [first, second], selected: nil, startedAt: nil) else {
+            return XCTFail("session")
+        }
+        edited.noteExercises([exercise(squat)], of: ana.id)
+        XCTAssertNil(edited.takeExercisesToCopy(into: marko.id))
+        // A client added to the saved session gets them.
+        edited.add(ivan)
+        XCTAssertEqual(edited.takeExercisesToCopy(into: ivan.id)?.exercises.map(\.workoutId), [squat])
+    }
+
+    func testRemovedClientsExercisesAreNotCopied() {
+        var session = session(ana, marko, ivan)
+        session.noteExercises([exercise(squat)], of: marko.id)
+        session.remove(marko.id)
+        XCTAssertNil(session.takeExercisesToCopy(into: ivan.id))
+    }
 }

@@ -10,7 +10,8 @@ import SwiftUI
 /// training (the usual training form, one per client, kept while switching),
 /// all of them share one time. Save saves every training as a normal
 /// training of its client; one that fails shows its error and Save tries
-/// again. One Live Activity shows the session ("Ana, Marko").
+/// again. One Live Activity shows the session ("Ana, Marko"). A client's
+/// new training, when shown, gets the exercises entered for the others.
 struct TrainingSessionFormView: View {
     var onSaved: ((Training) -> Void)? = nil
 
@@ -35,6 +36,8 @@ struct TrainingSessionFormView: View {
     @State private var isAddingClient = false
     @State private var removing: TrainingSession.Participant?
     @State private var isConfirmingDiscard = false
+    // Exercises entered for the other clients, for each client's form.
+    @State private var exerciseCopies: [UUID: TrainingSession.ExerciseCopy] = [:]
     // A saved session opened to edit: its trainings are edited together.
     private var isEditing = false
     // When the edited session ended; clients added to it get the same times.
@@ -173,6 +176,8 @@ struct TrainingSessionFormView: View {
                 }
             }
             .onChange(of: activityWish) { _, _ in updateActivity() }
+            // The shown client's training gets the exercises the others have.
+            .onChange(of: session.activeId) { _, id in copyExercises(into: id) }
             // The activity may have gone while the phone was locked.
             .onChange(of: scenePhase) { _, phase in
                 if phase == .active { updateActivity(restartsDraft: true) }
@@ -196,6 +201,7 @@ struct TrainingSessionFormView: View {
             isShared: session.isShared,
             activityKey: id == session.leader.id ? activityKey : nil,
             saveRequest: saveRequest,
+            exerciseCopy: exerciseCopies[id],
             onStart: {
                 session.start(at: .now)
             },
@@ -211,6 +217,7 @@ struct TrainingSessionFormView: View {
                     participant.isQueued = report.isQueued
                     participant.queueKey = report.queueKey
                 }
+                session.noteExercises(report.exercises, of: id)
             },
             onSaveOutcome: { outcome in
                 record(outcome, for: id)
@@ -521,6 +528,15 @@ struct TrainingSessionFormView: View {
             _ = session.remove(participant.id)
         }
         seeds[participant.id] = nil
+        exerciseCopies[participant.id] = nil
+    }
+
+    /// Clients training together mostly do the same exercises: the shown
+    /// client's new training gets those entered for the others, with their
+    /// sets, and the coach changes the reps or weights that differ.
+    private func copyExercises(into id: UUID) {
+        guard let copy = session.takeExercisesToCopy(into: id) else { return }
+        exerciseCopies[id] = copy
     }
 
     /// A new training saved already (e.g. autosaved in the background) is deleted;
@@ -545,6 +561,7 @@ struct TrainingSessionFormView: View {
             _ = session.remove(participant.id)
         }
         seeds[participant.id] = nil
+        exerciseCopies[participant.id] = nil
     }
 
     // MARK: - Save

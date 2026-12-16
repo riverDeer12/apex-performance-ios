@@ -39,6 +39,8 @@ struct TrainingSession {
         var queueKey: UUID? = nil
         // The saved training being edited (a session opened to edit).
         var existing: Training? = nil
+        // Exercises with a workout picked, in the training's order.
+        var exercises: [SessionExercise] = []
 
         init(id: UUID = UUID(), clientId: UUID, firstName: String?, lastName: String?, pictureUrl: String? = nil) {
             self.id = id
@@ -84,6 +86,31 @@ struct TrainingSession {
         }
     }
 
+    /// An exercise of a client's training as it is in the form, so it can be
+    /// copied into the other clients' trainings.
+    struct SessionExercise: Equatable {
+        struct ExerciseSet: Equatable {
+            var reps = ""
+            var weight = ""
+            var isDropSet = false
+            var durationSeconds: Int? = nil
+            var distance = ""
+        }
+
+        let workoutId: UUID
+        var isSupersetWithPrevious = false
+        var paceType: String? = nil
+        var sets: [ExerciseSet] = []
+    }
+
+    /// Exercises copied into a client's training; the id tells one copy from the next.
+    struct ExerciseCopy: Equatable {
+        let id = UUID()
+        // The client they were entered for first: "Copied from Ana".
+        let fromName: String
+        let exercises: [SessionExercise]
+    }
+
     enum SaveOutcome: Equatable {
         case saved
         // No connection: saved later from the queue.
@@ -121,6 +148,11 @@ struct TrainingSession {
     // Forms still saving during a Save of all trainings, and their answers.
     private(set) var pendingSaves: Set<UUID> = []
     private(set) var outcomes: [UUID: SaveOutcome] = [:]
+    // The client each workout was entered for first (workout id → form id).
+    private var exerciseOwners: [UUID: UUID] = [:]
+    // Workouts already copied into a client's training, not copied again
+    // (also when the coach removed them there).
+    private var copied: [UUID: Set<UUID>] = [:]
 
     init(first: Participant, startedAt: Date? = nil) {
         participants = [first]
@@ -185,6 +217,7 @@ struct TrainingSession {
         guard canRemove(id), let index = participants.firstIndex(where: { $0.id == id }) else { return nil }
         let removed = participants.remove(at: index)
         outcomes[id] = nil
+        copied[id] = nil
         if activeId == id {
             activeId = participants[min(index, participants.count - 1)].id
         }
@@ -199,6 +232,65 @@ struct TrainingSession {
     mutating func update(_ id: UUID, _ change: (inout Participant) -> Void) {
         guard let index = participants.firstIndex(where: { $0.id == id }) else { return }
         change(&participants[index])
+    }
+
+    // MARK: - Copying exercises
+
+    /// A client's form told its exercises: the workouts new in the session
+    /// are remembered as entered for this client.
+    mutating func noteExercises(_ exercises: [SessionExercise], of id: UUID) {
+        guard participant(id) != nil else { return }
+        update(id) { $0.exercises = exercises }
+        for exercise in exercises {
+            if let owner = exerciseOwners[exercise.workoutId], participant(owner) != nil { continue }
+            exerciseOwners[exercise.workoutId] = id
+        }
+    }
+
+    /// Clients training together mostly do the same exercises: the exercises
+    /// entered for the other clients that this client's new training doesn't
+    /// have yet, each from the client it was entered for first, with its sets
+    /// (the coach changes the reps or weights that differ). Each workout is
+    /// copied once, so one the coach removed doesn't come back. A saved
+    /// training opened to edit gets nothing. Nil when there is nothing to copy.
+    mutating func takeExercisesToCopy(into id: UUID) -> ExerciseCopy? {
+        guard isShared, !isSaving, let target = participant(id), target.existing == nil else { return nil }
+        var done = copied[id, default: []]
+        var have = Swift.Set(target.exercises.map(\.workoutId))
+        done.formUnion(have)
+        var result: [SessionExercise] = []
+        var sources: [Participant] = []
+        // The last workout of the training as it will be, for supersets.
+        var lastWorkout = target.exercises.last?.workoutId
+
+        for source in participants where source.id != id {
+            for (index, exercise) in source.exercises.enumerated() {
+                let workoutId = exercise.workoutId
+                guard !done.contains(workoutId), !have.contains(workoutId),
+                      owner(of: workoutId)?.id == source.id else { continue }
+                var copy = exercise
+                // Still in a superset only when it follows the same exercise here too.
+                let previous = index > 0 ? source.exercises[index - 1].workoutId : nil
+                copy.isSupersetWithPrevious = exercise.isSupersetWithPrevious && previous != nil && previous == lastWorkout
+                result.append(copy)
+                have.insert(workoutId)
+                done.insert(workoutId)
+                lastWorkout = workoutId
+                if !sources.contains(where: { $0.id == source.id }) { sources.append(source) }
+            }
+        }
+        copied[id] = done
+        guard !result.isEmpty else { return nil }
+        return ExerciseCopy(fromName: sources.map(\.shortName).joined(separator: ", "), exercises: result)
+    }
+
+    /// The client the workout was entered for first, or the first one who has it.
+    private func owner(of workoutId: UUID) -> Participant? {
+        if let id = exerciseOwners[workoutId], let owner = participant(id),
+           owner.exercises.contains(where: { $0.workoutId == workoutId }) {
+            return owner
+        }
+        return participants.first { $0.exercises.contains { $0.workoutId == workoutId } }
     }
 
     // MARK: - Shared time
