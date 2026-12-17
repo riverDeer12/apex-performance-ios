@@ -149,6 +149,7 @@ Glavni modeli (`ApexPerformance/Models/`):
 | `ExternalActivity` | aktivnost s drugog uređaja (Apple Health / Health Connect): vrsta, trajanje, udaljenost, kalorije, puls. |
 | `ChatConversation`, `ChatMessage`, `ChatContact` | razgovor trener–klijent, poruke (tekst, slika/GIF, podijeljena vježba), uključenost i blokiranje. |
 | `CooperationRules` | verzija pravila suradnje, PDF po jeziku, je li prihvaćeno. |
+| `ClientLockStatus` | `isLocked` iz `clients/current-client`: potrošen paket (pravilo je u API-ju); bez polja aplikacija ostaje otvorena. |
 | `Profile` | račun (korisničko ime, e-mail, uloge, tip profila, slika). |
 
 Brisanja treninga, vježbi i predložaka su na API-ju „soft delete”.
@@ -186,6 +187,7 @@ Na vrhu ekrana kartica su gumb za poruke (klijent i trener) i zvonce obavijesti 
 | Početna klijenta | `Features/Home/ClientHomeView.swift` | pozdrav, sljedeći trening s odbrojavanjem, rezervacija, Moj paket, cilj i plan, prečaci (Moji treninzi, Napredak, biblioteka vježbi), dnevni pregled iz Apple Healtha | klijent |
 | Moj paket | `Features/Home/MyPackageView.swift` | odrađeno, rezervirano, za rezervaciju; nadolazeći termini | klijent |
 | Pravila suradnje | `Features/Home/CooperationRulesView.swift` | obavezno prihvaćanje (PDF, roditelj/skrbnik maloljetnika, samostalni dolazak 14–18 g.) | klijent |
+| Potrošen paket | `Features/Home/HomeView.swift` (`ClientLockedView`, `checkLock`) | klijent s `isLocked` ima samo tabove Početna (poruka i gumb na profil) i Profil, bez chata i zvonca; provjera pri otvaranju i povratku u prvi plan | klijent |
 | Obavijesti | `Features/Home/NotificationsView.swift` | popis obavijesti, nepročitane, označi sve kao pročitano, obriši pročitane | klijent, osoblje |
 | Termini | `Features/Appointments/AppointmentsView.swift` | osoblje: „Danas” (današnji termini, treninzi u tijeku, zahtjevi) ili kalendar; odobravanje/odbijanje; generiranje rasporeda za sljedeći tjedan (trener). Klijent: kalendar svojih termina i termina na čekanju | svi |
 | Novi termin | `CreateAppointmentView.swift` | dan, trener, slobodna vremena, vrsta termina, klijenti. Klijent rezervira od sutra; zauzeti termin klijent može zatražiti za pridruživanje, osoblje dodaje klijente u postojeći termin | svi (s dozvolom) |

@@ -24,6 +24,8 @@ struct HomeView: View {
     @State private var showsChat = false
     // Cooperation rules the client has to accept before using the app.
     @State private var rulesToAccept: CooperationRules?
+    // Package used up: only the profile is open (ClientLockStatus).
+    @State private var isLocked = false
     // A tab tapped in the tab bar opens at its first screen: a new identity
     // rebuilds it without the screens pushed on it before.
     @State private var tabResets: [AppTab: Int] = [:]
@@ -37,9 +39,9 @@ struct HomeView: View {
         authManager.hasRole(role: "Coach")
     }
 
-    // Chat is between coaches and their clients.
+    // Chat is between coaches and their clients; a locked client has none.
     private var canChat: Bool {
-        isClient || isCoach
+        (isClient && !isLocked) || isCoach
     }
 
     private var canGetAppointments: Bool {
@@ -48,7 +50,7 @@ struct HomeView: View {
 
     // The bell is in the top bars of clients and of staff with appointments.
     private var showsNotificationBell: Bool {
-        isClient || availableTabs.contains(.appointments)
+        (isClient && !isLocked) || availableTabs.contains(.appointments)
     }
 
     private var canGetAppointmentRequests: Bool {
@@ -57,6 +59,10 @@ struct HomeView: View {
 
     private var availableTabs: [AppTab] {
         var tabs: [AppTab] = []
+        if isClient && isLocked {
+            // Package used up: home only says so, the profile stays open.
+            return [.home, .profile]
+        }
         if isClient {
             // Clients: home, appointments, trainings and profile. Sent requests
             // open from appointments, body measurements from home (progress).
@@ -89,8 +95,14 @@ struct HomeView: View {
 
         TabView(selection: tabBarSelection) {
             if availableTabs.contains(.home) {
-                ClientHomeView(selectedTab: programmaticSelection, showsProgress: $showsProgress,
-                               showsPackage: $showsPackage)
+                Group {
+                    if isLocked {
+                        ClientLockedView { select(.profile) }
+                    } else {
+                        ClientHomeView(selectedTab: programmaticSelection, showsProgress: $showsProgress,
+                                       showsPackage: $showsPackage)
+                    }
+                }
                     .tabRoot(.home, roots: tabRoots, resets: tabResets)
                     .tabItem {
                         Label("tab_home", systemImage: "house")
@@ -187,10 +199,24 @@ struct HomeView: View {
         .task {
             await checkRules()
         }
-        // A new version of the rules can come while the app is in the background.
+        .task {
+            await checkLock()
+        }
+        // A new version of the rules can come while the app is in the background,
+        // and the credits can be topped up or used up.
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
                 Task { await checkRules() }
+                Task { await checkLock() }
+            }
+        }
+        .onChange(of: isLocked) { _, locked in
+            if locked {
+                showsChat = false
+                chatStore.stop()
+                select(.home)
+            } else if canChat {
+                chatStore.start()
             }
         }
         .task {
@@ -267,6 +293,15 @@ struct HomeView: View {
               let rules = try? await CooperationRules.load(), rules.needsAcceptance else { return }
         showsChat = false
         withAnimation { rulesToAccept = rules }
+    }
+
+    /// Locks everything but the profile for a client whose package is used up.
+    @MainActor
+    private func checkLock() async {
+        guard isClient, let status = try? await ClientLockStatus.load() else { return }
+        if status.locks != isLocked {
+            withAnimation { isLocked = status.locks }
+        }
     }
 
     private func openPendingTab() {
@@ -350,6 +385,68 @@ private extension View {
     func tabRoot(_ tab: AppTab, roots: TabRoots, resets: [AppTab: Int]) -> some View {
         environment(\.tabRootVisibility, TabRootVisibilityAction { roots.set(tab, visible: $0) })
             .id(resets[tab, default: 0])
+    }
+}
+
+/// isLocked from current-client: a client on private coaching with no
+/// credits and no approved training still to come (worked out by the API).
+/// Missing (older API) means not locked.
+struct ClientLockStatus: Decodable {
+    let isLocked: Bool?
+
+    var locks: Bool { isLocked == true }
+
+    static func load() async throws -> ClientLockStatus {
+        let url = AppEnvironment.apiURL.appendingPathComponent("clients/current-client")
+        return try await APIClient.shared.request(url)
+    }
+}
+
+/// Home of a client whose package is used up: the rest of the app is
+/// available again once the credits are topped up, the profile stays open.
+struct ClientLockedView: View {
+    var onOpenProfile: () -> Void
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: 18) {
+                    Image(systemName: "lock.fill")
+                        .font(.system(size: 44))
+                        .foregroundStyle(Color.apexMainColor)
+                        .padding(.top, 48)
+
+                    Text("client_lock_title")
+                        .font(.title3.weight(.semibold))
+                        .multilineTextAlignment(.center)
+
+                    Text("client_lock_message")
+                        .font(.body)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+
+                    Button(action: onOpenProfile) {
+                        Label("client_lock_open_profile", systemImage: "person")
+                            .font(.headline)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 12)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(Color.apexMainColor)
+                    .padding(.top, 8)
+                }
+                .frame(maxWidth: 520)
+                .padding(.horizontal, 24)
+                .frame(maxWidth: .infinity)
+            }
+            .background(Color.apexBackground)
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    ApexTitleBar()
+                }
+            }
+            .navigationBarTitleDisplayMode(.inline)
+        }
     }
 }
 
