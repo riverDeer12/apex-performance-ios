@@ -1,3 +1,2 @@
-• Sessione condivisa: un esercizio inserito per un cliente viene copiato agli altri clienti con le sue serie, così l'allenatore cambia solo ciò che è diverso, ad esempio peso o ripetizioni.
-• Sessione condivisa: Salva indica a quale cliente manca cosa e apre il suo allenamento.
+• Quando il pacchetto di allenamenti è esaurito (nessun credito e nessun allenamento approvato in arrivo), l’app mostra solo la Home con un messaggio e il Profilo. Il resto torna disponibile dopo la ricarica dei crediti.
 • Piccoli miglioramenti e correzioni.

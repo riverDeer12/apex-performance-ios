@@ -1,3 +1,2 @@
-• Zajednički termin: vježba unesena jednom klijentu kopira se ostalim klijentima sa serijama, pa trener promijeni samo ono što je drugačije, npr. kilažu ili ponavljanja.
-• Zajednički termin: Spremi kaže kojem klijentu što nedostaje i otvori njegov trening.
+• Kad je paket treninga potrošen (nema kredita ni odobrenog termina koji dolazi), aplikacija prikazuje samo Početnu s porukom i Profil. Ostalo je ponovno dostupno nakon nadoplate kredita.
 • Manja poboljšanja i ispravci.
