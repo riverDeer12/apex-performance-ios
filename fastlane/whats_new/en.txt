@@ -1,3 +1,2 @@
-• Shared session: an exercise entered for one client is copied to the other clients with its sets, so the coach only changes what is different, such as weight or reps.
-• Shared session: Save tells which client is missing what and opens their training.
+• When your training package is used up (no credits and no approved training to come), the app shows only Home with a message and Profile. The rest is available again once your credits are topped up.
 • Minor improvements and fixes.

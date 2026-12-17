@@ -1,3 +1,2 @@
-• Gemeinsame Einheit: Eine für einen Kunden eingegebene Übung wird mit ihren Sätzen zu den anderen Kunden kopiert, sodass der Coach nur ändert, was anders ist, z. B. Gewicht oder Wiederholungen.
-• Gemeinsame Einheit: Speichern zeigt, welchem Kunden was fehlt, und öffnet sein Training.
+• Wenn dein Trainingspaket aufgebraucht ist (keine Credits und kein bestätigtes anstehendes Training), zeigt die App nur die Startseite mit einem Hinweis und das Profil. Der Rest ist wieder verfügbar, sobald deine Credits aufgeladen sind.
 • Kleinere Verbesserungen und Fehlerbehebungen.
