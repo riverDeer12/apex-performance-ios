@@ -79,6 +79,12 @@ Klijenti na individualnim treninzima moraju prije korištenja aplikacije prihvat
 
 Ako se pravila u međuvremenu promijene, aplikacija javi **Pravila su u međuvremenu promijenjena, pročitaj novu verziju.** i traži ponovno prihvaćanje. Prihvaćena verzija vidi se u **Profil**u.
 
+### Potrošen paket
+
+Klijent na individualnim treninzima koji je potrošio sve kredite i nema nijedan odobreni termin koji tek dolazi vidi samo dva taba: **Početna** i **Profil**. Na početnoj piše **Tvoj paket je potrošen**: „Svi treninzi iz tvog paketa su iskorišteni. Ostatak aplikacije bit će ponovno dostupan nakon nadoplate kredita. Do tada možeš pregledati i urediti svoj profil.“, uz gumb **Moj profil**. Poruke i zvonce s obavijestima tada nisu dostupni.
+
+Kad trener ili studio nadoplati kredite, sve se ponovno otvori čim se aplikacija ponovno otvori ili vrati u prvi plan. Klijenti online coachinga i membershipa ne koriste kredite i nikad nisu zaključani.
+
 ### Početna
 
 <p align="center"><img src="slike/client-home.jpg" width="280" alt="Početna klijenta"></p>

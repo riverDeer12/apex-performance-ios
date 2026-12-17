@@ -258,4 +258,17 @@ final class ModelRulesTests: XCTestCase {
         XCTAssertEqual(try rules(required: true, accepted: false, urls: all).localizedDocumentURL?.absoluteString,
                        "https://example.com/\(AppLanguage.current).pdf")
     }
+
+    // MARK: - Used-up package
+
+    func testOnlyIsLockedTrueLocksTheClient() throws {
+        func status(_ json: String) throws -> ClientLockStatus {
+            try APIClient.decoder.decode(ClientLockStatus.self, from: Data(json.utf8))
+        }
+
+        XCTAssertTrue(try status(#"{"credits":0,"plan":"PrivateCoaching","isLocked":true}"#).locks)
+        XCTAssertFalse(try status(#"{"credits":0,"plan":"PrivateCoaching","isLocked":false}"#).locks)
+        // An API without the field leaves the app open.
+        XCTAssertFalse(try status(#"{"credits":0,"plan":"PrivateCoaching"}"#).locks)
+    }
 }
