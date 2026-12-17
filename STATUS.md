@@ -5,20 +5,20 @@
 - **Projekt:** Apex Performance – iOS
 - **Klijent:** Apex Performance (fitness studio)
 - **Status:** Aktivan
-- **Verzija:** 1.22 (26) živa na App Storeu
+- **Verzija:** 1.22 (26) živa na App Storeu · 1.23 (27) store build u App Store Connectu
 - **Zadnje ažurirano:** 2026-12-17
 
 ## Zadnje isporučeno
+- 2026-12-17 Store build 1.23 (27): build i What's New (zaključavanje klijenta s potrošenim paketom) postavljeni u App Store Connect, stari screenshotovi
 - 2026-12-17 Klijent s potrošenim paketom (isLocked iz API-ja) vidi samo Početnu s porukom o nadoplati kredita i Profil; mergeano, ide u sljedeće izdanje
 - 2026-12-16 Store build 1.22 (26): build, What's New (kopiranje vježbi u zajedničkom terminu, poruka na Spremi) i stari screenshotovi postavljeni u App Store Connect
 - 2026-12-16 Radni tijek: svaka izmjena odmah ide u PR i merge u production, bez skupljanja
 - 2026-12-16 Trening više klijenata: kopira se i naziv treninga; kvačica kaže kojem klijentu što nedostaje; mergeano, TestFlight build testne aplikacije
 - 2026-12-16 Trening više klijenata: vježbe unesene jednom klijentu kopiraju se ostalima sa serijama; mergeano, testovi prošli, TestFlight build testne aplikacije
-- 2026-12-13 Korisnički priručnik sa screenshotovima (26 ekrana) i u PDF-u
 
 ## Čeka
-- Sljedeće izdanje (store build) sa zaključavanjem klijenta bez kredita: kad vlasnik zatraži.
-- Android 1.50 na zatvorenom testiranju; za produkciju treba dovoljno testera (na vlasniku).
+- iOS 1.23 (27): poslati na pregled u App Store Connectu (na vlasniku).
+- Android 1.51 na zatvorenom testiranju; za produkciju treba dovoljno testera (na vlasniku).
 
 ## Klijent
 - Aplikacija je u stvarnoj upotrebi (termini, krediti i prijave klijenata).
