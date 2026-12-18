@@ -148,4 +148,34 @@ final class AuthManagerTests: XCTestCase {
         XCTAssertEqual(loginMessage(500, ""), localized("error_network"))
         XCTAssertEqual(loginMessage(503, "<html>"), localized("error_network"))
     }
+
+    // MARK: - Coach login profile (coach or client)
+
+    func testLoginRequestLeavesOutProfileWhenNotChosen() throws {
+        let json = try JSONSerialization.jsonObject(
+            with: JSONEncoder().encode(LoginRequest(username: "milan", password: "x"))
+        ) as? [String: Any]
+        XCTAssertNil(json?["profile"])
+    }
+
+    func testLoginRequestSendsTheChosenProfile() throws {
+        let json = try JSONSerialization.jsonObject(
+            with: JSONEncoder().encode(LoginRequest(username: "milan", password: "x", profile: "Client"))
+        ) as? [String: Any]
+        XCTAssertEqual(json?["profile"] as? String, "Client")
+    }
+
+    func testCoachChoosesHowToLogIn() throws {
+        let body = #"{"token":"t","profile":"Coach","profiles":["Coach","Client"]}"#
+        let response = try JSONDecoder().decode(LoginResponse.self, from: Data(body.utf8))
+        XCTAssertTrue(response.needsProfileChoice)
+        XCTAssertEqual(response.profile, LoginResponse.coachProfile)
+    }
+
+    func testClientAndOlderApiLogInWithoutAChoice() throws {
+        let client = #"{"token":"t","profile":"Client","profiles":[]}"#
+        XCTAssertFalse(try JSONDecoder().decode(LoginResponse.self, from: Data(client.utf8)).needsProfileChoice)
+        let older = #"{"token":"t"}"#
+        XCTAssertFalse(try JSONDecoder().decode(LoginResponse.self, from: Data(older.utf8)).needsProfileChoice)
+    }
 }

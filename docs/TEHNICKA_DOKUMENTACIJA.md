@@ -107,7 +107,7 @@ Radnje koje mijenjaju podatke, a ne šalju ništa (odobri, odbij, otkaži, pridr
 
 ### Autentikacija i sesija
 
-- Prijava: `AuthManager.sendLoginRequest` → `LoginResponse.token`. Token se sprema u Keychain (`KeychainService`, servis `software.rdd.jwt`, dostupnost „nakon prvog otključavanja” da bi Live Activity pokrenuta pushom mogla raditi i na zaključanom mobitelu).
+- Prijava: `AuthManager.sendLoginRequest(username:password:profile:)` → `LoginResponse` (`token`, `profile`, `profiles`). Trener dobiva `profiles` ["Coach","Client"] pa `LoginView` (`confirmationDialog`) pita „Kako se želiš prijaviti?”: Kao trener zadržava prvi token, Kao klijent šalje prijavu ponovno s `profile: "Client"` (token s ulogom Client i trenerovim vlastitim klijentskim profilom; nova prijava završava prvu sesiju), Natrag ništa ne sprema. Bez `profiles` (klijent, stariji API, demo) prijava ide odmah. Token se sprema u Keychain (`KeychainService`, servis `software.rdd.jwt`, dostupnost „nakon prvog otključavanja” da bi Live Activity pokrenuta pushom mogla raditi i na zaključanom mobitelu).
 - `JWTDecoder` lokalno čita `name`, `sub` (id korisnika), `role`, `permissions` i `exp`; potpis ne provjerava (to radi API). Istekao token pri pokretanju ili povratku u prvi plan znači odjavu.
 - Odjava briše token, uklanja Live Activity tokene s backenda, gasi Live Activityje i postavlja widget na „Prijavi se u Apex”.
 - Klijent koji mora prihvatiti pravila suradnje (`GET rules`, `needsAcceptance`) ne može koristiti aplikaciju dok ih ne prihvati ili se ne odjavi.
@@ -183,7 +183,7 @@ Na vrhu ekrana kartica su gumb za poruke (klijent i trener) i zvonce obavijesti 
 
 | Modul | Datoteke | Što radi | Tko |
 |---|---|---|---|
-| Prijava | `Features/LoginView.swift` | korisničko ime i lozinka, zaboravljena lozinka (e-mail s poveznicom), izbor jezika | svi |
+| Prijava | `Features/LoginView.swift` | korisničko ime i lozinka, izbor profila trenera (trener / klijent), zaboravljena lozinka (e-mail s poveznicom), izbor jezika | svi |
 | Početna klijenta | `Features/Home/ClientHomeView.swift` | pozdrav, sljedeći trening s odbrojavanjem, rezervacija, Moj paket, cilj i plan, prečaci (Moji treninzi, Napredak, biblioteka vježbi), dnevni pregled iz Apple Healtha | klijent |
 | Moj paket | `Features/Home/MyPackageView.swift` | odrađeno, rezervirano, za rezervaciju; nadolazeći termini | klijent |
 | Pravila suradnje | `Features/Home/CooperationRulesView.swift` | obavezno prihvaćanje (PDF, roditelj/skrbnik maloljetnika, samostalni dolazak 14–18 g.) | klijent |
@@ -309,7 +309,7 @@ Na CI-ju workflow „Unit tests” (`.github/workflows/unit-tests.yml`) pokreće
 
 | Datoteka | Pokriva |
 |---|---|
-| `AuthManagerTests`, `JWTDecoderTests` | prijava/odjava, token u Keychainu, dekodiranje JWT-a, uloge i dozvole, poruke neuspjele prijave (pogrešni podaci, previše pokušaja, greška servera) |
+| `AuthManagerTests`, `JWTDecoderTests` | prijava/odjava, token u Keychainu, dekodiranje JWT-a, uloge i dozvole, poruke neuspjele prijave (pogrešni podaci, previše pokušaja, greška servera), profil prijave (slanje `profile`, izbor samo kad ih je više) |
 | `DemoAPITests` | demo podaci se dekodiraju u modele aplikacije, demo prijava, paket, rekordi, favoriti |
 | `TrainingSessionTests` | trening više klijenata u istom terminu |
 | `LiveActivityLogicTests` | odluke o Live Activityju |

@@ -32,6 +32,8 @@ Račun ne otvarate sami: klijenta u aplikaciju dodaje trener ili administrator s
 <p align="center"><img src="slike/client-language.jpg" width="280" alt="Ekran za prijavu s otvorenim izbornikom jezika"></p>
 <p align="center"><em>Ekran za prijavu: korisničko ime, lozinka i izbornik jezika (ikona globusa).</em></p>
 
+Trener nakon prijave bira **Kako se želiš prijaviti?**: **Kao trener** (uobičajeni rad s klijentima) ili **Kao klijent (moji treninzi)** – tada aplikaciju vidi kao klijent i ima svoje treninge, napredak i pakete. **Natrag** ostaje na ekranu za prijavu. Za promjenu se odjavite i ponovno prijavite.
+
 Ako ste dugo bili prijavljeni, aplikacija vas može odjaviti uz poruku **Sesija je istekla. Prijavi se ponovno.** – samo se ponovno prijavite.
 
 ### Zaboravljena lozinka

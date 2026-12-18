@@ -20,6 +20,9 @@ struct LoginView: View {
     @State private var isLoading = false
     @State private var isPasswordVisible = false
     @State private var showForgotPassword = false
+    // A coach's first login, kept while they choose how to log in.
+    @State private var coachLogin: LoginResponse?
+    @State private var showProfileChoice = false
     
     @FocusState private var focusedField: Field?
     enum Field { case username, password }
@@ -127,10 +130,14 @@ struct LoginView: View {
                                             username: username,
                                             password: password
                                         )
-                                                                                
-                                        authManager.login(token: response.token)
-                                        PushTokenService.registerCurrentToken()
 
+                                        // A coach chooses: as a coach or as a client.
+                                        if response.needsProfileChoice {
+                                            coachLogin = response
+                                            showProfileChoice = true
+                                        } else {
+                                            completeLogin(token: response.token)
+                                        }
                                     } catch {
                                         errorMessage = mapError(error)
                                         #if DEBUG
@@ -206,6 +213,58 @@ struct LoginView: View {
         }
         .sheet(isPresented: $showForgotPassword) {
             ForgotPasswordView()
+        }
+        // As on the web: a coach logs in as a coach, or as a client to
+        // see their own trainings. Back stays on login.
+        .confirmationDialog(
+            "login_choose_profile",
+            isPresented: $showProfileChoice,
+            titleVisibility: .visible,
+            presenting: coachLogin
+        ) { login in
+            Button("login_profile_coach") {
+                chooseProfile(LoginResponse.coachProfile, coachLogin: login)
+            }
+            .accessibilityIdentifier("login-profile-coach")
+            Button("login_profile_client") {
+                chooseProfile(LoginResponse.clientProfile, coachLogin: login)
+            }
+            .accessibilityIdentifier("login-profile-client")
+            Button("login_choose_profile_back", role: .cancel) {
+                coachLogin = nil
+            }
+        }
+    }
+
+    private func completeLogin(token: String) {
+        coachLogin = nil
+        authManager.login(token: token)
+        PushTokenService.registerCurrentToken()
+    }
+
+    /// The first login already uses the coach profile; another profile
+    /// logs in again with it (which ends the first session).
+    private func chooseProfile(_ profile: String, coachLogin login: LoginResponse) {
+        if profile == (login.profile ?? LoginResponse.coachProfile) {
+            completeLogin(token: login.token)
+            return
+        }
+        Task {
+            isLoading = true
+            showError = false
+            defer { isLoading = false }
+            do {
+                let response = try await authManager.sendLoginRequest(
+                    username: username,
+                    password: password,
+                    profile: profile
+                )
+                completeLogin(token: response.token)
+            } catch {
+                coachLogin = nil
+                errorMessage = mapError(error)
+                showError = true
+            }
         }
     }
 }
