@@ -124,7 +124,7 @@ final class AuthManager: ObservableObject {
         Self.canApproveAppointments(role: userRole)
     }
     
-    func sendLoginRequest(username: String, password: String) async throws -> LoginResponse {
+    func sendLoginRequest(username: String, password: String, profile: String? = nil) async throws -> LoginResponse {
         
         let url = AppEnvironment.apiURL.appendingPathComponent("authentication/login")
                 
@@ -132,7 +132,7 @@ final class AuthManager: ObservableObject {
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.httpBody = try JSONEncoder().encode(
-            LoginRequest(username: username, password: password)
+            LoginRequest(username: username, password: password, profile: profile)
         )
         
         let (data, response) = try await URLSession.shared.data(for: request)
