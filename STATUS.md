@@ -5,7 +5,7 @@
 - **Projekt:** Apex Performance – iOS
 - **Klijent:** Apex Performance (fitness studio)
 - **Status:** Aktivan
-- **Verzija:** 1.23 (27) živa na App Storeu · 1.24 (28) pripremljena u App Store Connectu
+- **Verzija:** 1.23 (27) živa na App Storeu · 1.24 (28) na Appleovom pregledu
 - **Zadnje ažurirano:** 2026-12-18
 
 ## Zadnje isporučeno
@@ -17,7 +17,7 @@
 - 2026-12-16 Store build 1.22 (26): build, What's New (kopiranje vježbi u zajedničkom terminu, poruka na Spremi) i stari screenshotovi postavljeni u App Store Connect
 
 ## Čeka
-- iOS 1.24 (28) (trener bira profil pri prijavi): App Store verzija pripremljena (build, What's New, stari screenshotovi); čeka slanje na pregled (na vlasniku).
+- iOS 1.24 (28): poslana na pregled 18. 12. 2026., čeka Apple review (na App Storeu).
 - Android 1.52 na zatvorenom testiranju; za produkciju treba dovoljno testera (na vlasniku).
 
 ## Klijent
