@@ -1,2 +1,2 @@
-• Wenn dein Trainingspaket aufgebraucht ist (keine Credits und kein bestätigtes anstehendes Training), zeigt die App nur die Startseite mit einem Hinweis und das Profil. Der Rest ist wieder verfügbar, sobald deine Credits aufgeladen sind.
+• Trainer wählen bei der Anmeldung: Als Trainer oder Als Kunde (meine Trainings), um auch die eigenen Trainings, Fortschritte und Pakete zu sehen.
 • Kleinere Verbesserungen und Fehlerbehebungen.

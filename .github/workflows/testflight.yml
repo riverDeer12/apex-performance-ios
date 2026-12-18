@@ -23,6 +23,10 @@ on:
         description: "Store: also take new App Store screenshots (off: the App Store version keeps the previous ones)"
         type: boolean
         default: false
+      listing:
+        description: "Store: also prepare the App Store version (What's New, screenshots, build). Off while another version waits for review: the build only goes to TestFlight"
+        type: boolean
+        default: true
 
 # One upload at a time, so build numbers don't clash.
 concurrency:
@@ -84,7 +88,7 @@ jobs:
   # otherwise the new App Store version keeps the previous version's.
   screenshots:
     needs: testflight
-    if: inputs.app == 'store' && inputs.screenshots
+    if: inputs.app == 'store' && inputs.listing && inputs.screenshots
     uses: ./.github/workflows/screenshots.yml
     permissions:
       contents: write
@@ -94,7 +98,7 @@ jobs:
   store-listing:
     needs: [testflight, screenshots]
     if: >-
-      always() && inputs.app == 'store' &&
+      always() && inputs.app == 'store' && inputs.listing &&
       needs.testflight.result == 'success' &&
       (needs.screenshots.result == 'success' || needs.screenshots.result == 'skipped')
     uses: ./.github/workflows/store-listing.yml

@@ -17,6 +17,7 @@
 - 2026-12-16 Trening više klijenata: kopira se i naziv treninga; kvačica kaže kojem klijentu što nedostaje; mergeano, TestFlight build testne aplikacije
 
 ## Čeka
+- iOS 1.24 (trener bira profil pri prijavi): store build samo u TestFlightu; slanje na pregled nakon odobrenja 1.23 (na vlasniku).
 - iOS 1.23 (27): poslana na pregled 17. 12. 2026., čeka Apple review (na App Storeu).
 - Android 1.51 na zatvorenom testiranju; za produkciju treba dovoljno testera (na vlasniku).
 

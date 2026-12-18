@@ -1,2 +1,2 @@
-• Kad je paket treninga potrošen (nema kredita ni odobrenog termina koji dolazi), aplikacija prikazuje samo Početnu s porukom i Profil. Ostalo je ponovno dostupno nakon nadoplate kredita.
+• Trener pri prijavi bira: Kao trener ili Kao klijent (moji treninzi), pa vidi i svoje treninge, napredak i pakete.
 • Manja poboljšanja i ispravci.
