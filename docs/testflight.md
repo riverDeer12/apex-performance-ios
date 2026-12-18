@@ -7,6 +7,10 @@ uploads it to TestFlight with fastlane (`fastlane/Fastfile`, lane `beta`).
 - Pushes build the **Test Apex** app (`software.rdd.ApexPerformance.test`,
   red TEST icon), which installs next to the App Store app. Run the workflow
   by hand with `app: store` to build the App Store app for a release.
+  A store run then prepares the App Store version (What's New, screenshots,
+  build); with `listing` off the build only goes to TestFlight. Turn it off
+  while another version waits for review, or that version would be edited.
+  Then give the next `version` by hand (e.g. 1.24 while 1.23 is in review).
 - The build number is the latest TestFlight build number + 1.
 - The version is the higher of the project's `MARKETING_VERSION` and the
   latest TestFlight version. When that version is already live on the App

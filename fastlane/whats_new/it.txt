@@ -1,2 +1,2 @@
-• Quando il pacchetto di allenamenti è esaurito (nessun credito e nessun allenamento approvato in arrivo), l’app mostra solo la Home con un messaggio e il Profilo. Il resto torna disponibile dopo la ricarica dei crediti.
+• All'accesso l'allenatore sceglie: Come allenatore o Come cliente (i miei allenamenti), per vedere anche i propri allenamenti, progressi e pacchetti.
 • Piccoli miglioramenti e correzioni.
