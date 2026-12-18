@@ -48,3 +48,6 @@ fastlane/test_output
 *.p8
 *.mobileprovision
 *.p12
+
+# Impeccable design skill: engine binary it downloads
+.claude/skills/impeccable/bin/

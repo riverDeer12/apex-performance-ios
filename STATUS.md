@@ -9,12 +9,12 @@
 - **Zadnje ažurirano:** 2026-12-18
 
 ## Zadnje isporučeno
+- 2026-12-18 Dodan dizajnerski skill Impeccable (.claude/skills/impeccable) za pregled i doradu sučelja
 - 2026-12-18 App Store verzija 1.24 pripremljena s buildom 28 i What's Newom (trener bira profil pri prijavi), stari screenshotovi
 - 2026-12-18 1.23 (27) odobrena i objavljena na App Storeu (zaključavanje klijenta s potrošenim paketom)
 - 2026-12-18 Trener pri prijavi bira: Kao trener ili Kao klijent (moji treninzi), kao na webu; mergeano, ide u sljedeće izdanje
 - 2026-12-17 Store build 1.23 (27): build i What's New (zaključavanje klijenta s potrošenim paketom) postavljeni u App Store Connect, stari screenshotovi
 - 2026-12-17 Klijent s potrošenim paketom (isLocked iz API-ja) vidi samo Početnu s porukom o nadoplati kredita i Profil; mergeano, ide u sljedeće izdanje
-- 2026-12-16 Store build 1.22 (26): build, What's New (kopiranje vježbi u zajedničkom terminu, poruka na Spremi) i stari screenshotovi postavljeni u App Store Connect
 
 ## Čeka
 - iOS 1.24 (28): poslana na pregled 18. 12. 2026., čeka Apple review (na App Storeu).
