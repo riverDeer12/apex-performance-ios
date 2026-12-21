@@ -20,6 +20,8 @@ struct Profile: Decodable {
     let hasProfilePicture: Bool
     // Kept as a string, only used to reload the picture when it changes.
     let profilePictureUpdatedAt: String?
+    // A coach logged in with their own client profile (trainings calendar and import); nil from older APIs.
+    var isCoachInClientProfile: Bool? = nil
 
     var hasPersonalData: Bool {
         profileType != nil

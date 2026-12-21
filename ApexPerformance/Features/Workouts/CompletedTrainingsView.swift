@@ -20,9 +20,13 @@ struct CompletedTrainingsView: View {
     @State private var activities: [ExternalActivity] = []
     @State private var filter: TrainingsFilter = .all
     @State private var selectedActivity: ExternalActivity?
+    // A coach in their own client profile: sees their planned trainings too, the calendar and the import.
+    @State private var isCoachInClientProfile = false
+    @State private var selectedDay = TrainingCalendar.calendar.startOfDay(for: .now)
+    @State private var showsImport = false
 
     enum TrainingsFilter: Hashable {
-        case all, apex, other
+        case calendar, all, apex, other
     }
 
     /// A training or an activity from another device, mixed by date in "All".
@@ -59,7 +63,7 @@ struct CompletedTrainingsView: View {
 
     /// The filter is there on an iPhone (Apple Health) or once there are activities.
     private var showsFilter: Bool {
-        AppleHealth.isAvailable || !activities.isEmpty
+        isCoachInClientProfile || AppleHealth.isAvailable || !activities.isEmpty
     }
 
     private var filteredActivities: [ExternalActivity] {
@@ -83,6 +87,9 @@ struct CompletedTrainingsView: View {
 
                     if showsFilter {
                         Picker(selection: $filter) {
+                            if isCoachInClientProfile {
+                                Text("trainings_filter_calendar").tag(TrainingsFilter.calendar)
+                            }
                             Text("trainings_filter_all").tag(TrainingsFilter.all)
                             Text(verbatim: "Apex").tag(TrainingsFilter.apex)
                             Text("trainings_filter_other").tag(TrainingsFilter.other)
@@ -95,19 +102,29 @@ struct CompletedTrainingsView: View {
                     }
 
                     switch filter {
+                    case .calendar:
+                        importButton
+                            .padding(.horizontal, 20)
+                        TrainingsMonthCalendar(trainings: filteredTrainings, activities: filteredActivities,
+                                               selectedDay: $selectedDay)
+                            .padding(.horizontal, 12)
+                        dayEntries
                     case .all:
                         if filteredTrainings.isEmpty, filteredActivities.isEmpty, !isLoading {
                             emptyTrainings
                         } else {
                             trainingsSection(title: "trainings_in_progress", trainings: inProgressTrainings)
+                            trainingsSection(title: "planned_trainings", trainings: plannedTrainings)
                             entriesSection(title: "completed_trainings", entries: completedEntries)
                         }
                     case .apex:
                         if filteredTrainings.isEmpty, !isLoading {
                             emptyTrainings
                         } else {
-                            // Planned trainings are for the coach; started ones are in progress.
+                            // Planned trainings are for the coach (shown only to a coach in their
+                            // own client profile); started ones are in progress.
                             trainingsSection(title: "trainings_in_progress", trainings: inProgressTrainings)
+                            trainingsSection(title: "planned_trainings", trainings: plannedTrainings)
                             trainingsSection(title: "completed_trainings", trainings: completedTrainings)
                         }
                     case .other:
@@ -148,6 +165,11 @@ struct CompletedTrainingsView: View {
             }
             .onChange(of: notificationRouter.pendingTrainingId) {
                 Task { await openPendingTraining() }
+            }
+            .sheet(isPresented: $showsImport) {
+                TrainingImportSheet {
+                    Task { await load() }
+                }
             }
             .sheet(item: $selectedActivity) { activity in
                 ExternalActivityDetailSheet(activity: activity, canDelete: true) { id in
@@ -190,6 +212,39 @@ struct CompletedTrainingsView: View {
 
     private var inProgressTrainings: [Training] {
         filteredTrainings.filter(\.isInProgress)
+    }
+
+    /// Only a coach in their own client profile gets planned trainings from the API.
+    private var plannedTrainings: [Training] {
+        filteredTrainings.filter { !$0.isCompleted && !$0.isInProgress }.sorted { $0.date < $1.date }
+    }
+
+    private var importButton: some View {
+        Button {
+            showsImport = true
+        } label: {
+            Text("training_import_title")
+        }
+        .buttonStyle(ApexPrimaryButtonStyle(systemImage: "square.and.arrow.down"))
+        .accessibilityIdentifier("training-import-open")
+    }
+
+    /// The trainings and activities of the day chosen in the calendar.
+    @ViewBuilder
+    private var dayEntries: some View {
+        let calendar = TrainingCalendar.calendar
+        let entries = (filteredTrainings.map(Entry.training) + filteredActivities.map(Entry.activity))
+            .filter { calendar.isDate($0.date, inSameDayAs: selectedDay) }
+            .sorted { $0.date < $1.date }
+        if entries.isEmpty {
+            CardView {
+                EmptyStateView(systemImage: "calendar", message: "calendar_day_empty")
+            }
+            .padding(.horizontal, 20)
+        } else {
+            entriesSection(title: LocalizedStringKey(DateFormatter.dateWithDots.string(from: selectedDay)),
+                           entries: entries)
+        }
     }
 
     private var emptyTrainings: some View {
@@ -306,7 +361,16 @@ struct CompletedTrainingsView: View {
         defer { isLoading = false }
 
         do {
-            trainings = try await Training.loadStartedOrCompleted()
+            // A coach in their own client profile also gets their planned trainings and the calendar.
+            let profileURL = AppEnvironment.apiURL.appendingPathComponent("profile")
+            if let profile: Profile = try? await APIClient.shared.request(profileURL) {
+                let wasCoach = isCoachInClientProfile
+                isCoachInClientProfile = profile.isCoachInClientProfile ?? false
+                if isCoachInClientProfile, !wasCoach { filter = .calendar }
+            }
+            trainings = isCoachInClientProfile
+                ? try await Training.loadAll()
+                : try await Training.loadStartedOrCompleted()
             // Heart rate of trainings the coach marked, once the client connected Apple Health.
             trainings = await AppleHealth.sendMissing(in: trainings)
             // New workouts from other apps, then the client's activities with them.
