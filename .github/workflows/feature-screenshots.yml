@@ -1,0 +1,78 @@
+name: Feature screenshots
+
+# Screenshots of one feature for a check before release, with the demo data
+# (no server, no accounts). Runs the UI test class given (by default
+# CoachCalendarScreenshotTests) on the newest iPhone Pro Max simulator and
+# pushes the PNGs to the feature-screenshots branch.
+on:
+  push:
+    branches: ["screens/**"]
+  workflow_dispatch:
+    inputs:
+      test_class:
+        description: "UI test class in ApexPerformanceUITests"
+        default: "CoachCalendarScreenshotTests"
+
+permissions:
+  contents: write
+
+jobs:
+  screenshots:
+    runs-on: macos-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Take screenshots
+        env:
+          TEST_CLASS: ${{ inputs.test_class || 'CoachCalendarScreenshotTests' }}
+        run: |
+          udid=$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries[] | select(.key | contains("iOS")) | .value[] | select(.name | test("iPhone [0-9]+ Pro Max"))] | sort_by(.name) | last | .udid')
+          name=$(xcrun simctl list devices -j | jq -r --arg u "$udid" '.devices[][] | select(.udid == $u) | .name')
+          xcrun simctl boot "$udid" || true
+          xcrun simctl status_bar "$udid" override --time "9:41" --batteryState charged --batteryLevel 100 \
+            --cellularMode active --cellularBars 4 --wifiBars 3 || true
+          set +e
+          xcodebuild test \
+            -project ApexPerformance.xcodeproj \
+            -scheme ApexPerformance \
+            -destination "platform=iOS Simulator,id=$udid" \
+            -only-testing:ApexPerformanceUITests/$TEST_CLASS \
+            -parallel-testing-enabled NO \
+            CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= \
+            PROVISIONING_PROFILE_SPECIFIER= PROVISIONING_PROFILE= > test.log 2>&1
+          result=$?
+          set -e
+          grep -E "Test Case|error:" test.log || true
+          mkdir -p screenshots
+          for dir in "$HOME/Desktop/ApexScreenshots"/*; do
+            [ -d "$dir" ] || continue
+            cp "$dir"/*.png screenshots/ 2>/dev/null || true
+          done
+          ls screenshots
+          if [ "$result" != "0" ]; then
+            lines=$(grep -E ": error: " test.log | sed 's/^.*: error: //' | sort -u | head -15)
+            echo "::error::$name failed:%0A$(echo "$lines" | awk 'BEGIN { ORS = "%0A" } 1')"
+            tail -50 test.log
+          fi
+          echo "result=$result" >> "$GITHUB_ENV"
+
+      - name: Push the screenshots
+        if: always()
+        run: |
+          [ -n "$(ls -A screenshots 2>/dev/null)" ] || { echo "::error::No screenshots were taken."; exit 1; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan feature-screenshots
+          git rm -rq --cached .
+          git add screenshots
+          git commit -qm "Feature screenshots of ${GITHUB_SHA::7}"
+          git push -f origin feature-screenshots
+          [ "$result" = "0" ]

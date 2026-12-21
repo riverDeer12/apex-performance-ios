@@ -19,6 +19,12 @@ enum DemoAPI {
         ProcessInfo.processInfo.arguments.contains("-demoData")
     }
 
+    /// With -demoCoachAsClient the demo client is a coach in their own client
+    /// profile: planned trainings, the month calendar and the trainings import.
+    static var isCoachAsClient: Bool {
+        ProcessInfo.processInfo.arguments.contains("-demoCoachAsClient")
+    }
+
     /// When Ana accepted the cooperation rules in this launch: she accepts
     /// them after every login, so the screenshots show the popup.
     nonisolated(unsafe) static var rulesAcceptedAt: Date?
@@ -624,7 +630,8 @@ fileprivate struct Fixtures {
             "phone": person.phone,
             // The app shows initials, no picture to load.
             "hasProfilePicture": false,
-            "profilePictureUpdatedAt": NSNull()
+            "profilePictureUpdatedAt": NSNull(),
+            "isCoachInClientProfile": !isCoach && DemoAPI.isCoachAsClient
         ]
     }
 
@@ -980,6 +987,39 @@ fileprivate struct Fixtures {
     func anaTrainingDate(_ number: Int) -> Date {
         let daysAgo = [36, 29, 22, 15, 8, 1]
         return day(-daysAgo[max(0, min(number - 1, daysAgo.count - 1))], 18)
+    }
+
+    /// More planned trainings of the coach in their client profile (calendar screenshots).
+    var coachAsClientPlannedTrainings: [JSON] {
+        [
+            training(8, "Upper Body Strength", client: C.ana, date: day(3, 18), completed: false, [
+                ex(W.bench, sets(4, "6", 70)),
+                ex(W.row, sets(4, "8", 45)),
+                ex(W.pullUp, sets(3, "8", nil))
+            ]),
+            training(9, "Lower Body Strength", client: C.ana, date: day(6, 9), completed: false, [
+                ex(W.squat, sets(4, "5", 100)),
+                ex(W.deadlift, sets(3, "3", 120))
+            ]),
+            training(10, "Full Body Conditioning", client: C.ana, date: day(10, 18), completed: false, [
+                ex(W.rowErg, [s("2000 m 450 s", nil)]),
+                ex(W.plank, sets(3, "60 s", nil))
+            ])
+        ]
+    }
+
+    /// Answer of an import: two trainings in, one skipped for an unknown exercise.
+    var trainingImportResult: JSON {
+        [
+            "createdTrainingsCount": 2,
+            "skippedTrainingsCount": 1,
+            "issues": [[
+                "rowNumber": 9,
+                "training": "Mobility",
+                "exercise": "Couch stretch",
+                "reason": "Unknown exercise."
+            ]]
+        ]
     }
 
     /// Six completed trainings with growing weights and the next planned one.
@@ -1745,8 +1785,19 @@ fileprivate struct Fixtures {
 
         // Trainings and workouts
         if route("GET", "trainings") != nil {
-            // Clients only get completed trainings.
+            // Clients only get completed trainings; a coach in their client profile all of their own.
+            if !isCoach && DemoAPI.isCoachAsClient {
+                return .json(anaTrainings + coachAsClientPlannedTrainings)
+            }
             return .json(isCoach ? anaTrainings + otherTrainings : anaTrainings.filter { $0["isCompleted"] as? Bool == true })
+        }
+        if route("GET", "trainings/import/template") != nil {
+            // Not a real workbook; the screenshots only show the share button.
+            return Reply(contentType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                         data: Data("PK".utf8))
+        }
+        if route("POST", "trainings/import") != nil {
+            return .json(trainingImportResult)
         }
         // Workouts from other apps: Ana's, for her and for the coach asking for her.
         if route("GET", "external-activities") != nil {
