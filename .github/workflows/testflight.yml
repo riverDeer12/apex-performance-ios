@@ -117,9 +117,13 @@ jobs:
       actions: read
 
   # Apple's review, only when asked for (input "submit").
+  # always(): store-listing follows the screenshots job, and when that one is
+  # skipped GitHub would skip this job too without it.
   submit-review:
     needs: store-listing
-    if: inputs.app == 'store' && inputs.listing && inputs.submit
+    if: >-
+      always() && inputs.app == 'store' && inputs.listing && inputs.submit &&
+      needs.store-listing.result == 'success'
     uses: ./.github/workflows/submit-review.yml
     secrets: inherit
     permissions:
