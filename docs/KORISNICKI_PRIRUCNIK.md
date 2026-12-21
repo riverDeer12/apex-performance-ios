@@ -147,6 +147,12 @@ Kartica **Treninzi** (**Moji treninzi**):
 - Prekidač **Prikaz**: **Svi** ili **Ostale aktivnosti** (aktivnosti s drugih uređaja).
 - **Pretraži treninge** traži po nazivu i vježbama.
 
+**Trener prijavljen kao klijent** (Kao klijent (moji treninzi)) ima još i:
+
+- Prikaz **Kalendar** (otvara se prvi): mjesec kao u aplikaciji Kalendar. Ispod dana su nazivi treninga: plavo odrađeni, narančasto planirani, zeleno aktivnosti s drugih uređaja. Strelice ili povlačenje lijevo-desno mijenjaju mjesec, **Danas** vraća na današnji dan. Dodir na dan prikazuje njegove treninge ispod kalendara.
+- **Planirani treninzi** u popisu (svoje planirane treninge trener vidi i kao klijent).
+- **Uvezi treninge**: **Preuzmi predložak** daje Excel datoteku s primjerima, uputama i popisom vježbi; otvorite je u Numbersu ili Excelu, ispunite i uvezite s **Odaberi datoteku**. Jedan redak je jedna serija: **Datum**, **Vrijeme**, **Trening**, **Vježba**, **Ponavljanja**, **Težina (kg)**, **Trajanje**, **Udaljenost (km)**, **Napomena** (obavezni su Datum, Trening i Vježba). Uvoze se Excel (.xlsx) i CSV; **Numbers** datoteku najprije izvezite (Dijeli → Izvezi → Excel ili CSV). Treninzi prije današnjeg dana uvoze se kao odrađeni, kasniji kao planirani. Nakon uvoza piše koliko je treninga uvezeno, a za one koji nisu, u kojem retku je greška (npr. vježba koje nema u katalogu). Isti trening na isti dan ne uvozi se ponovno.
+
 <p align="center"><img src="slike/client-trainings.jpg" width="260" alt="Moji treninzi"> &nbsp; <img src="slike/client-training-details.jpg" width="260" alt="Detalji treninga"></p>
 <p align="center"><em>Lijevo: popis treninga. Desno: detalji odrađenog treninga s vježbama i serijama.</em></p>
 
