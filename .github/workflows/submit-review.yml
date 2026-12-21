@@ -1,0 +1,41 @@
+name: Submit for review
+
+# Submits the App Store version being prepared on App Store Connect (What's
+# New, screenshots and build set by the App Store listing workflow) for
+# Apple's review. Started by hand (Actions -> Submit for review -> Run
+# workflow) or by the TestFlight workflow with "submit" on.
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Ruby and fastlane
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+
+      - name: Submit for review
+        run: |
+          set -o pipefail
+          bundle exec fastlane submit_review 2>&1 | tee fastlane.log
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_CONTENT: ${{ secrets.ASC_KEY_CONTENT }}
+
+      - name: Show the errors
+        if: failure()
+        run: |
+          grep -E "error|Error|ERROR|\[!\]|failed|Failed" fastlane.log | grep -v "^::" | tail -15 | sed 's/^/::error::/' || true

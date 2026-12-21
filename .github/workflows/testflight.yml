@@ -27,6 +27,10 @@ on:
         description: "Store: also prepare the App Store version (What's New, screenshots, build). Off while another version waits for review: the build only goes to TestFlight"
         type: boolean
         default: true
+      submit:
+        description: "Store: then submit the App Store version for review (needs listing)"
+        type: boolean
+        default: false
 
 # One upload at a time, so build numbers don't clash.
 concurrency:
@@ -94,7 +98,7 @@ jobs:
       contents: write
 
   # Then What's New, the screenshots (if taken) and the build go to the
-  # App Store version on App Store Connect; submitting for review stays manual.
+  # App Store version on App Store Connect; submitted for review only with "submit".
   store-listing:
     needs: [testflight, screenshots]
     if: >-
@@ -111,3 +115,12 @@ jobs:
     permissions:
       contents: read
       actions: read
+
+  # Apple's review, only when asked for (input "submit").
+  submit-review:
+    needs: store-listing
+    if: inputs.app == 'store' && inputs.listing && inputs.submit
+    uses: ./.github/workflows/submit-review.yml
+    secrets: inherit
+    permissions:
+      contents: read

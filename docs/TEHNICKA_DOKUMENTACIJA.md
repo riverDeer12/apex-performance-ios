@@ -279,8 +279,9 @@ Vrijednosti se ne navode ovdje; nalaze se u datotekama i GitHub tajnama.
 
 | Workflow | Okidač | Što radi |
 |---|---|---|
-| `TestFlight` (`testflight.yml`) | push na `production` (osim promjena samo u `*.md` i `docs/`) i ručno | `fastlane beta`: build i upload na TestFlight. Push gradi **Test Apex** (testni backend); ručno s `app: store` gradi App Store aplikaciju, po želji sa `screenshots: true` |
+| `TestFlight` (`testflight.yml`) | push na `production` (osim promjena samo u `*.md` i `docs/`) i ručno | `fastlane beta`: build i upload na TestFlight. Push gradi **Test Apex** (testni backend); ručno s `app: store` gradi App Store aplikaciju, po želji sa `screenshots: true` i `submit: true` (nakon pripreme verzije šalje je na pregled) |
 | `App Store screenshots` (`screenshots.yml`) | ručno ili iz TestFlight store builda | najprije `DemoAPITests`, zatim UI testovi `AppStoreScreenshotTests` na iPhoneu 6.9" i iPadu 13" s `-demoData`; artefakt `AppStore-screenshots`, grana `store-screenshots` |
+| `Submit for review` (`submit-review.yml`) | ručno ili iz TestFlight store builda s `submit: true` | `fastlane submit_review`: App Store verziju u pripremi (s odabranim buildom) šalje na Appleov pregled; tekstovi i screenshotovi ostaju kakvi jesu |
 | `Feature screenshots` (`feature-screenshots.yml`) | push na grane `screens/**` i ručno (`test_class`) | UI test (zadano `CoachCalendarScreenshotTests`: trener kao klijent, kalendar, dan, sljedeći mjesec, Svi, uvoz, tamni kalendar; hrvatski, `-demoData -demoCoachAsClient`) na najnovijem iPhoneu Pro Max; PNG-ovi na grani `feature-screenshots` |
 | `App Store listing` (`store-listing.yml`) | nakon store builda i ručno | `fastlane store_listing`: What's New iz `fastlane/whats_new/<jezik>.txt`, screenshotovi i build na verziji u pripremi; slanje na review je ručno |
 | `Store status` (`store-status.yml`) | svaki dan i ručno | stanje u App Storeu i TestFlightu u `store-status.json` na grani `store-status` (za dashboard) |
