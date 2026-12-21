@@ -1,2 +1,2 @@
-• All'accesso l'allenatore sceglie: Come allenatore o Come cliente (i miei allenamenti), per vedere anche i propri allenamenti, progressi e pacchetti.
+• L'allenatore che accede come cliente ha un calendario mensile dei propri allenamenti, anche quelli pianificati, e può importare allenamenti da Excel o CSV (Numbers tramite esportazione), con un modello.
 • Piccoli miglioramenti e correzioni.

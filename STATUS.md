@@ -5,19 +5,19 @@
 - **Projekt:** Apex Performance – iOS
 - **Klijent:** Apex Performance (fitness studio)
 - **Status:** Aktivan
-- **Verzija:** 1.23 (27) živa na App Storeu · 1.24 (28) na Appleovom pregledu
+- **Verzija:** 1.24 (28) živa na App Storeu · 1.25 store build u pripremi
 - **Zadnje ažurirano:** 2026-12-21
 
 ## Zadnje isporučeno
+- 2026-12-21 Store build 1.25: What's New (kalendar i uvoz treninga trenera kao klijenta), stari screenshotovi
+- 2026-12-21 1.24 (28) odobrena i objavljena na App Storeu
 - 2026-12-21 Snimke kalendara i uvoza treninga trenera kao klijenta na simulatoru (demo podaci, workflow Feature screenshots)
 - 2026-12-21 Trener prijavljen kao klijent: mjesečni kalendar treninga (kao Apple Kalendar), planirani treninzi i uvoz treninga iz Excela/CSV-a (Numbers izvozom) s predloškom; treba API s uvozom na produkciji
 - 2026-12-18 Dodan dizajnerski skill Impeccable (.claude/skills/impeccable) za pregled i doradu sučelja
 - 2026-12-18 App Store verzija 1.24 pripremljena s buildom 28 i What's Newom (trener bira profil pri prijavi), stari screenshotovi
-- 2026-12-18 1.23 (27) odobrena i objavljena na App Storeu (zaključavanje klijenta s potrošenim paketom)
-- 2026-12-18 Trener pri prijavi bira: Kao trener ili Kao klijent (moji treninzi), kao na webu; mergeano, ide u sljedeće izdanje
 
 ## Čeka
-- iOS 1.24 (28): poslana na pregled 18. 12. 2026., čeka Apple review (na App Storeu).
+- iOS 1.25: nakon store builda verziju treba poslati na pregled (na vlasniku); kalendar i uvoz se vide tek kad API uvoz ode u produkciju.
 - Android 1.52 na zatvorenom testiranju; za produkciju treba dovoljno testera (na vlasniku).
 
 ## Klijent
