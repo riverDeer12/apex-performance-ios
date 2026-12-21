@@ -1,2 +1,2 @@
-• Trainer wählen bei der Anmeldung: Als Trainer oder Als Kunde (meine Trainings), um auch die eigenen Trainings, Fortschritte und Pakete zu sehen.
+• Trainer, die als Kunde angemeldet sind, erhalten einen Monatskalender ihrer Trainings, auch der geplanten, und können Trainings aus Excel oder CSV importieren (Numbers per Export), mit Vorlage.
 • Kleinere Verbesserungen und Fehlerbehebungen.

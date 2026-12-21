@@ -1,2 +1,2 @@
-• Coaches choose at sign-in: As a coach or As a client (my trainings), to see their own trainings, progress and packages too.
+• Coaches signed in as a client get a monthly calendar of their trainings, planned ones included, and can import trainings from Excel or CSV (Numbers by export), with a template.
 • Minor improvements and fixes.

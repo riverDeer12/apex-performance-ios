@@ -176,6 +176,41 @@ platform :ios do
     store_build
   end
 
+  desc "Submit the App Store version being prepared, with the build it has"
+  desc "selected, for review. Texts and screenshots stay as they are."
+  lane :submit_review do
+    store_id, api_key, newest_version, newest_number = newest_store_build
+    platform = Spaceship::ConnectAPI::Platform::IOS
+    app = Spaceship::ConnectAPI::App.find(store_id)
+    edit = app.get_edit_app_store_version(platform: platform)
+    UI.user_error!("No App Store version is being prepared") unless edit
+
+    # The build store_listing selected; the newest one when none is.
+    build = edit.build
+    build_number = build ? build.version.to_s : newest_number
+    UI.user_error!("Version #{edit.version_string} has no build #{newest_version}") if build.nil? && newest_version != edit.version_string
+    UI.message("Submitting #{edit.version_string} (#{build_number}) for review")
+
+    deliver(
+      api_key: api_key,
+      app_identifier: store_id,
+      app_version: edit.version_string,
+      build_number: build_number,
+      skip_binary_upload: true,
+      skip_metadata: true,
+      skip_screenshots: true,
+      submit_for_review: true,
+      run_precheck_before_submit: false,
+      force: true,
+      # The app uses no ad identifier and only exempt encryption (Info.plist).
+      submission_information: {
+        add_id_info_uses_idfa: false,
+        export_compliance_uses_encryption: false
+      }
+    )
+    UI.success("#{edit.version_string} (#{build_number}) is waiting for review")
+  end
+
   desc "Select the newest App Store build for the App Store version that is"
   desc "being prepared. deliver only selects a build when it submits for review."
   lane :store_build do

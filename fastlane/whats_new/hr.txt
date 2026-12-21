@@ -1,2 +1,2 @@
-• Trener pri prijavi bira: Kao trener ili Kao klijent (moji treninzi), pa vidi i svoje treninge, napredak i pakete.
+• Trener prijavljen kao klijent ima mjesečni kalendar svojih treninga, s planiranim treninzima, i uvoz treninga iz Excela ili CSV-a (Numbers izvozom), uz predložak.
 • Manja poboljšanja i ispravci.
