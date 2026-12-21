@@ -40,13 +40,7 @@ final class CoachCalendarScreenshotTests: XCTestCase {
         }
     }
 
-    override func tearDown() {
-        XCUIDevice.shared.appearance = .light
-        super.tearDown()
-    }
-
     func testCoachCalendarScreenshots() throws {
-        XCUIDevice.shared.appearance = .light
         app.launch()
         logIn()
 
@@ -84,7 +78,7 @@ final class CoachCalendarScreenshotTests: XCTestCase {
         // The other filters still work: "Svi" with the planned trainings.
         let filter = app.segmentedControls["trainings-filter"].firstMatch
         if filter.waitForExistence(timeout: 3) {
-            filter.buttons.element(boundBy: 0).tap()
+            filter.buttons["Svi"].tap()
             wait(1)
             takeScreenshot("all-with-planned")
             filter.buttons["Kalendar"].tap()
@@ -107,9 +101,19 @@ final class CoachCalendarScreenshotTests: XCTestCase {
         }
         closeSheetIfShown()
 
-        // Dark appearance.
-        XCUIDevice.shared.appearance = .dark
-        wait(2)
+        // Dark appearance: the app's own setting (appAppearance) overrides the
+        // system's, so it is set at launch; the login is kept.
+        app.terminate()
+        app.launchArguments.removeAll { $0 == "-uiTestResetLogin" }
+        app.launchArguments += ["-appAppearance", "dark"]
+        app.launch()
+        XCTAssertTrue(tab("Profil").waitForExistence(timeout: 20), "Tabs not shown after relaunch")
+        wait()
+        acceptRulesIfShown()
+        closeSheetIfShown()
+        tab("Treninzi").tap()
+        XCTAssertTrue(element("trainings-calendar").waitForExistence(timeout: 10), "No calendar after relaunch")
+        wait()
         takeScreenshot("calendar-dark")
     }
 
