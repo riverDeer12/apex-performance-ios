@@ -1,0 +1,55 @@
+# GitHub sometimes has no macOS (arm64) runner free for a while and gives up
+# on the job: "The job was not acquired by Runner of type hosted even after
+# multiple attempts". Such a run of "Unit tests" or "TestFlight" is started
+# again (same commit and inputs), at most twice more.
+# Only a run where no job got a runner at all is started again: then nothing
+# was built, uploaded or submitted, so a store build can't reach Apple twice.
+# Runs cancelled for another reason (a newer push) or that failed in their
+# steps are left as they are.
+name: Retry runs without a runner
+
+on:
+  workflow_run:
+    workflows: ["Unit tests", "TestFlight"]
+    types: [completed]
+
+permissions:
+  actions: write
+  checks: read
+
+jobs:
+  retry:
+    if: >-
+      (github.event.workflow_run.conclusion == 'cancelled' ||
+       github.event.workflow_run.conclusion == 'failure') &&
+      github.event.workflow_run.run_attempt < 3
+    runs-on: ubuntu-latest
+    steps:
+      - name: Start the run again when no runner took its jobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+          WORKFLOW: ${{ github.event.workflow_run.name }}
+        run: |
+          set -euo pipefail
+          jobs=$(gh api "repos/$REPO/actions/runs/$RUN_ID/attempts/$ATTEMPT/jobs")
+          started=$(jq '[.jobs[] | select((.runner_name // "") != "")] | length' <<< "$jobs")
+          if [ "$started" != 0 ]; then
+            echo "$WORKFLOW run $RUN_ID: $started job(s) ran on a runner; not started again."
+            exit 0
+          fi
+          no_runner=false
+          for job in $(jq '.jobs[] | select(.conclusion != "skipped") | .id' <<< "$jobs"); do
+            if gh api "repos/$REPO/check-runs/$job/annotations" --jq '.[].message' \
+                | grep -q "was not acquired by Runner"; then
+              no_runner=true
+            fi
+          done
+          if [ "$no_runner" != true ]; then
+            echo "$WORKFLOW run $RUN_ID ended for another reason; not started again."
+            exit 0
+          fi
+          echo "No macOS runner took $WORKFLOW run $RUN_ID (attempt $ATTEMPT); starting it again."
+          gh api -X POST "repos/$REPO/actions/runs/$RUN_ID/rerun"
