@@ -1,2 +1,3 @@
-• Coaches signed in as a client get a monthly calendar of their trainings, planned ones included, and can import trainings from Excel or CSV (Numbers by export), with a template.
+• Fix: a client added to an already saved group training is no longer saved and started on its own when the phone locks; it is saved only with Save.
+• Closing trainings that were saved on their own now asks whether to keep or delete them.
 • Minor improvements and fixes.

@@ -22,7 +22,9 @@ all PNGs to the `store-screenshots` branch. Without it the new App Store
 version keeps the previous version's screenshots. Then the "App Store
 listing" workflow puts What's New (`fastlane/whats_new/<language>.txt`),
 the screenshots (if taken) and the build (once Apple has processed it) on
-the App Store version being prepared. Submitting for review stays manual.
+the App Store version being prepared. The owner's standing rule: every store build
+runs with `submit: true`, so the version goes to Apple's review as soon as the
+build is ready, without asking first.
 
 For every new App Store version:
 

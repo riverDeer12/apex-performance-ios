@@ -1,2 +1,3 @@
-• Trener prijavljen kao klijent ima mjesečni kalendar svojih treninga, s planiranim treninzima, i uvoz treninga iz Excela ili CSV-a (Numbers izvozom), uz predložak.
+• Ispravak: klijent dodan u već spremljeni zajednički trening više se ne sprema i ne pokreće sam kad se mobitel zaključa; sprema se tek gumbom Spremi.
+• Pri zatvaranju treninga koji su se sami spremili aplikacija pita treba li ih zadržati ili obrisati.
 • Manja poboljšanja i ispravci.
