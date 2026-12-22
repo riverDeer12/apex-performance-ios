@@ -1173,7 +1173,7 @@ struct TrainingFormView: View {
     private func autosave() async {
         // An unfinished exercise (no workout picked yet) waits for the next save.
         guard let start = runningStart, let clientId, !isTemplate, !isSaving, !trimmed(name).isEmpty,
-              autosaved != nil || startsOnSave else { return }
+              autosaved != nil || startsOnSave && session?.autosavesNewTraining != false else { return }
 
         // iOS gives the app a little time in the background to finish.
         let app = UIApplication.shared
@@ -1399,6 +1399,10 @@ struct TrainingSessionContext {
     let saveRequest: Int
     // Exercises entered for the other clients, for this client's training.
     var exerciseCopy: TrainingSession.ExerciseCopy? = nil
+    // False for a client added to a saved session opened to edit: their new
+    // training is saved only with the session's Save, never in the background
+    // (it would start at the old session's time without the coach saving it).
+    var autosavesNewTraining: Bool = true
     // A name was written: the session's time starts.
     let onStart: () -> Void
     let onReport: (TrainingFormReport) -> Void

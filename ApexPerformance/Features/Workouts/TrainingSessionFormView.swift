@@ -36,6 +36,7 @@ struct TrainingSessionFormView: View {
     @State private var isAddingClient = false
     @State private var removing: TrainingSession.Participant?
     @State private var isConfirmingDiscard = false
+    @State private var isConfirmingAutosaved = false
     // Exercises entered for the other clients, for each client's form.
     @State private var exerciseCopies: [UUID: TrainingSession.ExerciseCopy] = [:]
     // A saved session opened to edit: its trainings are edited together.
@@ -135,6 +136,19 @@ struct TrainingSessionFormView: View {
             .confirmsDiscardingChanges(session.hasChanges, isConfirming: $isConfirmingDiscard) {
                 dismiss()
             }
+            // New trainings saved by themselves (phone locked, app left) run
+            // until ended: closing asks whether to keep them.
+            .interactiveDismissDisabled(!autosavedNew.isEmpty)
+            .confirmationDialog("training_autosaved_question", isPresented: $isConfirmingAutosaved,
+                                titleVisibility: .visible) {
+                Button("training_autosaved_keep") { dismiss() }
+                Button("training_autosaved_delete", role: .destructive) {
+                    Task { await deleteAutosaved() }
+                }
+                Button("keep_editing", role: .cancel) {}
+            } message: {
+                Text("training_autosaved_info \(autosavedNew.map(\.shortName).joined(separator: ", "))")
+            }
             .navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -160,6 +174,8 @@ struct TrainingSessionFormView: View {
                         // Asked once for all trainings of the session.
                         if session.hasChanges {
                             isConfirmingDiscard = true
+                        } else if !autosavedNew.isEmpty {
+                            isConfirmingAutosaved = true
                         } else {
                             dismiss()
                         }
@@ -203,6 +219,7 @@ struct TrainingSessionFormView: View {
             activityKey: id == session.leader.id ? activityKey : nil,
             saveRequest: saveRequest,
             exerciseCopy: exerciseCopies[id],
+            autosavesNewTraining: !isEditing,
             onStart: {
                 session.start(at: .now)
             },
@@ -537,8 +554,39 @@ struct TrainingSessionFormView: View {
     /// client's new training gets those entered for the others, with their
     /// sets, and the coach changes the reps or weights that differ.
     private func copyExercises(into id: UUID) {
+        // A client added to a saved session starts empty: the coach enters
+        // their training, it isn't filled with the others' one by itself.
+        if isEditing, session.participant(id)?.existing == nil { return }
         guard let copy = session.takeExercisesToCopy(into: id) else { return }
         exerciseCopies[id] = copy
+    }
+
+    /// New trainings of this form saved without the session's Save (in the
+    /// background) or kept on the device to be saved later.
+    private var autosavedNew: [TrainingSession.Participant] {
+        session.participants.filter { $0.existing == nil && ($0.saved != nil || $0.isQueued) }
+    }
+
+    /// Deletes the trainings saved by themselves and closes the form.
+    @MainActor
+    private func deleteAutosaved() async {
+        for participant in autosavedNew {
+            if let saved = participant.saved {
+                do {
+                    try await Training.delete(id: saved.id)
+                } catch {
+                    toastManager.show(LocalizedStringKey(mapError(error)), type: .error)
+                    return
+                }
+            }
+            if participant.isQueued, let queueKey = participant.queueKey {
+                saveQueue.discard(queueKey)
+            }
+        }
+        if let activityKey {
+            TrainingLiveActivity.endDraft(activityKey)
+        }
+        dismiss()
     }
 
     /// A new training saved already (e.g. autosaved in the background) is deleted;
