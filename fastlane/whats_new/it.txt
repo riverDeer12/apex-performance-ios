@@ -1,2 +1,3 @@
-• L'allenatore che accede come cliente ha un calendario mensile dei propri allenamenti, anche quelli pianificati, e può importare allenamenti da Excel o CSV (Numbers tramite esportazione), con un modello.
+• Correzione: un cliente aggiunto a un allenamento di gruppo già salvato non viene più salvato e avviato da solo quando il telefono si blocca; si salva solo con Salva.
+• Alla chiusura di allenamenti salvati da soli l'app chiede se mantenerli o eliminarli.
 • Piccoli miglioramenti e correzioni.

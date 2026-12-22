@@ -1,2 +1,3 @@
-• Trainer, die als Kunde angemeldet sind, erhalten einen Monatskalender ihrer Trainings, auch der geplanten, und können Trainings aus Excel oder CSV importieren (Numbers per Export), mit Vorlage.
-• Kleinere Verbesserungen und Fehlerbehebungen.
+• Korrektur: Ein Kunde, der zu einem bereits gespeicherten Gruppentraining hinzugefügt wird, wird beim Sperren des Telefons nicht mehr von selbst gespeichert und gestartet; er wird nur mit Speichern gespeichert.
+• Beim Schließen von Trainings, die von selbst gespeichert wurden, fragt die App, ob sie behalten oder gelöscht werden sollen.
+• Kleinere Verbesserungen und Korrekturen.
