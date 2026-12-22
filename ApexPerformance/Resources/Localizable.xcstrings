@@ -15979,6 +15979,122 @@
         }
       }
     },
+    "training_autosaved_delete" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trainings löschen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete trainings"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obriši treninge"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elimina allenamenti"
+          }
+        }
+      }
+    },
+    "training_autosaved_info %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sie wurden automatisch gespeichert, als das Telefon gesperrt oder die App verlassen wurde: %@. Behalten Sie sie, wenn das Training stattfindet, sonst löschen Sie sie."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "They were saved on their own when the phone was locked or the app was left: %@. Keep them if the training is taking place, otherwise delete them."
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spremljeni su sami kad je mobitel zaključan ili je aplikacija zatvorena: %@. Zadržite ih ako se trening održava, inače ih obrišite."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sono stati salvati da soli quando il telefono era bloccato o l'app chiusa: %@. Mantienili se l'allenamento si sta svolgendo, altrimenti eliminali."
+          }
+        }
+      }
+    },
+    "training_autosaved_keep" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trainings behalten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep trainings"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zadrži treninge"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantieni allenamenti"
+          }
+        }
+      }
+    },
+    "training_autosaved_question" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Trainings sind gespeichert und laufen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The trainings are saved and running"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Treninzi su spremljeni i traju"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gli allenamenti sono salvati e in corso"
+          }
+        }
+      }
+    },
     "training_deleted_successfully" : {
       "extractionState" : "manual",
       "localizations" : {
