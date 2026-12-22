@@ -1,5 +1,6 @@
 # Unit tests (ApexPerformanceTests) of every pull request to production
-# and of every push to production.
+# and of every push to production. Text only changes (docs, Markdown, What's New)
+# don't run them: they need a macOS runner and test nothing.
 name: Unit tests
 
 on:
@@ -8,11 +9,13 @@ on:
     paths-ignore:
       - 'docs/**'
       - '**/*.md'
+      - 'fastlane/whats_new/**'
   push:
     branches: [production]
     paths-ignore:
       - 'docs/**'
       - '**/*.md'
+      - 'fastlane/whats_new/**'
   workflow_dispatch:
 
 # A new push cancels the run of the same branch that is still going.

@@ -1,0 +1,46 @@
+# GitHub sometimes has no macOS (arm64) runner free for a while and gives up
+# on the job: "The job was not acquired by Runner of type hosted even after
+# multiple attempts". Such a run of "Unit tests" is started again, at most
+# twice more. Runs cancelled for another reason (a newer push) or that
+# failed in the tests themselves are left as they are.
+name: Retry unit tests without a runner
+
+on:
+  workflow_run:
+    workflows: ["Unit tests"]
+    types: [completed]
+
+permissions:
+  actions: write
+  checks: read
+
+jobs:
+  retry:
+    if: >-
+      (github.event.workflow_run.conclusion == 'cancelled' ||
+       github.event.workflow_run.conclusion == 'failure') &&
+      github.event.workflow_run.run_attempt < 3
+    runs-on: ubuntu-latest
+    steps:
+      - name: Start the run again when no runner took its job
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+        run: |
+          set -euo pipefail
+          job_ids=$(gh api "repos/$REPO/actions/runs/$RUN_ID/attempts/$ATTEMPT/jobs" --jq '.jobs[].id')
+          no_runner=false
+          for job in $job_ids; do
+            if gh api "repos/$REPO/check-runs/$job/annotations" --jq '.[].message' \
+                | grep -q "was not acquired by Runner"; then
+              no_runner=true
+            fi
+          done
+          if [ "$no_runner" != true ]; then
+            echo "Run $RUN_ID ended for another reason; not started again."
+            exit 0
+          fi
+          echo "No macOS runner took run $RUN_ID (attempt $ATTEMPT); starting it again."
+          gh api -X POST "repos/$REPO/actions/runs/$RUN_ID/rerun"

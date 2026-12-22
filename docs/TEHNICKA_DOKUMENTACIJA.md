@@ -307,7 +307,7 @@ xcodebuild test -project ApexPerformance.xcodeproj -scheme ApexPerformance \
   -only-testing:ApexPerformanceTests
 ```
 
-Na CI-ju workflow „Unit tests” (`.github/workflows/unit-tests.yml`) pokreće sve unit testove (`-only-testing:ApexPerformanceTests`) na svakom pull requestu prema `production` i na svakom pushu u `production` (najnoviji iPhone simulator, bez potpisivanja; promjene samo u `docs/` i `.md` ga ne pokreću). `DemoAPITests` se uz to pokreću i prije snimanja screenshotova.
+Na CI-ju workflow „Unit tests” (`.github/workflows/unit-tests.yml`) pokreće sve unit testove (`-only-testing:ApexPerformanceTests`) na svakom pull requestu prema `production` i na svakom pushu u `production` (najnoviji iPhone simulator, bez potpisivanja; promjene samo u `docs/`, `.md` i `fastlane/whats_new/` ga ne pokreću). Kad GitHub ne dodijeli macOS runner („The job was not acquired by Runner of type hosted even after multiple attempts”, nedostatak kapaciteta za macOS arm64), workflow „Retry unit tests without a runner” (`retry-unit-tests.yml`, `workflow_run`) isti run pokrene ponovno, najviše dva puta; runove otkazane novim pushem ili s palim testovima ne dira. `DemoAPITests` se uz to pokreću i prije snimanja screenshotova.
 
 | Datoteka | Pokriva |
 |---|---|
