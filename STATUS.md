@@ -9,7 +9,7 @@
 - **Zadnje ažurirano:** 2026-12-22
 
 ## Zadnje isporučeno
-- 2026-12-22 CI: testovi se sami ponovno pokreću kad GitHub ne dodijeli macOS runner; izmjene samo teksta (What's New, dokumentacija) ne pokreću testove
+- 2026-12-22 CI: testovi i store build sami se ponovno pokreću kad GitHub ne dodijeli macOS runner; izmjene samo teksta (What's New, dokumentacija) ne pokreću testove
 - 2026-12-22 Store build 1.26 s ispravkom sesije treninga; ide izravno na Appleov pregled (store build ubuduće uvijek sa slanjem na pregled)
 - 2026-12-22 1.25 (29) odobrena i objavljena na App Storeu
 - 2026-12-22 Ispravak (za 1.26): klijent dodan u spremljenu sesiju više se ne sprema i ne pokreće sam u pozadini sa starim vremenom ni s kopiranim vježbama; zatvaranje pita što sa sam spremljenim treninzima
