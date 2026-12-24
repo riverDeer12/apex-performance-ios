@@ -37,6 +37,14 @@ struct TrainingSessionFormView: View {
     @State private var removing: TrainingSession.Participant?
     @State private var isConfirmingDiscard = false
     @State private var isConfirmingAutosaved = false
+    // Start asks first and names every client whose training starts.
+    @State private var isConfirmingStart = false
+    // Save of a session with new trainings shows each client and what is saved (like Android).
+    @State private var isConfirmingSave = false
+    // When clients added to a running session started, by participant (they start when added).
+    @State private var joinedAt: [UUID: Date] = [:]
+    // A client chosen while the session runs: added once the coach says when their training starts.
+    @State private var joining: Client?
     // Exercises entered for the other clients, for each client's form.
     @State private var exerciseCopies: [UUID: TrainingSession.ExerciseCopy] = [:]
     // A saved session opened to edit: its trainings are edited together.
@@ -149,6 +157,38 @@ struct TrainingSessionFormView: View {
             } message: {
                 Text("training_autosaved_info \(autosavedNew.map(\.shortName).joined(separator: ", "))")
             }
+            .confirmationDialog(session.isShared ? "session_start_question" : "training_start_question",
+                                isPresented: $isConfirmingStart, titleVisibility: .visible) {
+                Button("session_start_confirm") {
+                    withAnimation { session.start(at: .now) }
+                }
+                Button("cancel", role: .cancel) {}
+            } message: {
+                Text("session_start_info \(Date.now.formatted(date: .omitted, time: .shortened)) \(participantNames)")
+            }
+            .confirmationDialog("session_save_question", isPresented: $isConfirmingSave, titleVisibility: .visible) {
+                Button("save") { saveAll(confirmed: true) }
+                Button("keep_editing", role: .cancel) {}
+            } message: {
+                Text("session_save_info \(saveSummary)")
+            }
+            .confirmationDialog(
+                Text("late_join_question \(joining.map { "\($0.firstName) \($0.lastName)" } ?? "") \(session.startedAt?.formatted(date: .omitted, time: .shortened) ?? "")"),
+                isPresented: Binding(get: { joining != nil }, set: { if !$0 { joining = nil } }),
+                titleVisibility: .visible, presenting: joining
+            ) { client in
+                Button("late_join_now") {
+                    joining = nil
+                    Task { await add(client, startsNow: true) }
+                }
+                Button("late_join_from_start") {
+                    joining = nil
+                    Task { await add(client, startsNow: false) }
+                }
+                Button("cancel", role: .cancel) { joining = nil }
+            } message: { _ in
+                Text("late_join_info")
+            }
             .navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -167,6 +207,7 @@ struct TrainingSessionFormView: View {
                     }
                     // Not greyed out: a tap on an unfinished training tells what is missing.
                     .disabled(session.isSaving)
+                    .accessibilityLabel(Text("save"))
                     .accessibilityIdentifier("training-session-save")
                 }
                 ToolbarItem(placement: .cancellationAction) {
@@ -189,7 +230,12 @@ struct TrainingSessionFormView: View {
             .sheet(isPresented: $isPickingClient) {
                 ClientPickerView(title: "add_client_to_session") { client in
                     isPickingClient = false
-                    Task { await add(client) }
+                    // Into a running new session: the coach says when the client's training starts.
+                    if session.startedAt != nil && endedAt == nil && !session.contains(clientId: client.id) {
+                        joining = client
+                    } else {
+                        Task { await add(client, startsNow: false) }
+                    }
                 }
             }
             .onChange(of: activityWish) { _, _ in updateActivity() }
@@ -214,15 +260,15 @@ struct TrainingSessionFormView: View {
         let id = participant.id
         let context = TrainingSessionContext(
             sessionKey: sessionKey,
-            startedAt: session.startedAt,
+            // A client added to a running session starts when added, unless the coach chose the session's start.
+            startedAt: joinedAt[id] ?? session.startedAt,
             isShared: session.isShared,
             activityKey: id == session.leader.id ? activityKey : nil,
             saveRequest: saveRequest,
             exerciseCopy: exerciseCopies[id],
             autosavesNewTraining: !isEditing,
-            onStart: {
-                session.start(at: .now)
-            },
+            // Writing a name no longer starts the training: only Start does (isConfirmingStart).
+            onStart: {},
             onReport: { report in
                 session.update(id) { participant in
                     participant.trainingName = report.trainingName
@@ -231,6 +277,7 @@ struct TrainingSessionFormView: View {
                     participant.hasChanges = report.hasChanges
                     participant.isValid = report.isValid
                     participant.startsOnSave = report.startsOnSave
+                    participant.completesOnSave = report.completesOnSave
                     participant.saved = report.saved
                     participant.isQueued = report.isQueued
                     participant.queueKey = report.queueKey
@@ -278,6 +325,10 @@ struct TrainingSessionFormView: View {
                             .font(.headline)
                             .monospacedDigit()
                             .foregroundStyle(.secondary)
+                    } else if session.startedAt == nil && canStart {
+                        Text("session_not_started")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
                     } else if let startedAt = session.startedAt {
                         Text(timerInterval: startedAt...Date.distantFuture, countsDown: false)
                             .font(.title3.weight(.bold))
@@ -295,6 +346,7 @@ struct TrainingSessionFormView: View {
                     switcher
                     addClientButton(compact: true)
                 }
+                if canStart { startButton }
             }
             .padding(.horizontal, 16)
             .confirmationDialog("remove_client_question", isPresented: isConfirmingRemoval,
@@ -325,12 +377,15 @@ struct TrainingSessionFormView: View {
             }
         } else {
             // One client: whose training it is, and another client can join.
-            HStack(spacing: 12) {
-                UserNameLabel(name: session.leader.fullName, pictureUrl: session.leader.pictureUrl)
-                    .font(.subheadline.weight(.semibold))
-                    .lineLimit(1)
-                Spacer(minLength: 8)
-                addClientButton(compact: false)
+            VStack(spacing: 8) {
+                HStack(spacing: 12) {
+                    UserNameLabel(name: session.leader.fullName, pictureUrl: session.leader.pictureUrl)
+                        .font(.subheadline.weight(.semibold))
+                        .lineLimit(1)
+                    Spacer(minLength: 8)
+                    addClientButton(compact: false)
+                }
+                if canStart { startButton }
             }
             .padding(.horizontal, 20)
         }
@@ -497,7 +552,7 @@ struct TrainingSessionFormView: View {
     }
 
     @MainActor
-    private func add(_ client: Client) async {
+    private func add(_ client: Client, startsNow: Bool) async {
         guard !session.contains(clientId: client.id) else {
             toastManager.show("client_already_in_session", type: .info)
             return
@@ -511,6 +566,7 @@ struct TrainingSessionFormView: View {
         }
         let participant = TrainingSession.Participant(clientId: client.id, firstName: client.firstName,
                                                       lastName: client.lastName, pictureUrl: client.pictureUrl)
+        if startsNow { joinedAt[participant.id] = .now }
         seeds[participant.id] = Seed(history: (allTrainings ?? []).filter { $0.client.id == client.id })
         withAnimation {
             _ = session.add(participant)
@@ -614,14 +670,75 @@ struct TrainingSessionFormView: View {
         exerciseCopies[participant.id] = nil
     }
 
+    // MARK: - Start
+
+    // A new session not started yet: its trainings start with Start, not when a name is written.
+    private var canStart: Bool {
+        session.startedAt == nil && !isEditing && !session.isSaving
+            && session.participants.allSatisfy { $0.existing == nil }
+    }
+
+    private var startButton: some View {
+        Button {
+            isConfirmingStart = true
+        } label: {
+            Label {
+                if session.isShared {
+                    Text("session_start_many \(session.participants.count)")
+                } else {
+                    Text("start_training")
+                }
+            } icon: {
+                Image(systemName: "play.fill")
+            }
+            .font(.headline)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 10)
+        }
+        .buttonStyle(.borderedProminent)
+        .tint(Color.apexMainColor)
+        .accessibilityIdentifier("training-session-start")
+    }
+
+    private var participantNames: String {
+        session.participants.map(\.fullName).joined(separator: ", ")
+    }
+
     // MARK: - Save
 
-    private func saveAll() {
+    private var newParticipants: [TrainingSession.Participant] {
+        session.participants.filter { $0.existing == nil }
+    }
+
+    /// "Ana Anić: starts now", one line per new training.
+    private var saveSummary: String {
+        let sessionEnded = session.startedAt != nil && endedAt != nil
+        return newParticipants.map { participant in
+            let what: String
+            if participant.completesOnSave {
+                what = String(localized: "session_save_completed")
+            } else if sessionEnded, let start = session.startedAt, let endedAt {
+                what = String(localized: "session_save_session_times \(start.formatted(date: .omitted, time: .shortened))–\(endedAt.formatted(date: .omitted, time: .shortened))")
+            } else if participant.startsOnSave {
+                what = String(localized: "session_save_starts")
+            } else {
+                what = String(localized: "session_save_planned")
+            }
+            return "\(participant.fullName): \(what)"
+        }.joined(separator: "\n")
+    }
+
+    private func saveAll(confirmed: Bool = false) {
         if let incomplete = session.firstIncomplete {
             // The training that can't be saved yet is shown, with what it needs.
             withAnimation(.easeInOut(duration: 0.15)) { session.select(incomplete.participant.id) }
             toastManager.show(Self.problemMessage(incomplete.problem, name: incomplete.participant.shortName),
                               type: .error)
+            return
+        }
+        // A session with new trainings is saved only after the coach saw each client and what is saved.
+        if !confirmed && session.isShared && !newParticipants.isEmpty {
+            isConfirmingSave = true
             return
         }
         startsOnSave = session.participants.contains(where: \.startsOnSave)

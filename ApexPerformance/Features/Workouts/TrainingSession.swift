@@ -31,6 +31,8 @@ struct TrainingSession {
         var isValid = false
         // Not planned and not completed: started with the session's time.
         var startsOnSave = true
+        // Marked as completed: saved as a completed training (the save review says so).
+        var completesOnSave = false
         // The training already exists on the server (autosaved or saved).
         var saved: Training? = nil
         // Kept on the device to be saved when the connection is back.
