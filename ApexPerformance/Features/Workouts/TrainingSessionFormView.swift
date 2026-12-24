@@ -165,9 +165,13 @@ struct TrainingSessionFormView: View {
                 startInfo: startInfo,
                 saveInfo: saveInfo,
                 lateJoinTitle: lateJoinTitle,
-                onStart: { withAnimation { session.start(at: .now) } },
+                onStart: {
+                    withAnimation { _ = session.start(at: .now) }
+                },
                 onSave: { saveAll(confirmed: true) },
-                onJoin: { client, startsNow in Task { await add(client, startsNow: startsNow) } }
+                onJoin: { client, startsNow in
+                    Task { await add(client, startsNow: startsNow) }
+                }
             ))
             .navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)
