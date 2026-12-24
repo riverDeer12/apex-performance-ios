@@ -157,38 +157,18 @@ struct TrainingSessionFormView: View {
             } message: {
                 Text("training_autosaved_info \(autosavedNew.map(\.shortName).joined(separator: ", "))")
             }
-            .confirmationDialog(session.isShared ? "session_start_question" : "training_start_question",
-                                isPresented: $isConfirmingStart, titleVisibility: .visible) {
-                Button("session_start_confirm") {
-                    withAnimation { session.start(at: .now) }
-                }
-                Button("cancel", role: .cancel) {}
-            } message: {
-                Text("session_start_info \(Date.now.formatted(date: .omitted, time: .shortened)) \(participantNames)")
-            }
-            .confirmationDialog("session_save_question", isPresented: $isConfirmingSave, titleVisibility: .visible) {
-                Button("save") { saveAll(confirmed: true) }
-                Button("keep_editing", role: .cancel) {}
-            } message: {
-                Text("session_save_info \(saveSummary)")
-            }
-            .confirmationDialog(
-                Text("late_join_question \(joining.map { "\($0.firstName) \($0.lastName)" } ?? "") \(session.startedAt?.formatted(date: .omitted, time: .shortened) ?? "")"),
-                isPresented: Binding(get: { joining != nil }, set: { if !$0 { joining = nil } }),
-                titleVisibility: .visible, presenting: joining
-            ) { client in
-                Button("late_join_now") {
-                    joining = nil
-                    Task { await add(client, startsNow: true) }
-                }
-                Button("late_join_from_start") {
-                    joining = nil
-                    Task { await add(client, startsNow: false) }
-                }
-                Button("cancel", role: .cancel) { joining = nil }
-            } message: { _ in
-                Text("late_join_info")
-            }
+            .modifier(SessionDialogs(
+                isConfirmingStart: $isConfirmingStart,
+                isConfirmingSave: $isConfirmingSave,
+                joining: $joining,
+                startTitle: startTitle,
+                startInfo: startInfo,
+                saveInfo: saveInfo,
+                lateJoinTitle: lateJoinTitle,
+                onStart: { withAnimation { session.start(at: .now) } },
+                onSave: { saveAll(confirmed: true) },
+                onJoin: { client, startsNow in Task { await add(client, startsNow: startsNow) } }
+            ))
             .navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -704,6 +684,27 @@ struct TrainingSessionFormView: View {
         session.participants.map(\.fullName).joined(separator: ", ")
     }
 
+    private var startTitle: Text {
+        session.isShared ? Text("session_start_question") : Text("training_start_question")
+    }
+
+    private var startInfo: Text {
+        let time = Date.now.formatted(date: .omitted, time: .shortened)
+        let names = participantNames
+        return Text("session_start_info \(time) \(names)")
+    }
+
+    private var saveInfo: Text {
+        let summary = saveSummary
+        return Text("session_save_info \(summary)")
+    }
+
+    private var lateJoinTitle: Text {
+        let name = joining.map { "\($0.firstName) \($0.lastName)" } ?? ""
+        let since = session.startedAt?.formatted(date: .omitted, time: .shortened) ?? ""
+        return Text("late_join_question \(name) \(since)")
+    }
+
     // MARK: - Save
 
     private var newParticipants: [TrainingSession.Participant] {
@@ -908,5 +909,55 @@ struct TrainingEditView: View {
         // "Last time" of every client of the session; without it the forms still work.
         sessionHistory = (try? await Training.loadAll()) ?? history
         sessionTrainings = trainings
+    }
+}
+
+/// The session's questions: Start, Save with the review of every client, and when a client added
+/// to a running session starts. Kept apart so the session's view stays simple for the compiler.
+private struct SessionDialogs: ViewModifier {
+    @Binding var isConfirmingStart: Bool
+    @Binding var isConfirmingSave: Bool
+    @Binding var joining: Client?
+    let startTitle: Text
+    let startInfo: Text
+    let saveInfo: Text
+    let lateJoinTitle: Text
+    let onStart: () -> Void
+    let onSave: () -> Void
+    let onJoin: (Client, Bool) -> Void
+
+    private var isJoining: Binding<Bool> {
+        Binding(get: { joining != nil }, set: { if !$0 { joining = nil } })
+    }
+
+    func body(content: Content) -> some View {
+        content
+            .confirmationDialog(startTitle, isPresented: $isConfirmingStart, titleVisibility: .visible) {
+                Button("session_start_confirm") { onStart() }
+                Button("cancel", role: .cancel) {}
+            } message: {
+                startInfo
+            }
+            .confirmationDialog(Text("session_save_question"), isPresented: $isConfirmingSave,
+                                titleVisibility: .visible) {
+                Button("save") { onSave() }
+                Button("keep_editing", role: .cancel) {}
+            } message: {
+                saveInfo
+            }
+            .confirmationDialog(lateJoinTitle, isPresented: isJoining, titleVisibility: .visible,
+                                presenting: joining) { client in
+                Button("late_join_now") {
+                    joining = nil
+                    onJoin(client, true)
+                }
+                Button("late_join_from_start") {
+                    joining = nil
+                    onJoin(client, false)
+                }
+                Button("cancel", role: .cancel) { joining = nil }
+            } message: { _ in
+                Text("late_join_info")
+            }
     }
 }
