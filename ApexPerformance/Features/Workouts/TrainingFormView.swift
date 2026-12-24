@@ -293,7 +293,13 @@ struct TrainingFormView: View {
                     .lineLimit(1...4)
             } footer: {
                 if !isTemplate && canBePlanned {
-                    Text(isPlannedNow ? "planned_training_hint" : "starts_on_save_hint")
+                    if isPlannedNow {
+                        Text("planned_training_hint")
+                    } else if session != nil && runningStart == nil {
+                        Text("session_not_started_hint")
+                    } else {
+                        Text("starts_on_save_hint")
+                    }
                 }
             }
 
@@ -1060,7 +1066,9 @@ struct TrainingFormView: View {
     /// A training not marked as planned starts when it is saved, so its
     /// time is measured without another tap.
     private var startsOnSave: Bool {
-        !isTemplate && canBePlanned && !isPlannedNow
+        // In a session it starts only once the coach tapped Start (TrainingSessionFormView):
+        // before that, Save keeps it planned and nothing runs.
+        !isTemplate && canBePlanned && !isPlannedNow && (session == nil || runningStart != nil)
     }
 
     // Trainings of several clients aren't planned: they run at the session's time.
@@ -1091,6 +1099,7 @@ struct TrainingFormView: View {
             hasChanges: hasChanges,
             isValid: isValid,
             startsOnSave: startsOnSave,
+            completesOnSave: isCompleted,
             saved: autosaved,
             isQueued: isQueued,
             queueKey: saveKey,
@@ -1193,8 +1202,9 @@ struct TrainingFormView: View {
             note: trimmed(note).isEmpty ? nil : trimmed(note),
             isCompleted: false,
             exercises: exercises.filter(\.isValid).compactMap(\.request),
-            // The client hears about the new training once.
-            notifyClient: autosaved == nil && notifyClient,
+            // Saved without the coach's Save: the client is told only by Save (since 23.12.2026,
+            // after a session saved in the background started two clients' trainings).
+            notifyClient: false,
             sessionId: sessionIdToSave
         )
 
@@ -1209,13 +1219,11 @@ struct TrainingFormView: View {
         case .saved(let saved):
             autosaved = saved
             isQueued = false
-            notifyClient = false
             // Nothing to discard any more: it is saved.
             initialFingerprint = fingerprint
             onSaved?(saved)
         case .queued:
             isQueued = true
-            notifyClient = false
             // Kept on the device, nothing is lost when the form closes.
             initialFingerprint = fingerprint
         case .failed(let error):
@@ -1403,7 +1411,7 @@ struct TrainingSessionContext {
     // training is saved only with the session's Save, never in the background
     // (it would start at the old session's time without the coach saving it).
     var autosavesNewTraining: Bool = true
-    // A name was written: the session's time starts.
+    // A name was written. The session no longer starts on it: only its Start button starts the trainings.
     let onStart: () -> Void
     let onReport: (TrainingFormReport) -> Void
     let onSaveOutcome: (TrainingSession.SaveOutcome) -> Void
@@ -1417,6 +1425,8 @@ struct TrainingFormReport: Equatable {
     var hasChanges: Bool
     var isValid: Bool
     var startsOnSave: Bool
+    // Marked as completed: saved as a completed training.
+    var completesOnSave: Bool = false
     var saved: Training?
     var isQueued: Bool
     var queueKey: UUID
