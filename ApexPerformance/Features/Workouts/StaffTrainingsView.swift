@@ -11,6 +11,7 @@ import SwiftUI
 /// Trainings can still be made and opened in the client's details too.
 struct StaffTrainingsView: View {
     @EnvironmentObject private var toastManager: ToastManager
+    @EnvironmentObject private var authManager: AuthManager
 
     // New training: the client is picked first, then the form opens.
     @State private var showClientPicker = false
@@ -107,6 +108,13 @@ struct StaffTrainingsView: View {
                 ApexScreenHeader(title: "trainings", subtitle: "all_trainings_subtitle")
                     .padding(.horizontal, 20)
                     .padding(.top, 8)
+
+                // Whose account works here, so nobody mistakes it (since 23.12.2026).
+                Text("logged_in_as \(authManager.username) \(Training.roleName(authManager.userRole))")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 20)
 
                 Button("new_training") {
                     pickedClient = nil
@@ -279,8 +287,9 @@ struct StaffTrainingsView: View {
             icon: training.statusIcon,
             iconTint: training.statusTint,
             title: Text(verbatim: training.name),
-            subtitle: Text(verbatim: "\(Self.name(training.client)) · \(DateFormatter.dateWithDots.string(from: training.date))"),
+            subtitle: Text(verbatim: "\(training.statusText) · \(Self.name(training.client)) · \(DateFormatter.dateWithDots.string(from: training.date))"),
             showChevron: true,
+            badge: training.savedByStaff ? "saved_by_staff" : nil,
             person: (Self.name(training.client), training.client.pictureUrl),
             personBadge: (training.isCompleted ? "checkmark" : training.statusIcon, training.statusTint)
         )

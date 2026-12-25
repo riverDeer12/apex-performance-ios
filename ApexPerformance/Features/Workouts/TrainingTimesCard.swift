@@ -462,6 +462,11 @@ extension Training {
         isCompleted ? "checkmark.circle" : (isInProgress ? "timer" : "calendar")
     }
 
+    /// "Planiran", "U tijeku" or "Odrađen": the status in words, next to its icon and colour.
+    var statusText: String {
+        isCompleted ? String(localized: "completed") : (isInProgress ? String(localized: "in_progress") : String(localized: "planned"))
+    }
+
     var statusTint: Color {
         isCompleted ? .green : (isInProgress ? Color.apexMainColor : .orange)
     }
