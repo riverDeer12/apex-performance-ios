@@ -105,14 +105,68 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
     static let trainingEndReminderCategory = "TRAINING_END_REMINDER"
     static let endTrainingAction = "END_TRAINING"
 
+    // A session's reminder ends all its trainings: the API sends a category with the session's size
+    // (TRAINING_END_REMINDER_SESSION_3 or _MANY, from iOS 1.27), whose action says "End session (3)".
+    static let maxCountedSession = 12
+    // After an end from a reminder or the Live Activity: a notification with Undo.
+    static let trainingEndedCategory = "TRAINING_ENDED"
+    static let undoEndAction = "UNDO_END_TRAINING"
+    // How long that Undo works.
+    static let undoMinutes = 5.0
+
     private static func registerNotificationCategories() {
-        let endTraining = UNNotificationAction(identifier: endTrainingAction,
-                                               title: String(localized: "end_training"),
-                                               options: [.authenticationRequired])
-        let reminder = UNNotificationCategory(identifier: trainingEndReminderCategory,
-                                              actions: [endTraining], intentIdentifiers: [],
-                                              options: [])
-        UNUserNotificationCenter.current().setNotificationCategories([reminder])
+        func category(_ identifier: String, _ title: String) -> UNNotificationCategory {
+            let action = UNNotificationAction(identifier: endTrainingAction, title: title,
+                                              options: [.authenticationRequired])
+            return UNNotificationCategory(identifier: identifier, actions: [action], intentIdentifiers: [],
+                                          options: [])
+        }
+        var categories: Set<UNNotificationCategory> = [category(trainingEndReminderCategory, String(localized: "end_training"))]
+        for clients in 2...maxCountedSession {
+            categories.insert(category("\(trainingEndReminderCategory)_SESSION_\(clients)",
+                                       String(localized: "end_session_count \(clients)")))
+        }
+        categories.insert(category("\(trainingEndReminderCategory)_SESSION_MANY", String(localized: "end_session")))
+        let undo = UNNotificationAction(identifier: undoEndAction, title: String(localized: "undo"),
+                                        options: [.authenticationRequired])
+        categories.insert(UNNotificationCategory(identifier: trainingEndedCategory, actions: [undo],
+                                                 intentIdentifiers: [], options: []))
+        UNUserNotificationCenter.current().setNotificationCategories(categories)
+    }
+
+    /// "Ended at 10:12" with Undo after a training (and its session) was ended without opening the
+    /// app: from the reminder or the Live Activity.
+    @MainActor
+    static func showEnded(id: UUID, startedAt: Date, otherIds: [UUID]) async {
+        let content = UNMutableNotificationContent()
+        let time = Date.now.formatted(date: .omitted, time: .shortened)
+        let count = otherIds.count + 1
+        content.title = count > 1 ? String(localized: "session_ended_at \(time) \(count)")
+            : String(localized: "training_ended_at \(time)")
+        content.body = String(localized: "undo_end_hint")
+        content.categoryIdentifier = trainingEndedCategory
+        content.userInfo = [
+            "trainingId": id.uuidString,
+            "startedAt": ISO8601DateFormatter().string(from: startedAt),
+            "trainingIds": ([id] + otherIds).map(\.uuidString).joined(separator: ","),
+            "endedAt": Date.now.timeIntervalSince1970
+        ]
+        let request = UNNotificationRequest(identifier: "ended-\(id.uuidString)", content: content, trigger: nil)
+        try? await UNUserNotificationCenter.current().add(request)
+    }
+
+    /// Undo of an end from a reminder or the Live Activity: the trainings run again from their start
+    /// and aren't completed, within a few minutes of the end.
+    @MainActor
+    private static func undoEnd(from notification: UNNotification) async {
+        let userInfo = notification.request.content.userInfo
+        guard let startedAt = (userInfo["startedAt"] as? String).flatMap(date(fromISO8601:)),
+              let endedAt = userInfo["endedAt"] as? Double,
+              Date.now.timeIntervalSince1970 - endedAt <= undoMinutes * 60 else { return }
+        let ids = ((userInfo["trainingIds"] as? String) ?? "")
+            .split(separator: ",")
+            .compactMap { UUID(uuidString: String($0).trimmingCharacters(in: .whitespaces)) }
+        await Training.undoEnd(ids: ids, startedAt: startedAt)
     }
 
     /// Ends the training of the reminder (PUT trainings/{id}/times with its
@@ -132,6 +186,7 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
 
         do {
             try await Training.endFromReminder(id: id, startedAt: startedAt, otherIds: otherIds)
+            await showEnded(id: id, startedAt: startedAt, otherIds: otherIds)
         } catch {
             #if DEBUG
             print("❌ Training \(id) could not be ended from the reminder: \(error)")
@@ -159,6 +214,14 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
             let notification = response.notification
             Task { @MainActor in
                 await Self.endTraining(from: notification)
+                completionHandler()
+            }
+            return
+        }
+        if response.actionIdentifier == Self.undoEndAction {
+            let notification = response.notification
+            Task { @MainActor in
+                await Self.undoEnd(from: notification)
                 completionHandler()
             }
             return

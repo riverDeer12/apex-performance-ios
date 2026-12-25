@@ -424,6 +424,27 @@ extension Training {
         }
     }
 
+    /// Undo of an end from the reminder or the Live Activity: running again from their start and
+    /// not completed. One that fails stays ended.
+    @MainActor
+    static func undoEnd(ids: [UUID], startedAt: Date) async {
+        struct CompletionRequest: Encodable { let isCompleted: Bool }
+        struct CompletionResponse: Decodable { let isCompleted: Bool }
+        for id in ids {
+            do {
+                // The API starts its Live Activities again by push.
+                _ = try await putTimes(id: id, startedAt: startedAt, endedAt: nil)
+                let url = AppEnvironment.apiURL.appendingPathComponent("trainings/\(id.uuidString)/completion")
+                let _: CompletionResponse = try await APIClient.shared.request(
+                    url, method: .put, body: JSONEncoder().encode(CompletionRequest(isCompleted: false)))
+            } catch {
+                #if DEBUG
+                print("End of training \(id) not undone: \(error)")
+                #endif
+            }
+        }
+    }
+
     @MainActor
     private static func putTimes(id: UUID, startedAt: Date?, endedAt: Date?,
                                  onlyIfRunning: Bool = false) async throws -> TimesResponse {

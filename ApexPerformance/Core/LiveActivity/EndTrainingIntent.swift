@@ -31,6 +31,13 @@ struct EndTrainingIntent: LiveActivityIntent {
         #if !WIDGET_EXTENSION
         if let id = UUID(uuidString: trainingId) {
             try await Training.endFromLiveActivity(id: id, startedAt: startedAt)
+            // Ended from the lock screen: Undo for a few minutes, for the whole session.
+            let fromAPI = (try? await Training.loadSession(of: id))?.map(\.id) ?? []
+            var others: [UUID] = []
+            for other in TrainingSessionRegistry.siblings(of: id) + fromAPI where other != id && !others.contains(other) {
+                others.append(other)
+            }
+            await AppDelegate.showEnded(id: id, startedAt: startedAt, otherIds: others)
         }
         #endif
         return .result()

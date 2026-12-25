@@ -842,7 +842,8 @@ struct TrainingSessionFormView: View {
             // one is started again by its training (TrainingLiveActivity.reconcile).
             if restartsDraft, wish.leaderSaved == nil {
                 let current = TrainingLiveActivity.restartDraftIfNeeded(
-                    key, isRunning: true, name: wish.name, clientName: wish.clients, startedAt: startedAt)
+                    key, isRunning: true, name: wish.name, clientName: wish.clients, startedAt: startedAt,
+                    sessionClients: session.participants.count)
                 if current != key {
                     activityKey = current
                     activityClients = wish.clients
@@ -854,7 +855,8 @@ struct TrainingSessionFormView: View {
         }
 
         guard isForeground else { return }
-        activityKey = TrainingLiveActivity.startDraft(name: wish.name, clientName: wish.clients, startedAt: startedAt)
+        activityKey = TrainingLiveActivity.startDraft(name: wish.name, clientName: wish.clients, startedAt: startedAt,
+                                                      sessionClients: session.participants.count)
         activityClients = wish.clients
         if let key = activityKey, let saved = wish.leaderSaved, saved.startedAt != nil {
             Task { await TrainingLiveActivity.link(key, to: saved) }
