@@ -10,6 +10,9 @@ import SwiftUI
 struct ToastView: View {
     let messageKey: LocalizedStringKey
     let toastType: ToastType
+    // A button such as "Undo", shown on the right.
+    var actionLabel: LocalizedStringKey? = nil
+    var onAction: () -> Void = {}
     
     private var accessibilityText: Text {
         Text(toastType.title) + Text(": ") + Text(messageKey)
@@ -33,6 +36,19 @@ struct ToastView: View {
             }
 
             Spacer(minLength: 0)
+
+            if let actionLabel {
+                Button(action: onAction) {
+                    Text(actionLabel)
+                        .font(.subheadline.weight(.bold))
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 8)
+                        .background(.white.opacity(0.2), in: Capsule())
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("toast-action")
+            }
         }
         .padding(.vertical, 15)
         .padding(.horizontal, 20)
@@ -46,7 +62,7 @@ struct ToastView: View {
         }
         .shadow(radius: 12, y: 6)
         .transition(.move(edge: .bottom).combined(with: .opacity))
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: actionLabel == nil ? .combine : .contain)
         .accessibilityLabel(accessibilityText)
     }
 }

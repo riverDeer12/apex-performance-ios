@@ -15,6 +15,24 @@ struct TrainingTimesCard: View {
     @EnvironmentObject private var toastManager: ToastManager
 
     @State private var isSaving = false
+    // Start, End or Clear of a training of a session changes every training of the session:
+    // asked first, naming the clients (since 23.12.2026). Nil while nothing is asked.
+    @State private var pending: PendingTimes?
+
+    struct PendingTimes {
+        let startedAt: Date?
+        let endedAt: Date?
+        // The session's trainings that change, this one first.
+        let trainings: [Training]
+
+        var clears: Bool { startedAt == nil }
+        // Changed times delete the heart rate, which can't be brought back.
+        var losesHeartRate: Bool { clears && trainings.contains { $0.heartRate != nil } }
+        var names: String {
+            trainings.map { [$0.client.firstName, $0.client.lastName].compactMap { $0 }.joined(separator: " ") }
+                .joined(separator: ", ")
+        }
+    }
     @State private var isReadingHealth = false
     @State private var hasNoMeasurements = false
 
@@ -41,6 +59,16 @@ struct TrainingTimesCard: View {
                 }
             }
             .padding(.horizontal, 20)
+            .confirmationDialog(pendingTitle, isPresented: isAsking, titleVisibility: .visible, presenting: pending) { asked in
+                Button(role: asked.clears ? .destructive : nil) {
+                    Task { await save(asked) }
+                } label: {
+                    Text(asked.clears ? "clear_training_times" : (asked.endedAt != nil ? "end_training" : "start_training"))
+                }
+                Button("cancel", role: .cancel) {}
+            } message: { asked in
+                pendingMessage(asked)
+            }
         }
     }
 
@@ -71,7 +99,7 @@ struct TrainingTimesCard: View {
     private var staffButtons: some View {
         if training.startedAt == nil {
             Button {
-                Task { await save(startedAt: .now, endedAt: nil) }
+                Task { await ask(startedAt: .now, endedAt: nil) }
             } label: {
                 Text("start_training")
             }
@@ -79,7 +107,7 @@ struct TrainingTimesCard: View {
             .disabled(isSaving)
         } else if training.endedAt == nil {
             Button {
-                Task { await save(startedAt: training.startedAt, endedAt: .now) }
+                Task { await ask(startedAt: training.startedAt, endedAt: .now) }
             } label: {
                 Text("end_training")
             }
@@ -88,7 +116,7 @@ struct TrainingTimesCard: View {
         }
         if training.startedAt != nil {
             Button(role: .destructive) {
-                Task { await save(startedAt: nil, endedAt: nil) }
+                Task { await ask(startedAt: nil, endedAt: nil) }
             } label: {
                 Text("clear_training_times")
                     .font(.footnote.weight(.semibold))
@@ -172,33 +200,105 @@ struct TrainingTimesCard: View {
     // MARK: - Actions
 
     @MainActor
-    private func save(startedAt: Date?, endedAt: Date?) async {
+    private var isAsking: Binding<Bool> {
+        Binding(get: { pending != nil }, set: { if !$0 { pending = nil } })
+    }
+
+    private var pendingTitle: Text {
+        guard let pending else { return Text(verbatim: "") }
+        if pending.clears { return Text("clear_times_question") }
+        return pending.endedAt != nil ? Text("end_session_question") : Text("start_session_question")
+    }
+
+    private func pendingMessage(_ asked: PendingTimes) -> Text {
+        let now = Self.timeFormatter.string(from: .now)
+        let names = asked.names
+        let text: Text
+        if asked.clears {
+            text = Text("clear_times_info \(names)")
+        } else if asked.endedAt != nil {
+            text = Text("end_session_info \(now) \(names)")
+        } else {
+            text = Text("session_start_info \(now) \(names)")
+        }
+        return asked.losesHeartRate ? text + Text(verbatim: "\n\n") + Text("clear_times_heart_rate") : text
+    }
+
+    /// Start and End of a training on its own happen at once (with Undo); of a session, and
+    /// Clear always, they are asked first with every client named.
+    @MainActor
+    private func ask(startedAt: Date?, endedAt: Date?) async {
+        var others: [Training] = []
+        if training.sessionId != nil, let session = try? await Training.loadSession(of: training.id) {
+            others = session.filter { $0.id != training.id }
+        }
+        let asked = PendingTimes(startedAt: startedAt, endedAt: endedAt, trainings: [training] + others)
+        if others.isEmpty && !asked.clears {
+            await save(asked)
+        } else {
+            pending = asked
+        }
+    }
+
+    /// Saves the times of every training of the change; Start and End can be undone for a few
+    /// seconds (Clear can't: the heart rate is gone).
+    @MainActor
+    private func save(_ asked: PendingTimes) async {
+        let previous = asked.trainings
         isSaving = true
         defer { isSaving = false }
 
         do {
-            training = try await training.settingTimes(startedAt: startedAt, endedAt: endedAt)
+            training = try await training.settingTimes(startedAt: asked.startedAt, endedAt: asked.endedAt)
             onChanged?(training)
         } catch {
             toastManager.show(LocalizedStringKey(mapError(error)), type: .error)
             return
         }
-        await saveSessionTimes(startedAt: startedAt, endedAt: endedAt)
+        await saveSessionTimes(asked)
+        guard !asked.clears else { return }
+        toastManager.show(asked.endedAt != nil ? "training_ended_toast" : "training_started_toast", type: .info,
+                          duration: 6, action: ToastAction(label: "undo") {
+            Task { await undo(previous) }
+        })
+    }
+
+    /// Puts back the times the trainings had; an End also made them completed, which goes back too.
+    @MainActor
+    private func undo(_ previous: [Training]) async {
+        isSaving = true
+        defer { isSaving = false }
+        var failed = false
+        for before in previous {
+            do {
+                // The session's other trainings don't move the coach's one Live Activity.
+                var undone = try await before.settingTimes(startedAt: before.startedAt, endedAt: before.endedAt,
+                                                           updatesActivity: before.id == training.id)
+                if !before.isCompleted && undone.isCompleted {
+                    undone = try await undone.settingCompletion(false)
+                }
+                if before.id == training.id { training = undone }
+                onChanged?(undone)
+            } catch {
+                failed = true
+            }
+        }
+        if failed {
+            toastManager.show("session_times_not_saved", type: .error)
+        }
     }
 
     /// The other trainings of its session (clients training at the same
     /// time) share the time: they get the same start and end.
     @MainActor
-    private func saveSessionTimes(startedAt: Date?, endedAt: Date?) async {
-        guard training.sessionId != nil,
-              let session = try? await Training.loadSession(of: training.id) else { return }
+    private func saveSessionTimes(_ asked: PendingTimes) async {
         // A running session keeps the one Live Activity of the coach's iPhone;
         // ended or cleared ones end theirs.
-        let isRunning = startedAt != nil && endedAt == nil
+        let isRunning = asked.startedAt != nil && asked.endedAt == nil
         var failed = false
-        for other in session where other.id != training.id {
+        for other in asked.trainings where other.id != training.id {
             do {
-                let updated = try await other.settingTimes(startedAt: startedAt, endedAt: endedAt,
+                let updated = try await other.settingTimes(startedAt: asked.startedAt, endedAt: asked.endedAt,
                                                            updatesActivity: !isRunning)
                 onChanged?(updated)
             } catch {

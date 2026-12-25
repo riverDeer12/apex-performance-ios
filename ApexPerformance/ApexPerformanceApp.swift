@@ -38,7 +38,8 @@ import FirebaseCore
                 .environmentObject(toastManager)
                 .overlay(alignment: .bottom) {
                     if let toast = toastManager.toast {
-                        ToastView(messageKey: toast.message, toastType: toast.type)
+                        ToastView(messageKey: toast.message, toastType: toast.type,
+                                  actionLabel: toast.action?.label) { toastManager.performAction() }
                             .padding(.horizontal, 16)
                             .padding(.bottom, 60)
                     }
