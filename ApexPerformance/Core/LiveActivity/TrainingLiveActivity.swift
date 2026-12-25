@@ -36,10 +36,12 @@ enum TrainingLiveActivity {
 
     /// Starts the activity of a new training that isn't saved yet; returns
     /// its key for the calls below, nil when activities are off.
-    static func startDraft(name: String, clientName: String, startedAt: Date) -> String? {
+    /// `sessionClients`: clients of the session the activity stands for; its End ends all their
+    /// trainings and says so ("End session (3)").
+    static func startDraft(name: String, clientName: String, startedAt: Date, sessionClients: Int = 1) -> String? {
         let key = UUID().uuidString
         let state = State(startedAt: startedAt, endedAt: nil, trainingId: nil, trainingName: name)
-        return request(key: key, clientName: clientName, state: state) ? key : nil
+        return request(key: key, clientName: clientName, state: state, sessionClients: sessionClients) ? key : nil
     }
 
     /// Starts the draft of a running new training again when its activity
@@ -47,12 +49,13 @@ enum TrainingLiveActivity {
     /// the foreground. Returns the key to use from now on; the old key leads
     /// to the new draft, also for a save already on its way.
     static func restartDraftIfNeeded(_ key: String?, isRunning: Bool, name: String, clientName: String,
-                                     startedAt: Date) -> String? {
+                                     startedAt: Date, sessionClients: Int = 1) -> String? {
         guard LiveActivityLogic.draftNeedsRestart(key: key.map(resolve), isRunning: isRunning, shownKeys: shownKeys,
                                                   isForeground: isForeground, activitiesEnabled: areEnabled)
         else { return key.map(resolve) }
         Crashlytics.crashlytics().log("Live Activity draft started again")
-        guard let new = startDraft(name: name, clientName: clientName, startedAt: startedAt) else { return key }
+        guard let new = startDraft(name: name, clientName: clientName, startedAt: startedAt,
+                                   sessionClients: sessionClients) else { return key }
         if let key {
             replacements[resolve(key)] = new
             TrainingSaveQueue.shared.replaceActivityKey(key, with: new)
@@ -365,7 +368,7 @@ enum TrainingLiveActivity {
             .joined(separator: " ")
     }
 
-    private static func request(key: String, clientName: String, state: State) -> Bool {
+    private static func request(key: String, clientName: String, state: State, sessionClients: Int = 1) -> Bool {
         guard areEnabled else {
             Crashlytics.crashlytics().log("Live Activity not started: turned off for the app")
             return false
@@ -376,7 +379,8 @@ enum TrainingLiveActivity {
             clientName: clientName,
             inProgressText: String(localized: "training_in_progress"),
             endedText: String(localized: "training_ended"),
-            endText: String(localized: "end_training")
+            endText: sessionClients > 1 ? String(localized: "end_session_count \(sessionClients)")
+                : String(localized: "end_training")
         )
 
         let content = ActivityContent(state: state, staleDate: nil)
