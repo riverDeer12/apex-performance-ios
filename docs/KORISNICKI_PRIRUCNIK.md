@@ -275,6 +275,8 @@ Promjene osnovnih podataka spremaju se gumbom na vrhu ekrana (**Uspješno ažuri
 
 Kartica **Treninzi** prikazuje **Treninzi svih klijenata** s **Pretraži treninge**, filtrom **Status** (**Svi**, **Planiran**, **Odrađen**) i **Filtriraj po klijentu**. Odatle su dostupni i **Predlošci treninga** i **Osobni rekordi**.
 
+Ispod naslova piše čiji je račun prijavljen (npr. **Prijavljeni ste kao ivan · Trener**). Svaki redak počinje stanjem riječima (**Planiran**, **U tijeku**, **Odrađen**), ne samo bojom ikone. Trening koji je spremio administrator ili superadmin, a ne trener, ima oznaku **Nije spremio trener**; u detalju piše crveno **Spremio ga je studio, ne trener: provjerite ga**. Detalj treninga navodi tko ga je napravio, pokrenuo, završio i označio odrađenim (**Napravio**, **Pokrenuo**, **Završio**, **Označio odrađenim**; klijent osoblje studija vidi kao **Studio**). U sesiji uz opis piše **Vodi: …**, tko vodi sesiju.
+
 #### Novi trening
 
 <p align="center"><img src="slike/coach-training-form.jpg" width="280" alt="Obrazac treninga"></p>

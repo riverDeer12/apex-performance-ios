@@ -26,6 +26,44 @@ struct Training: Identifiable, Decodable, Hashable {
     // Shared by the trainings of clients training at the same time with the
     // coach (one session, one time); nil on its own or from an older API.
     var sessionId: UUID? = nil
+    // Who created, started, ended and completed it (API since 23.12.2026, in the lists of trainings).
+    var signature: Signature? = nil
+
+    struct Signature: Decodable, Hashable {
+        var createdBy: SignaturePerson? = nil
+        var startedBy: SignaturePerson? = nil
+        var endedBy: SignaturePerson? = nil
+        var completedBy: SignaturePerson? = nil
+    }
+
+    /// Role: "Coach", "Administrator", "Client" or "Staff" (nil read as "Staff"). Name nil: studio staff shown to a client.
+    struct SignaturePerson: Decodable, Hashable {
+        var name: String? = nil
+        var role: String? = nil
+
+        /// "Ivan Horvat (trener)"; studio staff shown to a client as "Studio".
+        var label: String {
+            guard let name else { return String(localized: "signature_studio") }
+            return "\(name) (\(Training.roleName(role ?? "Staff").lowercased()))"
+        }
+    }
+
+    /// Saved by an administrator or the superadmin, not by a coach or the client: to be checked.
+    var savedByStaff: Bool {
+        let role = signature?.createdBy?.role
+        return role == "Administrator" || role == "Staff"
+    }
+
+    /// The role in words, for the signature and "Logged in as …".
+    static func roleName(_ role: String) -> String {
+        switch role {
+        case "SuperAdmin": String(localized: "role_superadmin")
+        case "Administrator": String(localized: "role_administrator")
+        case "Coach": String(localized: "role_coach")
+        case "Client": String(localized: "role_client")
+        default: String(localized: "signature_studio")
+        }
+    }
 
     /// Beats per minute.
     struct HeartRate: Codable, Hashable {

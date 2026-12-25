@@ -13,6 +13,7 @@ import SwiftUI
 /// again. One Live Activity shows the session ("Ana, Marko"). A client's
 /// new training, when shown, gets the exercises entered for the others.
 struct TrainingSessionFormView: View {
+    @EnvironmentObject private var authManager: AuthManager
     var onSaved: ((Training) -> Void)? = nil
 
     @Environment(\.dismiss) private var dismiss
@@ -295,7 +296,7 @@ struct TrainingSessionFormView: View {
             VStack(spacing: 8) {
                 HStack(alignment: .center, spacing: 12) {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("training_session_hint")
+                        (Text("training_session_hint") + Text(verbatim: " · ") + Text("session_led_by \(authManager.username)"))
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                         Text(verbatim: session.headerNames)

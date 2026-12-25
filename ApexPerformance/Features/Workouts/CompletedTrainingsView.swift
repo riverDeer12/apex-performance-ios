@@ -536,10 +536,10 @@ struct TrainingRowsView: View {
             icon: training.statusIcon,
             iconTint: training.statusTint,
             title: Text(verbatim: training.name),
-            subtitle: Text(verbatim: DateFormatter.dateWithDots.string(from: training.date))
-                + Text(verbatim: " · ")
+            subtitle: Text(verbatim: "\(training.statusText) · \(DateFormatter.dateWithDots.string(from: training.date)) · ")
                 + Text("exercises_count \(training.exercises.count)"),
-            showChevron: true
+            showChevron: true,
+            badge: onSaved != nil && training.savedByStaff ? "saved_by_staff" : nil
         )
     }
 
@@ -607,6 +607,30 @@ struct TrainingDetailView: View {
         TrainingRecords.newRecords(in: training, history: history)
     }
 
+    /// Who created, started, ended and completed the training; staff are warned when it wasn't saved by a coach.
+    @ViewBuilder
+    private var signatureLines: some View {
+        if let signature = training.signature {
+            let steps: [(String, Training.SignaturePerson?)] = [
+                (String(localized: "signature_created"), signature.createdBy),
+                (String(localized: "signature_started"), signature.startedBy),
+                (String(localized: "signature_ended"), signature.endedBy),
+                (String(localized: "signature_completed"), signature.completedBy)
+            ]
+            let text = steps.compactMap { label, person in person.map { "\(label): \($0.label)" } }.joined(separator: " · ")
+            if !text.isEmpty {
+                Text(verbatim: text)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+            if !authManager.hasRole(role: "Client") && training.savedByStaff {
+                Label("saved_by_staff_hint", systemImage: "info.circle")
+                    .font(.subheadline)
+                    .foregroundStyle(.red)
+            }
+        }
+    }
+
     init(training: Training, heroImageURL: URL? = nil, history: [Training] = [],
          onSaved: ((Training) -> Void)? = nil, onDeleted: ((UUID) -> Void)? = nil) {
         _training = State(initialValue: training)
@@ -647,6 +671,7 @@ struct TrainingDetailView: View {
                             .font(.subheadline)
                             .foregroundStyle(.orange)
                     }
+                    signatureLines
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, 20)
