@@ -350,3 +350,9 @@ Uočeno pri pisanju dokumentacije i testova. Nalazi 1–9 ispravljeni su 2026-12
 `AppointmentDetailsView` treneru (uloga `Coach`) za današnji odobreni termin s klijentima prikazuje redak
 **Trening s klijentima termina**: učita `Training.loadAll()` (za „prošli put”; bez njih se sesija ipak otvara) i otvara
 `TrainingSessionFormView(clients:history:)` sa svim klijentima termina. Sesija počinje gumbom Započni kao svaka nova.
+### Pristupačnost (VoiceOver)
+
+- Gumb koji ima samo ikonu mora imati `.accessibilityLabel` (natrag, kopiraj e-mail ili broj, dodaj mjeru ili FMS,
+  prethodni ili sljedeći mjesec, očisti pretragu, prikaži ili sakrij lozinku).
+- Tekst koristi stilove (`.font(.subheadline)` …) pa prati Dynamic Type; `.font(.system(size:))` ostaje samo na
+  ikonama u krugovima fiksne veličine i inicijalima u avataru.

@@ -226,6 +226,7 @@ struct CreateBodyMeasurementView: View {
                         } label: {
                             Image(systemName: "chevron.backward")
                                 .foregroundStyle(Color.apexMainColor)
+                                .accessibilityLabel(Text("back"))
                         }
                     }
                     ToolbarItem(placement: .topBarTrailing) {

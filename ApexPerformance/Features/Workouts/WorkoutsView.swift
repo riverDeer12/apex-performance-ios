@@ -362,6 +362,7 @@ struct WorkoutsView: View {
                 } label: {
                     Image(systemName: "xmark.circle.fill")
                         .foregroundStyle(.secondary)
+                        .accessibilityLabel(Text("clear"))
                 }
                 .buttonStyle(.apexPlain)
             }
