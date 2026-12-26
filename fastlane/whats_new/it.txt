@@ -3,4 +3,6 @@
 • Il promemoria e la Live Activity della sessione offrono "Termina sessione (N)", e la chiusura dalla notifica si può annullare.
 • Un allenamento mostra chi l'ha creato, avviato e terminato; gli elenchi mostrano lo stato a parole e l'etichetta "Non salvato dal coach".
 • Il cliente riceve la notifica solo con Salva, non quando l'app salva in background.
+• Sull'appuntamento di oggi, "Allenamento con i clienti dell'appuntamento" apre una sessione con tutti i suoi clienti.
+• VoiceOver legge le etichette dei pulsanti con sola icona (indietro, copia, aggiungi, mese, password).
 • Piccoli miglioramenti e correzioni.

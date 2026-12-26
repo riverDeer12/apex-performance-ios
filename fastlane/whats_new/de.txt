@@ -3,4 +3,6 @@
 • Erinnerung und Live Activity der Session bieten „Session beenden (N)“, und das Beenden aus der Mitteilung lässt sich rückgängig machen.
 • Ein Training zeigt, wer es erstellt, gestartet und beendet hat; Listen zeigen den Status in Worten und die Kennzeichnung „Nicht vom Coach gespeichert“.
 • Der Kunde wird nur mit Speichern benachrichtigt, nicht beim Speichern im Hintergrund.
+• Beim heutigen Termin öffnet „Training mit den Kunden des Termins“ eine Session mit allen Kunden.
+• VoiceOver liest die Beschriftungen von Tasten mit nur einem Symbol (zurück, kopieren, hinzufügen, Monat, Passwort).
 • Kleinere Verbesserungen und Korrekturen.

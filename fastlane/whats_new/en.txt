@@ -3,4 +3,6 @@
 • The session's reminder and Live Activity offer "End session (N)", and ending it from the notification can be undone.
 • A training shows who created, started and ended it; lists show the status in words and a "Not saved by the coach" label.
 • The client is notified only with Save, not when the app saves in the background.
+• On today's appointment, "Training with the clients of the appointment" opens a session with all its clients.
+• VoiceOver reads the labels of icon-only buttons (back, copy, add, month, password).
 • Minor improvements and fixes.
