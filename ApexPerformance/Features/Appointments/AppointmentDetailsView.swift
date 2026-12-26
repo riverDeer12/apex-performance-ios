@@ -13,6 +13,15 @@ struct AppointmentDetailsView: View {
     @State private var errorMessage: String?
     
     @State private var cancelationComment: String = ""
+    // Today's appointment: one session with its clients, opened after their trainings are loaded.
+    @State private var sessionHistory: [Training]?
+    @State private var isOpeningSession = false
+
+    /// Only a coach runs trainings (not an administrator or the superadmin), on the day of an approved appointment.
+    private var canOpenSession: Bool {
+        authManager.hasRole(role: "Coach") && !appointment.clients.isEmpty &&
+            appointment.status.name == "Approved" && Calendar.current.isDateInToday(appointment.startTime)
+    }
     @FocusState private var isFocused: Bool
     
     var body: some View {
@@ -85,6 +94,25 @@ struct AppointmentDetailsView: View {
                 }
                 .padding(.horizontal, 20)
                 
+                if canOpenSession {
+                    CardView {
+                        Button {
+                            Task { await openSession() }
+                        } label: {
+                            SettingsRowView(
+                                icon: "stopwatch",
+                                iconTint: Color.apexMainColor,
+                                title: Text("session_from_appointment"),
+                                subtitle: Text("session_from_appointment_hint"),
+                                showChevron: true
+                            )
+                        }
+                        .buttonStyle(.apexPlain)
+                        .disabled(isOpeningSession)
+                    }
+                    .padding(.horizontal, 20)
+                }
+
                 // Actions card
                 
                 if(!appointment.isCompleted){
@@ -133,6 +161,9 @@ struct AppointmentDetailsView: View {
         }
         .background(Color.apexBackground)
         .navigationBarTitleDisplayMode(.inline)
+        .sheet(isPresented: Binding(get: { sessionHistory != nil }, set: { if !$0 { sessionHistory = nil } })) {
+            TrainingSessionFormView(clients: appointment.clients, history: sessionHistory ?? [])
+        }
         .confirmationDialog("cancel_appointment_question", isPresented: $showCancelConfirmation) {
             Button("cancel_appointment", role: .destructive) {
                 Task { await cancelAppointment() }
@@ -224,6 +255,15 @@ struct AppointmentDetailsView: View {
         
         return response;
     }
+
+    /// The clients' trainings give "last time"; without them the session still opens.
+    @MainActor
+    private func openSession() async {
+        isOpeningSession = true
+        defer { isOpeningSession = false }
+        sessionHistory = (try? await Training.loadAll()) ?? []
+    }
+
 }
 
 #Preview {
@@ -258,4 +298,5 @@ struct AppointmentDetailsView: View {
     )
     .environmentObject(AuthManager())
     .environmentObject(ToastManager())
+
 }
