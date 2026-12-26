@@ -3,4 +3,6 @@
 • Podsjetnik i Live Activity sesije nude „Završi sesiju (N)”, a završetak iz obavijesti može se poništiti.
 • Na treningu piše tko ga je napravio, pokrenuo i završio; popisi pokazuju stanje riječima i oznaku „Nije spremio trener”.
 • Obavijest klijentu šalje se samo gumbom Spremi, ne pri spremanju u pozadini.
+• Na današnjem terminu „Trening s klijentima termina” otvara sesiju sa svim njegovim klijentima.
+• VoiceOver čita oznake gumba koji imaju samo ikonu (natrag, kopiraj, dodaj, mjesec, lozinka).
 • Manja poboljšanja i ispravci.

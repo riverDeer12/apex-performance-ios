@@ -17,7 +17,8 @@
 - 2026-12-24 Sesija počinje tek gumbom Započni (s potvrdom), ne upisom naziva; kasno dodan klijent počinje kad je dodan; prije spremanja sesije pregled po klijentu (kao Android); pozadinsko spremanje ne šalje obavijest; za sljedeću verziju
 
 ## Čeka
-- iOS 1.27: store build sa slanjem na Appleov pregled (na App Storeu).
+- iOS 1.27: čeka Appleov pregled (na App Storeu).
+- iOS 1.28 (sesija iz termina, VoiceOver): build ide na TestFlight; na pregled tek kad Apple završi 1.27 (na App Storeu).
 - Android 1.54 na zatvorenom testiranju; za produkciju treba dovoljno testera (na vlasniku).
 
 ## Klijent
