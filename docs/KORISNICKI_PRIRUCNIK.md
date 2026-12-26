@@ -242,6 +242,8 @@ Ikona zahtjeva na vrhu otvara **Zahtjevi termina**. Dodir na zahtjev otvara **De
 
 **Otkazivanje**: detalji termina › **Otkaži termin** › potvrdite. Radnju nije moguće poništiti.
 
+**Trening iz današnjeg termina**: detalji današnjeg odobrenog termina › **Trening s klijentima termina**. Otvara se sesija u kojoj su klijenti termina već dodani; klijenta koji nije u terminu dodajte s **+ Klijent**. Trening počinje tek gumbom **Započni sesiju (N)**. Ovo vidi samo trener, ne administrator ni superadmin.
+
 ### Klijenti
 
 1. **Klijenti** prikazuje popis s **Pretraži klijente** i filtrom **Plan** (**Svi planovi**, planovi studija). Uz klijenta piše koliko mu je termina preostalo ili **Nema preostalih termina**.

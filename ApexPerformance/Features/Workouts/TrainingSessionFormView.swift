@@ -78,6 +78,22 @@ struct TrainingSessionFormView: View {
         _seeds = State(initialValue: [first.id: Seed(history: history, copying: source)])
     }
 
+    /// New session for the clients of today's appointment, each with their own trainings for "last time".
+    /// It starts with Start, like any new session.
+    init(clients: [Client], history: [Training], onSaved: ((Training) -> Void)? = nil) {
+        self.onSaved = onSaved
+        let participants = clients.map {
+            TrainingSession.Participant(clientId: $0.id, firstName: $0.firstName, lastName: $0.lastName, pictureUrl: $0.pictureUrl)
+        }
+        let session = TrainingSession(editing: participants, selected: participants.first?.id, startedAt: nil)
+            ?? TrainingSession(first: TrainingSession.Participant(clientId: UUID(), firstName: nil, lastName: nil))
+        _session = State(initialValue: session)
+        _seeds = State(initialValue: Dictionary(uniqueKeysWithValues: zip(participants, clients).map { participant, client in
+            (participant.id, Seed(history: history.filter { $0.client.id == client.id }))
+        }))
+        _allTrainings = State(initialValue: history.isEmpty ? nil : history)
+    }
+
     /// A saved session (trainings of clients who trained at the same time)
     /// opened to edit, with the tapped training's client shown.
     init(editing trainings: [Training], selected: UUID, history: [Training], onSaved: ((Training) -> Void)? = nil) {

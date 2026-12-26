@@ -344,3 +344,9 @@ Uočeno pri pisanju dokumentacije i testova. Nalazi 1–9 ispravljeni su 2026-12
 | 8 | Prazni testovi iz predloška Xcodea | `testExample`, `testPerformanceExample` | **Obrisano.** |
 | 9 | Unit testovi nisu imali stalni CI | `.github/workflows` | **Ispravljeno:** workflow „Unit tests” (`unit-tests.yml`), vidi poglavlje 8. |
 | 10 | Radnje koje mijenjaju stanje idu GET zahtjevom | odobri/odbij/otkaži termin, odobri/odbij zahtjev, pridruživanje, generiranje rasporeda (`AppointmentsView`, `AppointmentDetailsView`, `AppointmentRequestDetailsView`, `CreateAppointmentView`) | **Ispravljeno (2026-12-11):** te radnje idu `POST`-om s praznim JSON tijelom (`APIClient.emptyBody`); demo API i `DemoAPITests` isto. API još neko vrijeme prima i GET za starije verzije aplikacije. |
+
+### Sesija iz današnjeg termina
+
+`AppointmentDetailsView` treneru (uloga `Coach`) za današnji odobreni termin s klijentima prikazuje redak
+**Trening s klijentima termina**: učita `Training.loadAll()` (za „prošli put”; bez njih se sesija ipak otvara) i otvara
+`TrainingSessionFormView(clients:history:)` sa svim klijentima termina. Sesija počinje gumbom Započni kao svaka nova.
