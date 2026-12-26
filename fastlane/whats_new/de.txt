@@ -1,3 +1,6 @@
-• Korrektur: Ein Kunde, der zu einem bereits gespeicherten Gruppentraining hinzugefügt wird, wird beim Sperren des Telefons nicht mehr von selbst gespeichert und gestartet; er wird nur mit Speichern gespeichert.
-• Beim Schließen von Trainings, die von selbst gespeichert wurden, fragt die App, ob sie behalten oder gelöscht werden sollen.
+• Eine Trainingssession startet erst mit der Taste Starten, bestätigt mit der Liste der Kunden; ein später hinzugefügter Kunde startet beim Hinzufügen.
+• Vor dem Speichern einer Session siehst du, was für jeden Kunden gespeichert wird; Starten, Beenden und das Ändern der Zeiten fragen zuerst und lassen sich rückgängig machen.
+• Erinnerung und Live Activity der Session bieten „Session beenden (N)“, und das Beenden aus der Mitteilung lässt sich rückgängig machen.
+• Ein Training zeigt, wer es erstellt, gestartet und beendet hat; Listen zeigen den Status in Worten und die Kennzeichnung „Nicht vom Coach gespeichert“.
+• Der Kunde wird nur mit Speichern benachrichtigt, nicht beim Speichern im Hintergrund.
 • Kleinere Verbesserungen und Korrekturen.

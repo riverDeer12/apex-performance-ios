@@ -17,9 +17,7 @@
 - 2026-12-22 CI: testovi i store build sami se ponovno pokreću kad GitHub ne dodijeli macOS runner; izmjene samo teksta (What's New, dokumentacija) ne pokreću testove
 
 ## Čeka
-- „Završi sesiju (N)” na podsjetniku radi od verzije 1.27 (API provjerava verziju aplikacije); sljedeće izdanje mora biti 1.27 ili više.
-- Započni sesiju, pregled prije spremanja te potvrde i Poništi za vrijeme treninga su u kodu, nisu u izdanju: idu u sljedeću verziju (izdanje na vlasniku).
-- iOS 1.26: čeka Appleov pregled (na App Storeu).
+- iOS 1.27: store build sa slanjem na Appleov pregled (na App Storeu).
 - Android 1.54 na zatvorenom testiranju; za produkciju treba dovoljno testera (na vlasniku).
 
 ## Klijent

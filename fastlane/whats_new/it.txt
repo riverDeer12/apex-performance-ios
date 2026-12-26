@@ -1,3 +1,6 @@
-• Correzione: un cliente aggiunto a un allenamento di gruppo già salvato non viene più salvato e avviato da solo quando il telefono si blocca; si salva solo con Salva.
-• Alla chiusura di allenamenti salvati da soli l'app chiede se mantenerli o eliminarli.
+• Una sessione di allenamento inizia solo con il pulsante Avvia, confermato con l'elenco dei clienti; un cliente aggiunto dopo inizia quando viene aggiunto.
+• Prima di salvare una sessione vedi cosa si salva per ogni cliente; Avvia, Termina e la modifica degli orari chiedono prima e si possono annullare.
+• Il promemoria e la Live Activity della sessione offrono "Termina sessione (N)", e la chiusura dalla notifica si può annullare.
+• Un allenamento mostra chi l'ha creato, avviato e terminato; gli elenchi mostrano lo stato a parole e l'etichetta "Non salvato dal coach".
+• Il cliente riceve la notifica solo con Salva, non quando l'app salva in background.
 • Piccoli miglioramenti e correzioni.

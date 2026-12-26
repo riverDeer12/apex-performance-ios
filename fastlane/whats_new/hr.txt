@@ -1,3 +1,6 @@
-• Ispravak: klijent dodan u već spremljeni zajednički trening više se ne sprema i ne pokreće sam kad se mobitel zaključa; sprema se tek gumbom Spremi.
-• Pri zatvaranju treninga koji su se sami spremili aplikacija pita treba li ih zadržati ili obrisati.
+• Sesija treninga počinje tek gumbom Započni, uz potvrdu s popisom klijenata; kasno dodan klijent počinje kad je dodan.
+• Prije spremanja sesije vidi se što se sprema za svakog klijenta; Započni, Završi i promjena vremena prvo pitaju i mogu se poništiti.
+• Podsjetnik i Live Activity sesije nude „Završi sesiju (N)”, a završetak iz obavijesti može se poništiti.
+• Na treningu piše tko ga je napravio, pokrenuo i završio; popisi pokazuju stanje riječima i oznaku „Nije spremio trener”.
+• Obavijest klijentu šalje se samo gumbom Spremi, ne pri spremanju u pozadini.
 • Manja poboljšanja i ispravci.
