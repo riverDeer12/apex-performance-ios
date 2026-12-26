@@ -76,6 +76,7 @@ struct CalendarMonthView: View {
                         .foregroundStyle(Color.apexMainColor)
                         .font(.system(size: 16, weight: .semibold))
                         .frame(width: 32, height: 32)
+                        .accessibilityLabel(Text("calendar_previous_month"))
                 }
                 .buttonStyle(.apexPlain)
 
@@ -93,6 +94,7 @@ struct CalendarMonthView: View {
                         .foregroundStyle(Color.apexMainColor)
                         .font(.system(size: 16, weight: .semibold))
                         .frame(width: 32, height: 32)
+                        .accessibilityLabel(Text("calendar_next_month"))
                 }
                 .buttonStyle(.apexPlain)
             }

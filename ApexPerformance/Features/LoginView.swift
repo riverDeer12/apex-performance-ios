@@ -98,6 +98,7 @@ struct LoginView: View {
                                 } label: {
                                     Image(systemName: isPasswordVisible ? "eye.slash" : "eye")
                                         .foregroundColor(.apexMainColor)
+                                        .accessibilityLabel(Text(isPasswordVisible ? "Hide password" : "Show password"))
                                 }
                                 .disabled(isLoading)
                             }

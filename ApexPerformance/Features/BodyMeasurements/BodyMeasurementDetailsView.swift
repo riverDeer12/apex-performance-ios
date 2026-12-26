@@ -122,6 +122,7 @@ struct BodyMeasurementDetailsView: View {
                 } label: {
                     Image(systemName: "chevron.backward")
                         .foregroundStyle(Color.apexMainColor)
+                        .accessibilityLabel(Text("back"))
                 }
             }
             if isEditable {

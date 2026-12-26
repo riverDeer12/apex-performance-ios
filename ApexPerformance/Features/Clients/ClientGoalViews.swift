@@ -158,6 +158,7 @@ struct ClientGoalFormView: View {
                     } label: {
                         Image(systemName: "chevron.backward")
                             .foregroundStyle(Color.apexMainColor)
+                            .accessibilityLabel(Text("back"))
                     }
                 }
             }
@@ -426,6 +427,7 @@ struct MonthlyReviewFormView: View {
                     } label: {
                         Image(systemName: "chevron.backward")
                             .foregroundStyle(Color.apexMainColor)
+                            .accessibilityLabel(Text("back"))
                     }
                 }
             }

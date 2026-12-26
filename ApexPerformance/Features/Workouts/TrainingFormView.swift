@@ -225,6 +225,7 @@ struct TrainingFormView: View {
                             } label: {
                                 Image(systemName: "chevron.backward")
                                     .foregroundStyle(Color.apexMainColor)
+                                    .accessibilityLabel(Text("back"))
                             }
                             .accessibilityIdentifier("training-form-close")
                         }

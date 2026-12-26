@@ -68,6 +68,7 @@ struct ClientDetailsView: View {
                                         Image(systemName: "doc.on.doc")
                                             .font(.caption)
                                             .foregroundStyle(.secondary)
+                                            .accessibilityLabel(Text("copy_email"))
                                     }
                                     .buttonStyle(.borderless)
                                 }
@@ -123,6 +124,7 @@ struct ClientDetailsView: View {
                                         Image(systemName: "doc.on.doc")
                                             .font(.caption)
                                             .foregroundStyle(.secondary)
+                                            .accessibilityLabel(Text("copy_email"))
                                     }
                                     .buttonStyle(.borderless)
                                 }
@@ -151,6 +153,7 @@ struct ClientDetailsView: View {
                                         Image(systemName: "doc.on.doc")
                                             .font(.caption)
                                             .foregroundStyle(.secondary)
+                                            .accessibilityLabel(Text("copy_phone"))
                                     }
                                     .buttonStyle(.borderless)
                                 }
@@ -217,6 +220,7 @@ struct ClientDetailsView: View {
                                 showCreateBodyMeasurementSheet = true
                             } label: {
                                 Image(systemName: "plus")
+                                    .accessibilityLabel(Text("new_body_measurement"))
                                     .font(.title2)
                                     .foregroundStyle(Color.apexMainColor)
                                     .frame(width: 48, height: 48)
@@ -295,6 +299,7 @@ struct ClientDetailsView: View {
                 } label: {
                     Image(systemName: "chevron.backward")
                         .foregroundStyle(Color.apexMainColor)
+                        .accessibilityLabel(Text("back"))
                 }
             }
             ToolbarItem(placement: .topBarTrailing) {
@@ -620,6 +625,7 @@ struct ClientDetailsView: View {
                         showCreateFunctionalMovementScreenSheet = true
                     } label: {
                         Image(systemName: "plus")
+                            .accessibilityLabel(Text("new_fms"))
                             .font(.title2)
                             .foregroundStyle(Color.apexMainColor)
                             .frame(width: 48, height: 48)
