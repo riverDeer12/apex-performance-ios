@@ -1,0 +1,26 @@
+{
+  "checked": "2026-12-26T17:39:47.751Z",
+  "appStore": {
+    "bundle": "software.rdd.ApexPerformance",
+    "appId": "6767208005",
+    "name": "Apex Performance Fit",
+    "live": {
+      "version": "1.26",
+      "state": "READY_FOR_DISTRIBUTION",
+      "created": "2026-12-22T22:59:48-08:00"
+    },
+    "inProgress": [
+      {
+        "version": "1.27",
+        "state": "WAITING_FOR_REVIEW",
+        "created": "2026-12-26T08:04:25-08:00"
+      }
+    ],
+    "testflight": {
+      "version": "1.27",
+      "build": "31",
+      "uploaded": "2026-12-26T08:04:46-08:00",
+      "processing": "VALID"
+    }
+  }
+}
