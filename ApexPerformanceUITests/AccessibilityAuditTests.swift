@@ -94,7 +94,7 @@ final class AccessibilityAuditTests: XCTestCase {
         do {
             try app.performAccessibilityAudit { issue in
                 let element = issue.element
-                let line = [variant, fileName, self.auditTypeName(issue.auditType), issue.compactDescription,
+                let line = [self.variant, fileName, self.auditTypeName(issue.auditType), issue.compactDescription,
                             "label=\(element?.label ?? "")", "id=\(element?.identifier ?? "")",
                             "frame=\(element.map { NSCoder.string(for: $0.frame) } ?? "")"].joined(separator: "\t")
                 self.findings.append(line)
