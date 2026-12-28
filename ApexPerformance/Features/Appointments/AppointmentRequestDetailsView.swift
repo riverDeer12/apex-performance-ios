@@ -165,7 +165,7 @@ struct AppointmentRequestDetailsView: View {
                     dismiss()
                 } label: {
                     Image(systemName: "chevron.backward")
-                        .foregroundStyle(Color.apexMainColor)
+                        .foregroundStyle(Color.apexAccentText)
                         .accessibilityLabel(Text("back"))
                 }
             }

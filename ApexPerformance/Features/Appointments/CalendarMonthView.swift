@@ -73,7 +73,7 @@ struct CalendarMonthView: View {
                     changeMonth(by: -1)
                 } label: {
                     Image(systemName: "chevron.left")
-                        .foregroundStyle(Color.apexMainColor)
+                        .foregroundStyle(Color.apexAccentText)
                         .font(.system(size: 16, weight: .semibold))
                         .frame(width: 32, height: 32)
                         .accessibilityLabel(Text("calendar_previous_month"))
@@ -91,7 +91,7 @@ struct CalendarMonthView: View {
                     changeMonth(by: 1)
                 } label: {
                     Image(systemName: "chevron.right")
-                        .foregroundStyle(Color.apexMainColor)
+                        .foregroundStyle(Color.apexAccentText)
                         .font(.system(size: 16, weight: .semibold))
                         .frame(width: 32, height: 32)
                         .accessibilityLabel(Text("calendar_next_month"))

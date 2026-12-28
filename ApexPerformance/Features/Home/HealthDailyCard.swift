@@ -46,7 +46,7 @@ struct HealthDailyCard: View {
             HStack(spacing: 14) {
                 Image(systemName: "heart")
                     .font(.system(size: 24, weight: .regular))
-                    .foregroundStyle(Color.apexAccent)
+                    .foregroundStyle(Color.apexAccentText)
                     .frame(width: 34)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(verbatim: "Apple Health")
@@ -86,7 +86,7 @@ struct HealthDailyCard: View {
                 Text("health_active_energy")
             } icon: {
                 Image(systemName: "flame")
-                    .foregroundStyle(Color.apexAccent)
+                    .foregroundStyle(Color.apexAccentText)
             }
             .font(.subheadline)
             Spacer()
@@ -138,7 +138,7 @@ struct HealthDailyCard: View {
                     .minimumScaleFactor(0.8)
             } icon: {
                 Image(systemName: icon)
-                    .foregroundStyle(Color.apexAccent)
+                    .foregroundStyle(Color.apexAccentText)
             }
             .font(.footnote.weight(.medium))
             .foregroundStyle(.secondary)

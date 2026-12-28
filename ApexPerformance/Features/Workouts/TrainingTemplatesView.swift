@@ -292,7 +292,7 @@ struct TrainingTemplateDetailView: View {
                             ProgressView()
                         } else {
                             Image(systemName: "ellipsis.circle")
-                                .foregroundStyle(Color.apexMainColor)
+                                .foregroundStyle(Color.apexAccentText)
                         }
                     }
                     .disabled(isDeleting)
@@ -396,7 +396,7 @@ struct AssignTrainingTemplateView: View {
                                 Spacer()
                                 if selectedClients.contains(client.id) {
                                     Image(systemName: "checkmark")
-                                        .foregroundStyle(Color.apexMainColor)
+                                        .foregroundStyle(Color.apexAccentText)
                                 }
                             }
                             .contentShape(Rectangle())
@@ -429,7 +429,7 @@ struct AssignTrainingTemplateView: View {
                         requestClose()
                     } label: {
                         Image(systemName: "xmark")
-                            .foregroundStyle(Color.apexMainColor)
+                            .foregroundStyle(Color.apexAccentText)
                     }
                     .accessibilityLabel(Text("cancel"))
                 }
@@ -442,7 +442,7 @@ struct AssignTrainingTemplateView: View {
                         } else {
                             Text("assign")
                                 .fontWeight(.semibold)
-                                .foregroundStyle(Color.apexMainColor)
+                                .foregroundStyle(Color.apexAccentText)
                         }
                     }
                     .disabled(selectedClients.isEmpty || isAssigning)

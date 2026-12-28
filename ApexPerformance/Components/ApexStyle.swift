@@ -197,6 +197,7 @@ struct ApexPictureBackground: View {
                 .scaledToFit()
                 .foregroundStyle(.white.opacity(0.12))
                 .padding(18)
+                .accessibilityHidden(true)
         }
         .overlay {
             if let imageURL {

@@ -277,7 +277,7 @@ struct ChatWorkoutPickerView: View {
                         dismiss()
                     } label: {
                         Image(systemName: "xmark")
-                            .foregroundStyle(Color.apexMainColor)
+                            .foregroundStyle(Color.apexAccentText)
                     }
                     .accessibilityLabel(Text("cancel"))
                 }

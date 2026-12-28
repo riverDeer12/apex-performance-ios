@@ -115,6 +115,7 @@ struct AppointmentRequestsView: View {
                 Image(systemName: requestIcon(for: request.type.name))
                     .font(.system(size: 15, weight: .semibold))
                     .foregroundStyle(requestColor(for: request.type.name))
+                    .accessibilityHidden(true)
             }
             
             VStack(alignment: .leading, spacing: 4) {

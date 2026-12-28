@@ -308,7 +308,7 @@ struct StaffTrainingsView: View {
                   ? "line.3.horizontal.decrease.circle"
                   : "line.3.horizontal.decrease.circle.fill")
                 .font(.title3)
-                .foregroundStyle(Color.apexMainColor)
+                .foregroundStyle(Color.apexAccentText)
                 .frame(width: 44, height: 44)
                 .apexCardBackground(cornerRadius: 10)
         }
@@ -390,7 +390,7 @@ struct ClientPickerView: View {
                         dismiss()
                     } label: {
                         Image(systemName: "xmark")
-                            .foregroundStyle(Color.apexMainColor)
+                            .foregroundStyle(Color.apexAccentText)
                     }
                     .accessibilityLabel(Text("cancel"))
                 }

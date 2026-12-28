@@ -32,7 +32,7 @@ struct ButtonContentView: View {
             }
         }
         .font(.subheadline.weight(.semibold))
-        .foregroundStyle(Color.apexMainColor)
+        .foregroundStyle(Color.apexAccentText)
         .padding(.horizontal, style == .iconOnly(systemName: "") ? 0 : 12) // (see note below)
         .frame(height: 34)
         .padding(.horizontal, style.isIconOnly ? 0 : 0) // optional, remove if not needed

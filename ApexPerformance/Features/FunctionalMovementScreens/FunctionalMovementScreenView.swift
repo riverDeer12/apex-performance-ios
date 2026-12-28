@@ -122,7 +122,7 @@ struct FunctionalMovementScreenView: View {
                     requestClose()
                 } label: {
                     Image(systemName: "chevron.backward")
-                        .foregroundStyle(Color.apexMainColor)
+                        .foregroundStyle(Color.apexAccentText)
                         .accessibilityLabel(Text("back"))
                 }
             }
@@ -135,7 +135,7 @@ struct FunctionalMovementScreenView: View {
                             .scaleEffect(0.9)
                     } else {
                         Image(systemName: "checkmark")
-                            .foregroundStyle(Color.apexMainColor)
+                            .foregroundStyle(Color.apexAccentText)
                     }
                 }
                 .accessibilityLabel("save")

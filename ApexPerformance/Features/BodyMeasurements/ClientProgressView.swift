@@ -54,7 +54,9 @@ struct ProgressPeriodMenu: View {
                     .font(.caption.weight(.semibold))
             }
             .font(.subheadline.weight(.semibold))
-            .foregroundStyle(Color.apexMainColor)
+            .foregroundStyle(Color.apexAccentText)
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
         }
         .accessibilityIdentifier("progress-period")
     }
@@ -120,7 +122,7 @@ struct ClientProgressView: View {
                                 .apexSectionTitle()
                         } icon: {
                             Image(systemName: "trophy")
-                                .foregroundStyle(Color.apexAccent)
+                                .foregroundStyle(Color.apexAccentText)
                         }
                         Spacer()
                         Image(systemName: "chevron.right")
@@ -187,11 +189,13 @@ struct ClientProgressView: View {
                     .font(.caption.weight(.semibold))
             }
             .font(.subheadline.weight(.semibold))
-            .foregroundStyle(Color.apexMainColor)
+            .foregroundStyle(Color.apexAccentText)
             .padding(.bottom, 2)
             .overlay(alignment: .bottom) {
                 Rectangle().fill(Color.apexBorder).frame(height: 1)
             }
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
         }
         .accessibilityIdentifier("progress-month")
     }
@@ -236,7 +240,8 @@ struct ClientProgressView: View {
                         Image(systemName: "chevron.right")
                     }
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(Color.apexAccent)
+                    .foregroundStyle(Color.apexAccentText)
+                    .frame(minHeight: 44)
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.apexPlain)
@@ -314,7 +319,7 @@ struct ClientProgressView: View {
             }
             Text(verbatim: "\(AppNumber.text(abs(rounded), fractionDigits: 1...1)) \(unit)")
         }
-        .foregroundStyle(Color.apexAccent)
+        .foregroundStyle(Color.apexAccentText)
     }
 
     // MARK: - Circumferences
@@ -370,7 +375,7 @@ struct ClientProgressView: View {
                         Image(systemName: "chevron.right")
                     }
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(Color.apexAccent)
+                    .foregroundStyle(Color.apexAccentText)
                     .padding(.top, 8)
                 }
                 .buttonStyle(.apexPlain)
@@ -424,14 +429,14 @@ struct WeightLineChart: View {
                 x: .value("date", point.measuredAt),
                 y: .value("weight", BodyProgressView.double(point.weight))
             )
-            .foregroundStyle(Color.apexAccent)
+            .foregroundStyle(Color.apexAccentText)
             .lineStyle(StrokeStyle(lineWidth: 2))
 
             PointMark(
                 x: .value("date", point.measuredAt),
                 y: .value("weight", BodyProgressView.double(point.weight))
             )
-            .foregroundStyle(Color.apexAccent)
+            .foregroundStyle(Color.apexAccentText)
             .symbolSize(point.id == lastId ? CGFloat(40) : CGFloat(18))
         }
         .chartYScale(domain: domain)

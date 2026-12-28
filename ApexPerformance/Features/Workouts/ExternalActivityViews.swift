@@ -15,7 +15,7 @@ struct ExternalActivityCardView: View {
         HStack(spacing: 14) {
             Image(systemName: activity.systemImage)
                 .font(.system(size: 22, weight: .medium))
-                .foregroundStyle(Color.apexMainColor)
+                .foregroundStyle(Color.apexAccentText)
                 .frame(width: 48, height: 48)
                 .background(Circle().fill(Color.apexMainColor.opacity(0.12)))
                 .accessibilityHidden(true)
@@ -75,9 +75,10 @@ struct ExternalActivityDetailSheet: View {
                     HStack(spacing: 14) {
                         Image(systemName: activity.systemImage)
                             .font(.system(size: 26, weight: .medium))
-                            .foregroundStyle(Color.apexMainColor)
+                            .foregroundStyle(Color.apexAccentText)
                             .frame(width: 56, height: 56)
                             .background(Circle().fill(Color.apexMainColor.opacity(0.12)))
+                            .accessibilityHidden(true)
                         VStack(alignment: .leading, spacing: 4) {
                             Text(verbatim: activity.typeName)
                                 .font(.title3.weight(.semibold))
@@ -177,7 +178,7 @@ struct ExternalActivitiesMonthCard: View {
         HStack(spacing: 14) {
             Image(systemName: "applewatch")
                 .font(.system(size: 22, weight: .regular))
-                .foregroundStyle(Color.apexAccent)
+                .foregroundStyle(Color.apexAccentText)
                 .frame(width: 34)
             VStack(alignment: .leading, spacing: 4) {
                 Text("external_activities_month")

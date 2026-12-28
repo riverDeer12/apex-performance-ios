@@ -69,8 +69,12 @@ struct ClientDetailsView: View {
                                             .font(.caption)
                                             .foregroundStyle(.secondary)
                                             .accessibilityLabel(Text("copy_email"))
+                                            // 44 pt target; the negative padding keeps the row height.
+                                            .frame(minWidth: 44, minHeight: 44)
+                                            .contentShape(Rectangle())
                                     }
                                     .buttonStyle(.borderless)
+                                    .padding(.vertical, -12)
                                 }
                             }
                         }
@@ -125,8 +129,12 @@ struct ClientDetailsView: View {
                                             .font(.caption)
                                             .foregroundStyle(.secondary)
                                             .accessibilityLabel(Text("copy_email"))
+                                            // 44 pt target; the negative padding keeps the row height.
+                                            .frame(minWidth: 44, minHeight: 44)
+                                            .contentShape(Rectangle())
                                     }
                                     .buttonStyle(.borderless)
+                                    .padding(.vertical, -12)
                                 }
                             }
                         }
@@ -154,8 +162,12 @@ struct ClientDetailsView: View {
                                             .font(.caption)
                                             .foregroundStyle(.secondary)
                                             .accessibilityLabel(Text("copy_phone"))
+                                            // 44 pt target; the negative padding keeps the row height.
+                                            .frame(minWidth: 44, minHeight: 44)
+                                            .contentShape(Rectangle())
                                     }
                                     .buttonStyle(.borderless)
+                                    .padding(.vertical, -12)
                                 }
                             }
                         }
@@ -222,7 +234,7 @@ struct ClientDetailsView: View {
                                 Image(systemName: "plus")
                                     .accessibilityLabel(Text("new_body_measurement"))
                                     .font(.title2)
-                                    .foregroundStyle(Color.apexMainColor)
+                                    .foregroundStyle(Color.apexAccentText)
                                     .frame(width: 48, height: 48)
                                     .background(
                                         RoundedRectangle(cornerRadius: 50, style: .continuous)
@@ -298,7 +310,7 @@ struct ClientDetailsView: View {
                     dismiss()
                 } label: {
                     Image(systemName: "chevron.backward")
-                        .foregroundStyle(Color.apexMainColor)
+                        .foregroundStyle(Color.apexAccentText)
                         .accessibilityLabel(Text("back"))
                 }
             }
@@ -312,7 +324,7 @@ struct ClientDetailsView: View {
                                 .scaleEffect(0.9)
                         } else {
                             Image(systemName: "checkmark")
-                                .foregroundStyle(Color.apexMainColor)
+                                .foregroundStyle(Color.apexAccentText)
                         }
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
@@ -420,7 +432,7 @@ struct ClientDetailsView: View {
                     } label: {
                         Image(systemName: "pencil")
                             .font(.title3)
-                            .foregroundStyle(Color.apexMainColor)
+                            .foregroundStyle(Color.apexAccentText)
                             .frame(width: 48, height: 48)
                             .background(
                                 RoundedRectangle(cornerRadius: 50, style: .continuous)
@@ -459,7 +471,7 @@ struct ClientDetailsView: View {
                     } label: {
                         Image(systemName: "plus")
                             .font(.title2)
-                            .foregroundStyle(Color.apexMainColor)
+                            .foregroundStyle(Color.apexAccentText)
                             .frame(width: 48, height: 48)
                             .background(
                                 RoundedRectangle(cornerRadius: 50, style: .continuous)
@@ -530,7 +542,7 @@ struct ClientDetailsView: View {
                     } label: {
                         Image(systemName: "plus")
                             .font(.title2)
-                            .foregroundStyle(Color.apexMainColor)
+                            .foregroundStyle(Color.apexAccentText)
                             .frame(width: 48, height: 48)
                             .background(
                                 RoundedRectangle(cornerRadius: 50, style: .continuous)
@@ -627,7 +639,7 @@ struct ClientDetailsView: View {
                         Image(systemName: "plus")
                             .accessibilityLabel(Text("new_fms"))
                             .font(.title2)
-                            .foregroundStyle(Color.apexMainColor)
+                            .foregroundStyle(Color.apexAccentText)
                             .frame(width: 48, height: 48)
                             .background(
                                 RoundedRectangle(cornerRadius: 50, style: .continuous)

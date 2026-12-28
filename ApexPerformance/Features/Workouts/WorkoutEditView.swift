@@ -229,7 +229,7 @@ struct WorkoutEditView: View {
                                 Spacer()
                                 if selectedWorkoutTypeIds.contains(workoutType.id) {
                                     Image(systemName: "checkmark")
-                                        .foregroundStyle(Color.apexMainColor)
+                                        .foregroundStyle(Color.apexAccentText)
                                         .fontWeight(.semibold)
                                 }
                             }

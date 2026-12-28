@@ -111,14 +111,14 @@ struct BodyProgressView: View {
                     y: .value("weight", point.weight)
                 )
                 .interpolationMethod(.catmullRom)
-                .foregroundStyle(Color.apexAccent)
+                .foregroundStyle(Color.apexAccentText)
                 .lineStyle(StrokeStyle(lineWidth: 2))
 
                 PointMark(
                     x: .value("date", point.date),
                     y: .value("weight", point.weight)
                 )
-                .foregroundStyle(Color.apexAccent)
+                .foregroundStyle(Color.apexAccentText)
                 .symbolSize(point.id == lastId ? CGFloat(60) : CGFloat(24))
                 .annotation(position: .top, alignment: .trailing) {
                     if point.id == lastId {

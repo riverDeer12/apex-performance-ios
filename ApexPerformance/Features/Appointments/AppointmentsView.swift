@@ -120,7 +120,7 @@ struct AppointmentsView: View {
                             showSentRequests = true
                         } label: {
                             Image(systemName: "calendar.badge.clock")
-                                .foregroundStyle(Color.apexMainColor)
+                                .foregroundStyle(Color.apexAccentText)
                         }
                         .accessibilityLabel("appointment_requests")
                         .accessibilityIdentifier("requests-button")
@@ -133,7 +133,7 @@ struct AppointmentsView: View {
                             Task { await generateRecurringAppointments() }
                         } label: {
                             Image(systemName: "arrow.triangle.2.circlepath")
-                                .foregroundStyle(Color.apexMainColor)
+                                .foregroundStyle(Color.apexAccentText)
                         }
                         .accessibilityLabel("generate_recurring_appointments")
                         .buttonStyle(.apexPlain)

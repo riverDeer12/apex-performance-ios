@@ -43,7 +43,7 @@ private struct UnsavedChangesGuard: ViewModifier {
                         } label: {
                             Image(systemName: "chevron.backward")
                                 .fontWeight(.semibold)
-                                .foregroundStyle(Color.apexMainColor)
+                                .foregroundStyle(Color.apexAccentText)
                         }
                         .accessibilityLabel(Text("back"))
                     }

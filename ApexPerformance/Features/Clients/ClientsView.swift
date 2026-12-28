@@ -32,6 +32,7 @@ struct ClientsView: View {
                     // Search
                     HStack(spacing: 10) {
                         ButtonContentView("", style: .iconOnly(systemName: "magnifyingglass"))
+                            .accessibilityHidden(true)
                         
                         TextField("search_clients", text: $searchText)
                             .textInputAutocapitalization(.never)
@@ -131,7 +132,7 @@ struct ClientsView: View {
                         Image(systemName: planFilter == nil
                               ? "line.3.horizontal.decrease.circle"
                               : "line.3.horizontal.decrease.circle.fill")
-                            .foregroundStyle(Color.apexMainColor)
+                            .foregroundStyle(Color.apexAccentText)
                     }
                     .accessibilityLabel("plan")
                 }
@@ -140,7 +141,7 @@ struct ClientsView: View {
                         showCreateClientForm = true
                     } label: {
                         Image(systemName: "plus")
-                            .foregroundStyle(Color.apexMainColor)
+                            .foregroundStyle(Color.apexAccentText)
                     }
                     .accessibilityLabel("new_client")
                     .buttonStyle(.apexPlain)

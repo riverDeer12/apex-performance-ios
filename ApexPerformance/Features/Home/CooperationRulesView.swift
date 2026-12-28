@@ -122,7 +122,7 @@ struct CooperationRulesView: View {
 
             Image(systemName: "doc.text.magnifyingglass")
                 .font(.system(size: 40))
-                .foregroundStyle(Color.apexMainColor)
+                .foregroundStyle(Color.apexAccentText)
                 .frame(maxWidth: .infinity)
                 .padding(.top, 8)
 
@@ -142,7 +142,7 @@ struct CooperationRulesView: View {
                                 .fill(Color.apexMainColor.opacity(0.1))
                         )
                 }
-                .foregroundStyle(Color.apexMainColor)
+                .foregroundStyle(Color.apexAccentText)
             }
 
             checkbox(isOn: $hasReadRules, title: Text("rules_checkbox \(current.version)"))
