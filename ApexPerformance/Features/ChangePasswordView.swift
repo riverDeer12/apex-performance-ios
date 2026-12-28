@@ -111,7 +111,7 @@ struct ChangePasswordView: View {
                                 ProgressView().scaleEffect(0.9)
                             } else {
                                 Image(systemName: "checkmark")
-                                    .foregroundStyle(Color.apexMainColor)
+                                    .foregroundStyle(Color.apexAccentText)
                             }
                         }
                     }
@@ -122,7 +122,7 @@ struct ChangePasswordView: View {
                         requestClose()
                     } label :{
                         Image(systemName: "chevron.backward")
-                            .foregroundStyle(Color.apexMainColor)
+                            .foregroundStyle(Color.apexAccentText)
                             .accessibilityLabel(Text("back"))
                     }
                 }

@@ -90,7 +90,7 @@ struct ChatListView: View {
                             dismiss()
                         } label: {
                             Image(systemName: "xmark")
-                                .foregroundStyle(Color.apexMainColor)
+                                .foregroundStyle(Color.apexAccentText)
                         }
                         .accessibilityIdentifier("chat-close")
                         .accessibilityLabel(Text("close"))
@@ -268,7 +268,7 @@ struct ChatContactPickerView: View {
                         dismiss()
                     } label: {
                         Image(systemName: "xmark")
-                            .foregroundStyle(Color.apexMainColor)
+                            .foregroundStyle(Color.apexAccentText)
                     }
                     .accessibilityLabel(Text("cancel"))
                 }
@@ -410,7 +410,7 @@ struct ChatToolbarButton: View {
         let unreadCount = chatStore.unreadCount
         Button(action: action) {
             Image(systemName: "bubble.left.and.bubble.right")
-                .foregroundStyle(Color.apexMainColor)
+                .foregroundStyle(Color.apexAccentText)
                 .overlay(alignment: .topTrailing) {
                     if unreadCount > 0 {
                         Text(verbatim: unreadCount > 99 ? "99+" : "\(unreadCount)")

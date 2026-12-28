@@ -75,7 +75,7 @@ struct TrainingProgressView: View {
                         .apexSectionTitle()
                 } icon: {
                     Image(systemName: "trophy")
-                        .foregroundStyle(Color.apexAccent)
+                        .foregroundStyle(Color.apexAccentText)
                 }
                 .padding(.bottom, 8)
 
@@ -162,7 +162,7 @@ struct TrainingProgressView: View {
                     x: .value("week", item.week, unit: .weekOfYear),
                     y: .value("trainings", item.count)
                 )
-                .foregroundStyle(Color.apexAccent)
+                .foregroundStyle(Color.apexAccentText)
                 .cornerRadius(2)
             }
             .chartXAxis { dateAxis }
@@ -176,7 +176,7 @@ struct TrainingProgressView: View {
                 x: .value("date", point.date, unit: .day),
                 y: .value("value", point.value)
             )
-            .foregroundStyle(Color.apexAccent)
+            .foregroundStyle(Color.apexAccentText)
             .cornerRadius(2)
         }
         .chartXAxis { dateAxis }
@@ -415,7 +415,7 @@ struct TrainingProgressView: View {
                                 Image(systemName: "chevron.down")
                             }
                             .font(.footnote.weight(.semibold))
-                            .foregroundStyle(Color.apexAccent)
+                            .foregroundStyle(Color.apexAccentText)
                         }
                     }
                 }
@@ -603,13 +603,13 @@ struct TrainingProgressView: View {
                 y: .value("value", point.value)
             )
             .interpolationMethod(.catmullRom)
-            .foregroundStyle(Color.apexAccent)
+            .foregroundStyle(Color.apexAccentText)
 
             PointMark(
                 x: .value("date", point.date),
                 y: .value("value", point.value)
             )
-            .foregroundStyle(Color.apexAccent)
+            .foregroundStyle(Color.apexAccentText)
             .symbolSize(20)
         }
         .chartXAxis { dateAxis }

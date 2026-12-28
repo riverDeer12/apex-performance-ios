@@ -57,7 +57,7 @@ struct WorkoutDetailView: View {
                                         .padding(.horizontal, 12)
                                         .padding(.vertical, 6)
                                         .background(Color.apexMainColor.opacity(0.12))
-                                        .foregroundStyle(Color.apexMainColor)
+                                        .foregroundStyle(Color.apexAccentText)
                                         .clipShape(Capsule())
                                 }
                             }
@@ -119,7 +119,7 @@ struct WorkoutDetailView: View {
                         }
                     } label: {
                         Text("edit")
-                            .foregroundStyle(Color.apexMainColor)
+                            .foregroundStyle(Color.apexAccentText)
                     }
                 }
                 ToolbarItem(placement: .topBarTrailing) {

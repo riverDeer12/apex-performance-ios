@@ -47,7 +47,7 @@ struct ShowMoreLabel: View {
     var body: some View {
         Text(isExpanded ? LocalizedStringKey("show_less") : LocalizedStringKey("show_more"))
             .font(.subheadline.weight(.semibold))
-            .foregroundStyle(Color.apexMainColor)
+            .foregroundStyle(Color.apexAccentText)
             .frame(minHeight: 28)
             .contentShape(Rectangle())
     }

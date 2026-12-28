@@ -213,7 +213,7 @@ struct TrainingFormView: View {
                                         ProgressView().scaleEffect(0.9)
                                     } else {
                                         Image(systemName: "checkmark")
-                                            .foregroundStyle(Color.apexMainColor)
+                                            .foregroundStyle(Color.apexAccentText)
                                     }
                                 }
                             }
@@ -224,7 +224,7 @@ struct TrainingFormView: View {
                                 requestClose()
                             } label: {
                                 Image(systemName: "chevron.backward")
-                                    .foregroundStyle(Color.apexMainColor)
+                                    .foregroundStyle(Color.apexAccentText)
                                     .accessibilityLabel(Text("back"))
                             }
                             .accessibilityIdentifier("training-form-close")
@@ -313,7 +313,7 @@ struct TrainingFormView: View {
                     exercises.append(ExerciseDraft())
                 } label: {
                     Label("add_exercise", systemImage: "plus")
-                        .foregroundStyle(Color.apexMainColor)
+                        .foregroundStyle(Color.apexAccentText)
                 }
             } footer: {
                 if exercises.isEmpty {
@@ -411,14 +411,14 @@ struct TrainingFormView: View {
                 Label {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("repeat_last_training")
-                            .foregroundStyle(Color.apexMainColor)
+                            .foregroundStyle(Color.apexAccentText)
                         Text(verbatim: Self.trainingDescription(source))
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                     }
                 } icon: {
                     Image(systemName: "arrow.counterclockwise")
-                        .foregroundStyle(Color.apexMainColor)
+                        .foregroundStyle(Color.apexAccentText)
                 }
             }
             .accessibilityIdentifier("repeat-last-training")
@@ -556,7 +556,7 @@ struct TrainingFormView: View {
                         // Drop set of the set above.
                         Image(systemName: "arrow.turn.down.right")
                             .font(.footnote.weight(.semibold))
-                            .foregroundStyle(Color.apexMainColor)
+                            .foregroundStyle(Color.apexAccentText)
                             .frame(width: 22, alignment: .trailing)
                             .accessibilityLabel(Text("drop_set"))
                     }
@@ -632,7 +632,7 @@ struct TrainingFormView: View {
                 } label: {
                     Label("add_set", systemImage: "plus")
                         .fontWeight(.semibold)
-                        .foregroundStyle(Color.apexMainColor)
+                        .foregroundStyle(Color.apexAccentText)
                 }
             } else {
                 // +1 rep and +2.5 kg change the last set; repeat set adds a copy of
@@ -649,7 +649,7 @@ struct TrainingFormView: View {
             } label: {
                 Label("add_drop_set", systemImage: "arrow.turn.down.right")
                     .fontWeight(.semibold)
-                    .foregroundStyle(Color.apexMainColor)
+                    .foregroundStyle(Color.apexAccentText)
             }
             .disabled(exercise.wrappedValue.sets.isEmpty
                       || exercise.wrappedValue.sets.count >= ExerciseDraft.maxSets)
@@ -720,7 +720,9 @@ struct TrainingFormView: View {
                 } label: {
                     Image(systemName: "ellipsis.circle")
                         .font(.body)
-                        .foregroundStyle(Color.apexMainColor)
+                        .foregroundStyle(Color.apexAccentText)
+                        .frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
                 }
             }
             .font(.subheadline.weight(.semibold))
@@ -761,7 +763,7 @@ struct TrainingFormView: View {
             Label(title, systemImage: systemImage)
                 .labelStyle(.titleOnly)
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(Color.apexMainColor)
+                .foregroundStyle(Color.apexAccentText)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
                 .frame(maxWidth: .infinity, minHeight: 40)
@@ -798,7 +800,7 @@ struct TrainingFormView: View {
             if !pace.isEmpty {
                 Text(verbatim: pace)
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(Color.apexMainColor)
+                    .foregroundStyle(Color.apexAccentText)
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
             }
@@ -852,7 +854,7 @@ struct TrainingFormView: View {
                 Label("use_previous_sets_from \(DateFormatter.dateWithDots.string(from: previous.date))",
                       systemImage: "doc.on.doc")
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(Color.apexMainColor)
+                    .foregroundStyle(Color.apexAccentText)
             }
             .buttonStyle(.borderless)
         }
@@ -1686,7 +1688,7 @@ struct UndoSnackbar: View {
             Button(action: onUndo) {
                 Text("undo")
                     .font(.subheadline.weight(.bold))
-                    .foregroundStyle(Color.apexMainColor)
+                    .foregroundStyle(Color.apexAccentText)
                     .padding(.horizontal, 8)
                     .frame(minHeight: 44)
             }
@@ -1785,7 +1787,7 @@ private struct WorkoutPickerView: View {
                         } icon: {
                             Image(systemName: "plus.circle.fill")
                         }
-                        .foregroundStyle(Color.apexMainColor)
+                        .foregroundStyle(Color.apexAccentText)
                     }
                 } footer: {
                     if !trimmedSearch.isEmpty && !workouts.isEmpty && !workouts.contains(where: { $0.matches(searchText) }) {
@@ -1835,7 +1837,7 @@ private struct WorkoutPickerView: View {
                 }
                 if workout.id == selection {
                     Image(systemName: "checkmark")
-                        .foregroundStyle(Color.apexMainColor)
+                        .foregroundStyle(Color.apexAccentText)
                 }
             }
         }

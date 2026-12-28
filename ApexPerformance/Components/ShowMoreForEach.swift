@@ -46,7 +46,7 @@ struct ShowMoreButton: View {
                     .font(.caption.weight(.semibold))
             }
             .font(.subheadline.weight(.semibold))
-            .foregroundStyle(Color.apexMainColor)
+            .foregroundStyle(Color.apexAccentText)
             .frame(maxWidth: .infinity, minHeight: 44)
             .contentShape(Rectangle())
         }

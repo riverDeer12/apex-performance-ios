@@ -194,7 +194,7 @@ struct PersonalRecordHistoryView: View {
                 ShowMoreForEach(items: exercise.history) { record in
                     HStack(spacing: 12) {
                         Image(systemName: PersonalRecordFormat.systemImage(record))
-                            .foregroundStyle(Color.apexAccent)
+                            .foregroundStyle(Color.apexAccentText)
                             .frame(width: 24)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(PersonalRecordFormat.label(record))

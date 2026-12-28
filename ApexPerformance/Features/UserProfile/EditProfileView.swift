@@ -76,7 +76,7 @@ struct EditProfileView: View {
 
                         PhotosPicker(selection: $selectedPhoto, matching: .images) {
                             Text(LocalizedStringKey(profile.hasProfilePicture ? "change_profile_picture" : "upload_profile_picture"))
-                                .foregroundStyle(Color.apexMainColor)
+                                .foregroundStyle(Color.apexAccentText)
                         }
                         .buttonStyle(.borderless)
 
@@ -128,7 +128,7 @@ struct EditProfileView: View {
                                 ProgressView().scaleEffect(0.9)
                             } else {
                                 Image(systemName: "checkmark")
-                                    .foregroundStyle(Color.apexMainColor)
+                                    .foregroundStyle(Color.apexAccentText)
                             }
                         }
                     }
@@ -139,7 +139,7 @@ struct EditProfileView: View {
                         requestClose()
                     } label: {
                         Image(systemName: "chevron.backward")
-                            .foregroundStyle(Color.apexMainColor)
+                            .foregroundStyle(Color.apexAccentText)
                             .accessibilityLabel(Text("back"))
                     }
                 }

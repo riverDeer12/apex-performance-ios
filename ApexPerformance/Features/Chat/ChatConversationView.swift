@@ -69,7 +69,7 @@ struct ChatConversationView: View {
                                 } else {
                                     Text("chat_load_older")
                                         .font(.footnote.weight(.semibold))
-                                        .foregroundStyle(Color.apexMainColor)
+                                        .foregroundStyle(Color.apexAccentText)
                                 }
                             }
                             .buttonStyle(.borderless)
@@ -168,7 +168,7 @@ struct ChatConversationView: View {
                             ProgressView()
                         } else {
                             Image(systemName: "ellipsis.circle")
-                                .foregroundStyle(Color.apexMainColor)
+                                .foregroundStyle(Color.apexAccentText)
                         }
                     }
                     .accessibilityLabel(Text("chat_options"))
@@ -325,7 +325,7 @@ struct ChatConversationView: View {
         } label: {
             Image(systemName: "plus")
                 .font(.system(size: 17, weight: .semibold))
-                .foregroundStyle(Color.apexMainColor)
+                .foregroundStyle(Color.apexAccentText)
                 .frame(width: 38, height: 38)
                 .background(Circle().fill(Color.apexCard))
         }

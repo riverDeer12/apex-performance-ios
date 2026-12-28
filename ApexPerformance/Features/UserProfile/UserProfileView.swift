@@ -282,8 +282,9 @@ struct UserProfileView: View {
                     
                     Image(systemName: icon)
                         .font(.system(size: 15, weight: .semibold))
-                        .foregroundStyle(Color.apexMainColor)
+                        .foregroundStyle(Color.apexAccentText)
                 }
+                .accessibilityHidden(true)
                 
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title)
