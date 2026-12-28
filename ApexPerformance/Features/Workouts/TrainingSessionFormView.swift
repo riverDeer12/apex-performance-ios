@@ -202,7 +202,7 @@ struct TrainingSessionFormView: View {
                                 ProgressView().scaleEffect(0.9)
                             } else {
                                 Image(systemName: "checkmark")
-                                    .foregroundStyle(Color.apexMainColor)
+                                    .foregroundStyle(Color.apexAccentText)
                             }
                         }
                     }
@@ -223,7 +223,7 @@ struct TrainingSessionFormView: View {
                         }
                     } label: {
                         Image(systemName: "chevron.backward")
-                            .foregroundStyle(Color.apexMainColor)
+                            .foregroundStyle(Color.apexAccentText)
                             .accessibilityLabel(Text("back"))
                     }
                     .accessibilityIdentifier("training-form-close")
@@ -478,7 +478,7 @@ struct TrainingSessionFormView: View {
                 }
             }
             .font(.subheadline.weight(.semibold))
-            .foregroundStyle(Color.apexMainColor)
+            .foregroundStyle(Color.apexAccentText)
             .padding(.horizontal, compact ? 10 : 12)
             .frame(minWidth: 44, minHeight: 36)
             .background(Color.apexMainColor.opacity(0.12), in: Capsule())

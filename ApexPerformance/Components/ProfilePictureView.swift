@@ -29,7 +29,7 @@ struct ProfilePictureView: View {
             } else {
                 Image(systemName: "person")
                     .font(.system(size: size / 3, weight: .semibold))
-                    .foregroundStyle(Color.apexMainColor)
+                    .foregroundStyle(Color.apexAccentText)
             }
         }
         .frame(width: size, height: size)

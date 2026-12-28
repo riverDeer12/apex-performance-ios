@@ -17,7 +17,7 @@ struct EmptyStateView: View {
         VStack(spacing: 10) {
             Image(systemName: systemImage)
                 .font(.title2)
-                .foregroundStyle(Color.apexMainColor)
+                .foregroundStyle(Color.apexAccentText)
                 .accessibilityHidden(true)
 
             Text(message)

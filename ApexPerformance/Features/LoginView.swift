@@ -178,7 +178,7 @@ struct LoginView: View {
                                 showForgotPassword = true
                             }
                             .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(Color.apexMainColor)
+                            .foregroundStyle(Color.apexAccentText)
                             .disabled(isLoading)
                             .accessibilityIdentifier("forgot-password-button")
                         }
@@ -202,7 +202,7 @@ struct LoginView: View {
                     Image(systemName: "globe")
                 }
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(Color.apexMainColor)
+                .foregroundStyle(Color.apexAccentText)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 8)
                 .background(Capsule().fill(Color.apexMainColor.opacity(0.1)))
@@ -297,7 +297,7 @@ struct ForgotPasswordView: View {
                             Text("forgot_password_sent")
                         } icon: {
                             Image(systemName: "envelope.badge")
-                                .foregroundStyle(Color.apexMainColor)
+                                .foregroundStyle(Color.apexAccentText)
                         }
                     }
                 } else {

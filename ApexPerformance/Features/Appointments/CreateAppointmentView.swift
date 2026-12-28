@@ -160,7 +160,7 @@ struct CreateAppointmentView: View {
                     dismiss()
                 } label: {
                     Image(systemName: "chevron.backward")
-                        .foregroundStyle(Color.apexMainColor)
+                        .foregroundStyle(Color.apexAccentText)
                         .accessibilityLabel(Text("back"))
                 }
             }
@@ -173,7 +173,7 @@ struct CreateAppointmentView: View {
                             .scaleEffect(0.9)
                     } else {
                         Image(systemName: sendsJoinRequest ? "person.line.dotted.person" : "checkmark")
-                            .foregroundStyle(Color.apexMainColor)
+                            .foregroundStyle(Color.apexAccentText)
                         
                     }
                 }
@@ -460,7 +460,7 @@ struct CreateAppointmentView: View {
                 if isOwnAppointment {
                     Label("already_in_appointment", systemImage: "checkmark.circle.fill")
                         .font(.caption.weight(.semibold))
-                        .foregroundStyle(Color.apexAccent)
+                        .foregroundStyle(Color.apexAccentText)
                 }
                 
                 if timeSlot.isTaken == true, let clients {

@@ -282,7 +282,7 @@ struct ClientHomeView: View {
             HStack(alignment: .top, spacing: 14) {
                 Image(systemName: "scope")
                     .font(.system(size: 26, weight: .regular))
-                    .foregroundStyle(Color.apexAccent)
+                    .foregroundStyle(Color.apexAccentText)
                     .frame(width: 34)
 
                 VStack(alignment: .leading, spacing: 8) {
@@ -398,7 +398,7 @@ struct ClientHomeView: View {
         HStack(spacing: 14) {
             Image(systemName: systemImage)
                 .font(.system(size: 17, weight: .medium))
-                .foregroundStyle(Color.apexMainColor)
+                .foregroundStyle(Color.apexAccentText)
                 .frame(width: 26)
             Text(title)
                 .font(.callout.weight(.semibold))

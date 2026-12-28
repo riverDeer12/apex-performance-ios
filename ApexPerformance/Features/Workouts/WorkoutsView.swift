@@ -265,7 +265,7 @@ struct WorkoutsView: View {
             } else {
                 Image(systemName: "plus")
                     .fontWeight(.semibold)
-                    .foregroundStyle(Color.apexMainColor)
+                    .foregroundStyle(Color.apexAccentText)
             }
         }
         .accessibilityLabel(Text("new_workout"))
@@ -542,6 +542,7 @@ struct WorkoutThumbnailView: View {
                     Image(systemName: placeholderImage)
                         .font(.system(size: 22, weight: .medium))
                         .foregroundStyle(placeholderColor)
+                        .accessibilityHidden(true)
                 }
             }
         }

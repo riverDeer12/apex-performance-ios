@@ -121,7 +121,7 @@ struct BodyMeasurementDetailsView: View {
                     requestClose()
                 } label: {
                     Image(systemName: "chevron.backward")
-                        .foregroundStyle(Color.apexMainColor)
+                        .foregroundStyle(Color.apexAccentText)
                         .accessibilityLabel(Text("back"))
                 }
             }
@@ -135,7 +135,7 @@ struct BodyMeasurementDetailsView: View {
                                 .scaleEffect(0.9)
                         } else {
                             Image(systemName: "checkmark")
-                                .foregroundStyle(Color.apexMainColor)
+                                .foregroundStyle(Color.apexAccentText)
                         }
                     }
                     .buttonStyle(.apexPlain)

@@ -147,7 +147,7 @@ struct ClientGoalFormView: View {
                             ProgressView()
                         } else {
                             Image(systemName: "checkmark")
-                                .foregroundStyle(Color.apexMainColor)
+                                .foregroundStyle(Color.apexAccentText)
                         }
                     }
                     .disabled(isSaving || !isValid)
@@ -157,7 +157,7 @@ struct ClientGoalFormView: View {
                         requestClose()
                     } label: {
                         Image(systemName: "chevron.backward")
-                            .foregroundStyle(Color.apexMainColor)
+                            .foregroundStyle(Color.apexAccentText)
                             .accessibilityLabel(Text("back"))
                     }
                 }
@@ -416,7 +416,7 @@ struct MonthlyReviewFormView: View {
                             ProgressView()
                         } else {
                             Image(systemName: "checkmark")
-                                .foregroundStyle(Color.apexMainColor)
+                                .foregroundStyle(Color.apexAccentText)
                         }
                     }
                     .disabled(isSaving || trimmedContent.isEmpty || content.count > 4000)
@@ -426,7 +426,7 @@ struct MonthlyReviewFormView: View {
                         requestClose()
                     } label: {
                         Image(systemName: "chevron.backward")
-                            .foregroundStyle(Color.apexMainColor)
+                            .foregroundStyle(Color.apexAccentText)
                             .accessibilityLabel(Text("back"))
                     }
                 }

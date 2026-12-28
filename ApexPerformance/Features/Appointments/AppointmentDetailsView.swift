@@ -51,7 +51,7 @@ struct AppointmentDetailsView: View {
                                 .frame(width: 56, height: 56)
                             Image(systemName: "calendar")
                                 .font(.system(size: 25, weight: .semibold))
-                                .foregroundStyle(Color.apexMainColor)
+                                .foregroundStyle(Color.apexAccentText)
                         }
                         
                         VStack(alignment: .leading, spacing: 6) {
@@ -208,7 +208,7 @@ struct AppointmentDetailsView: View {
                     dismiss()
                 } label: {
                     Image(systemName: "chevron.backward")
-                        .foregroundStyle(Color.apexMainColor)
+                        .foregroundStyle(Color.apexAccentText)
                         .accessibilityLabel(Text("back"))
                 }
             }

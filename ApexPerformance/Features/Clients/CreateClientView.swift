@@ -163,7 +163,7 @@ struct CreateClientView: View {
                                 .scaleEffect(0.9)
                         } else {
                             Image(systemName: "checkmark")
-                                .foregroundStyle(Color.apexMainColor)
+                                .foregroundStyle(Color.apexAccentText)
                         }
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)

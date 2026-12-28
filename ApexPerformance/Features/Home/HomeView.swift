@@ -413,7 +413,7 @@ struct ClientLockedView: View {
                 VStack(spacing: 18) {
                     Image(systemName: "lock.fill")
                         .font(.system(size: 44))
-                        .foregroundStyle(Color.apexMainColor)
+                        .foregroundStyle(Color.apexAccentText)
                         .padding(.top, 48)
 
                     Text("client_lock_title")

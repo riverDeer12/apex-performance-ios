@@ -113,7 +113,7 @@ struct NotificationBellButton: View {
             showsNotifications = true
         } label: {
             Image(systemName: inbox.unreadCount > 0 ? "bell.badge" : "bell")
-                .foregroundStyle(Color.apexMainColor)
+                .foregroundStyle(Color.apexAccentText)
                 .overlay(alignment: .topTrailing) {
                     if inbox.unreadCount > 0 {
                         Text(verbatim: inbox.unreadCount > 99 ? "99+" : "\(inbox.unreadCount)")
@@ -180,7 +180,7 @@ struct NotificationsView: View {
                         dismiss()
                     } label: {
                         Image(systemName: "xmark")
-                            .foregroundStyle(Color.apexMainColor)
+                            .foregroundStyle(Color.apexAccentText)
                     }
                     .accessibilityLabel(Text("close"))
                 }
@@ -200,7 +200,7 @@ struct NotificationsView: View {
                         .disabled(!inbox.notifications.contains(where: \.isRead))
                     } label: {
                         Image(systemName: "ellipsis.circle")
-                            .foregroundStyle(Color.apexMainColor)
+                            .foregroundStyle(Color.apexAccentText)
                     }
                     .accessibilityLabel(Text("notification_options"))
                 }
@@ -212,9 +212,10 @@ struct NotificationsView: View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: notification.systemImage)
                 .font(.subheadline)
-                .foregroundStyle(Color.apexMainColor)
+                .foregroundStyle(Color.apexAccentText)
                 .frame(width: 32, height: 32)
                 .background(Circle().fill(Color.apexMainColor.opacity(0.12)))
+                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 3) {
                 Text(verbatim: notification.title)
                     .font(.subheadline.weight(notification.isRead ? .regular : .semibold))

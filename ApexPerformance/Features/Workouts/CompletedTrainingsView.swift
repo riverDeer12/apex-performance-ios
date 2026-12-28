@@ -447,7 +447,7 @@ struct TrainingCardView: View {
 
                 Image(systemName: "arrow.right")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.apexAccent)
+                    .foregroundStyle(Color.apexAccentText)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
@@ -665,7 +665,7 @@ struct TrainingDetailView: View {
                     } else if training.isInProgress {
                         Label("in_progress", systemImage: "timer")
                             .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(Color.apexMainColor)
+                            .foregroundStyle(Color.apexAccentText)
                     } else {
                         Label("planned", systemImage: "calendar")
                             .font(.subheadline)
@@ -764,7 +764,7 @@ struct TrainingDetailView: View {
                             ProgressView()
                         } else {
                             Image(systemName: "ellipsis.circle")
-                                .foregroundStyle(Color.apexMainColor)
+                                .foregroundStyle(Color.apexAccentText)
                         }
                     }
                     .disabled(isUpdating)
@@ -952,7 +952,7 @@ struct TrainingExerciseCards: View {
     private func setRow(_ set: Text, _ reps: Text, _ weight: Text, time: Text? = nil, isHeader: Bool = false,
                         isDropSet: Bool = false) -> some View {
         HStack {
-            (isDropSet ? set.font(.caption.weight(.semibold)).foregroundStyle(Color.apexMainColor) : set)
+            (isDropSet ? set.font(.caption.weight(.semibold)).foregroundStyle(Color.apexAccentText) : set)
                 .lineLimit(1)
                 .fixedSize()
                 .padding(.leading, isDropSet ? 8 : 0)
