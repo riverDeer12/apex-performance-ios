@@ -4,6 +4,8 @@ name: Feature screenshots
 # (no server, no accounts). Runs the UI test class given (by default
 # CoachCalendarScreenshotTests) on the newest iPhone Pro Max simulator and
 # pushes the PNGs to the feature-screenshots branch.
+# On the screens/a11y-audit branch (not merged): AccessibilityAuditTests, results to the
+# a11y-audit-results-ios branch.
 on:
   push:
     branches: ["screens/**"]
@@ -19,7 +21,7 @@ permissions:
 jobs:
   screenshots:
     runs-on: macos-latest
-    timeout-minutes: 60
+    timeout-minutes: 150
 
     steps:
       - name: Checkout
@@ -32,7 +34,7 @@ jobs:
 
       - name: Take screenshots
         env:
-          TEST_CLASS: ${{ inputs.test_class || 'CoachCalendarScreenshotTests' }}
+          TEST_CLASS: ${{ inputs.test_class || 'AccessibilityAuditTests' }}
         run: |
           udid=$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries[] | select(.key | contains("iOS")) | .value[] | select(.name | test("iPhone [0-9]+ Pro Max"))] | sort_by(.name) | last | .udid')
           name=$(xcrun simctl list devices -j | jq -r --arg u "$udid" '.devices[][] | select(.udid == $u) | .name')
@@ -54,7 +56,7 @@ jobs:
           mkdir -p screenshots
           for dir in "$HOME/Desktop/ApexScreenshots"/*; do
             [ -d "$dir" ] || continue
-            cp "$dir"/*.png screenshots/ 2>/dev/null || true
+            cp "$dir"/*.png "$dir"/*.txt screenshots/ 2>/dev/null || true
           done
           ls screenshots
           if [ "$result" != "0" ]; then
@@ -70,9 +72,9 @@ jobs:
           [ -n "$(ls -A screenshots 2>/dev/null)" ] || { echo "::error::No screenshots were taken."; exit 1; }
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout --orphan feature-screenshots
+          git checkout --orphan a11y-audit-results-ios
           git rm -rq --cached .
           git add screenshots
           git commit -qm "Feature screenshots of ${GITHUB_SHA::7}"
-          git push -f origin feature-screenshots
+          git push -f origin a11y-audit-results-ios
           [ "$result" = "0" ]
