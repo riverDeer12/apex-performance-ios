@@ -64,7 +64,7 @@ final class LocalizationTests: XCTestCase {
     func testAPIErrorCodesAndNotificationTextsExist() throws {
         let croatian = try table("hr")
         // Codes the API answers with (ErrorCodes) and texts the app sets in code.
-        for key in ["1000", "1001", "session_expired", "error_no_internet", "error_timed_out", "error_network",
+        for key in ["1000", "1001", "1306", "session_expired", "error_no_internet", "error_timed_out", "error_network",
                     "error_unexpected_response", "error_something_went_wrong", "end_training",
                     "widget_log_in", "widget_no_appointment", "widget_no_more_appointments_today"] {
             XCTAssertNotNil(croatian[key], key)

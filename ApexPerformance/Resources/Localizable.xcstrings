@@ -505,6 +505,35 @@
         }
       }
     },
+    "1306" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Kunde hat nicht genug Credits."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The client does not have enough credits."
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klijent nema dovoljno kredita."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il cliente non ha abbastanza crediti."
+          }
+        }
+      }
+    },
     "1400" : {
       "extractionState" : "manual",
       "localizations" : {
