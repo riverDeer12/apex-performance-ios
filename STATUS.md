@@ -5,20 +5,20 @@
 - **Projekt:** Apex Performance – iOS
 - **Klijent:** Apex Performance (fitness studio)
 - **Status:** Aktivan
-- **Verzija:** 1.25 (29) živa na App Storeu · 1.26 (30) na Appleovu pregledu
+- **Verzija:** 1.26 (30) živa na App Storeu · 1.27 (32) na Appleovu pregledu · 1.28 (34) na TestFlightu
 - **Zadnje ažurirano:** 2026-12-29
 
 ## Zadnje isporučeno
+- 2026-12-29 1.28 (34) na TestFlightu (store build, bez slanja na pregled dok Apple pregledava 1.27)
 - 2026-12-29 Greška 1306 (API: klijent nema dovoljno kredita) prevedena: „Klijent nema dovoljno kredita.” umjesto šifre pri odobravanju termina; za sljedeću verziju
 - 2026-12-26 Današnji termin: „Trening s klijentima termina” otvara sesiju s njegovim klijentima (samo trener); za sljedeću verziju
 - 2026-12-26 VoiceOver: oznake na gumbima sa samo ikonom (natrag, kopiraj, dodaj, mjesec, očisti, lozinka); za sljedeću verziju
 - 2026-12-25 Trening pokazuje tko ga je napravio, pokrenuo, završio i označio odrađenim; oznaka „Nije spremio trener”; stanje riječima u popisima; „Prijavljeni ste kao …” i „Vodi: …” u sesiji; za sljedeću verziju
 - 2026-12-25 „Završi sesiju (N)” na podsjetniku (kategorije sesije, API šalje od 1.27) i na Live Activityju sesije; nakon završetka bez otvaranja aplikacije obavijest s Poništi (5 min); za sljedeću verziju
-- 2026-12-25 Započni, Završi i Poništi vrijeme na treningu sesije pitaju s popisom klijenata; Poništi za Započni i Završi (poruka s gumbom); za sljedeću verziju
 
 ## Čeka
 - iOS 1.27: čeka Appleov pregled (na App Storeu).
-- iOS 1.28 (sesija iz termina, VoiceOver): build ide na TestFlight; na pregled tek kad Apple završi 1.27 (na App Storeu).
+- iOS 1.28 (34) (sesija iz termina, VoiceOver, poruka za grešku 1306): na TestFlightu od 29. 12.; na pregled tek kad Apple završi 1.27 (na App Storeu).
 - Android 1.54 na zatvorenom testiranju; za produkciju treba dovoljno testera (na vlasniku).
 
 ## Klijent
