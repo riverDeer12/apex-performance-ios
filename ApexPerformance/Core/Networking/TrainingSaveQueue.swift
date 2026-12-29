@@ -183,7 +183,12 @@ final class TrainingSaveQueue: ObservableObject {
         defer { inFlight.remove(entry.key) }
 
         do {
+            let isNew = entry.trainingId == nil
             var saved = try await Training.save(entry.request, id: entry.trainingId)
+            // Creating it took one of the client's credits, or says why not.
+            if isNew {
+                TrainingCreditNotices.shared.add(saved)
+            }
             // From now on the same training is updated, never created again.
             entry.trainingId = saved.id
             savedIds[entry.key] = saved.id
@@ -367,5 +372,60 @@ struct TrainingSaveBanner: View {
 
     private var isVisible: Bool {
         !queue.entries.isEmpty || queue.showsSaved
+    }
+}
+
+
+/// What creating trainings did to the clients' credits (API since 29.12.2026): a training the staff
+/// saves takes one credit of a client with individual trainings. Collected for a moment, so a session
+/// shows one message for all its clients; the app shows it as a toast.
+@MainActor
+final class TrainingCreditNotices: ObservableObject {
+    static let shared = TrainingCreditNotices()
+
+    struct Notice: Equatable {
+        let id = UUID()
+        let text: String
+        let isWarning: Bool
+    }
+
+    @Published private(set) var notice: Notice?
+
+    private var pending: [(client: String, credit: Training.Credit)] = []
+    private var flush: Task<Void, Never>?
+
+    func add(_ training: Training) {
+        guard let credit = training.credit, Self.sentence(credit) != nil else { return }
+        let client = [training.client.firstName, training.client.lastName]
+            .compactMap { $0 }.joined(separator: " ")
+        pending.append((client, credit))
+        flush?.cancel()
+        flush = Task {
+            try? await Task.sleep(for: .seconds(1.5))
+            guard !Task.isCancelled else { return }
+            notice = Self.notice(pending)
+            pending = []
+        }
+    }
+
+    /// The sentence for one training, nil when there is nothing to say (no credits used, or unknown).
+    nonisolated static func sentence(_ credit: Training.Credit) -> String? {
+        switch credit.outcome {
+        case "Taken": String(localized: "credit_taken \(credit.creditsLeft ?? 0)")
+        case "AppointmentCharged": String(localized: "credit_appointment_charged")
+        case "AlreadyTakenToday": String(localized: "credit_already_taken_today")
+        case "NoCredits": String(localized: "credit_no_credits")
+        default: nil
+        }
+    }
+
+    /// One training: its sentence; a session: a line per client ("Ana Horvat: …").
+    nonisolated static func notice(_ items: [(client: String, credit: Training.Credit)]) -> Notice? {
+        let lines = items.compactMap { item in sentence(item.credit).map { (item.client, $0) } }
+        guard !lines.isEmpty else { return nil }
+        let text = lines.count == 1
+            ? lines[0].1
+            : lines.map { "\($0.0): \($0.1)" }.joined(separator: "\n")
+        return Notice(text: text, isWarning: items.contains { $0.credit.outcome == "NoCredits" })
     }
 }

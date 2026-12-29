@@ -4617,6 +4617,122 @@
         }
       }
     },
+    "credit_already_taken_today" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Credit abgezogen: An diesem Tag wurde bereits einer für ein anderes Training abgezogen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No credit taken: one was already taken that day for another training."
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kredit nije skinut: tog dana je već skinut za drugi trening."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun credito scalato: quel giorno è già stato scalato per un altro allenamento."
+          }
+        }
+      }
+    },
+    "credit_appointment_charged" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Credit abgezogen: Der Kunde hatte an diesem Tag einen bestätigten Termin."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No credit taken: the client had an approved appointment that day."
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kredit nije skinut: klijent je tog dana imao odobren termin."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun credito scalato: il cliente aveva un appuntamento approvato quel giorno."
+          }
+        }
+      }
+    },
+    "credit_no_credits" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Kunde hat keine Credits: Das Training ist gespeichert, kein Credit abgezogen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The client has no credits: the training is saved, no credit was taken."
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klijent nema kredita: trening je spremljen, kredit nije skinut."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il cliente non ha crediti: l'allenamento è salvato, nessun credito scalato."
+          }
+        }
+      }
+    },
+    "credit_taken %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dem Kunden wurde 1 Credit abgezogen (übrig: %lld)."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 credit was taken from the client (%lld left)."
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klijentu je skinut 1 kredit (ostalo: %lld)."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Al cliente è stato scalato 1 credito (rimasti: %lld)."
+          }
+        }
+      }
+    },
     "credits" : {
       "localizations" : {
         "de" : {
@@ -16120,6 +16236,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gli allenamenti sono salvati e in corso"
+          }
+        }
+      }
+    },
+    "training_deleted_credit_returned" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Training gelöscht. Dem Kunden wurde 1 Credit zurückgegeben."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Training deleted. 1 credit was given back to the client."
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trening je obrisan. Klijentu je vraćen 1 kredit."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allenamento eliminato. Al cliente è stato restituito 1 credito."
           }
         }
       }

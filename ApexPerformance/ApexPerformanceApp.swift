@@ -8,6 +8,8 @@ import FirebaseCore
     
     @StateObject private var authManager = AuthManager()
     @StateObject private var toastManager = ToastManager()
+    // Whether creating trainings took the clients' credits, shown as a toast.
+    @ObservedObject private var creditNotices = TrainingCreditNotices.shared
     
     // Animated splash shown over the app right after the launch screen.
     @State private var showSplash = true
@@ -45,6 +47,11 @@ import FirebaseCore
                     }
                 }
                 .animation(.easeInOut, value: toastManager.toast != nil)
+                .onChange(of: creditNotices.notice) { _, notice in
+                    guard let notice else { return }
+                    toastManager.show(LocalizedStringKey(notice.text), type: notice.isWarning ? .warning : .info,
+                                      duration: notice.isWarning ? 8 : 5)
+                }
                 .overlay {
                     if showSplash {
                         SplashView { showSplash = false }
