@@ -28,6 +28,14 @@ struct Training: Identifiable, Decodable, Hashable {
     var sessionId: UUID? = nil
     // Who created, started, ended and completed it (API since 23.12.2026, in the lists of trainings).
     var signature: Signature? = nil
+    // What creating it did to the client's credits (API since 29.12.2026, only in the answer of POST trainings).
+    var credit: Credit? = nil
+
+    /// Outcome: "Taken", "AppointmentCharged", "AlreadyTakenToday", "NoCredits" or "NotUsed" (docs/TRAININGS_API.md).
+    struct Credit: Decodable, Hashable {
+        let outcome: String
+        var creditsLeft: Int? = nil
+    }
 
     struct Signature: Decodable, Hashable {
         var createdBy: SignaturePerson? = nil
@@ -370,12 +378,17 @@ extension Training {
     }
 
     /// Deletes the training (soft delete on the API, staff only).
+    /// Returns whether the credit it took was given back to the client (API since 29.12.2026).
     @MainActor
-    static func delete(id: UUID) async throws {
+    @discardableResult
+    static func delete(id: UUID) async throws -> Bool {
+        struct Response: Decodable { var creditReturned: Bool? = nil }
+
         let url = AppEnvironment.apiURL
             .appendingPathComponent("trainings")
             .appendingPathComponent(id.uuidString)
-        try await APIClient.shared.requestData(url, method: .delete)
+        let data = try await APIClient.shared.requestData(url, method: .delete)
+        return (try? JSONDecoder().decode(Response.self, from: data))?.creditReturned ?? false
     }
 }
 

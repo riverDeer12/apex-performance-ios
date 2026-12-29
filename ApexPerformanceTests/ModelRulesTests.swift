@@ -271,4 +271,41 @@ final class ModelRulesTests: XCTestCase {
         // An API without the field leaves the app open.
         XCTAssertFalse(try status(#"{"credits":0,"plan":"PrivateCoaching"}"#).locks)
     }
+
+    // MARK: - Credit taken by a new training (API since 29.12.2026)
+
+    func testCreditOfANewTrainingIsDecoded() throws {
+        struct Answer: Decodable { let credit: Training.Credit? }
+        let answer = try APIClient.decoder.decode(Answer.self,
+            from: Data(#"{"credit":{"outcome":"Taken","creditsLeft":4}}"#.utf8))
+        XCTAssertEqual(answer.credit, Training.Credit(outcome: "Taken", creditsLeft: 4))
+        let older = try APIClient.decoder.decode(Answer.self, from: Data("{}".utf8))
+        XCTAssertNil(older.credit)
+    }
+
+    func testCreditSentenceIsSaidOnlyWhenCreditsAreUsed() {
+        for outcome in ["Taken", "AppointmentCharged", "AlreadyTakenToday", "NoCredits"] {
+            XCTAssertNotNil(TrainingCreditNotices.sentence(Training.Credit(outcome: outcome, creditsLeft: 3)), outcome)
+        }
+        XCTAssertNil(TrainingCreditNotices.sentence(Training.Credit(outcome: "NotUsed")))
+        XCTAssertNil(TrainingCreditNotices.sentence(Training.Credit(outcome: "Unknown")))
+        XCTAssertTrue(TrainingCreditNotices.sentence(Training.Credit(outcome: "Taken", creditsLeft: 7))!.contains("7"))
+    }
+
+    func testSessionGetsOneNoticeWithALinePerClient() throws {
+        let one = try XCTUnwrap(TrainingCreditNotices.notice([("Ana Horvat", Training.Credit(outcome: "Taken", creditsLeft: 4))]))
+        XCTAssertFalse(one.text.contains("Ana Horvat"))
+        XCTAssertFalse(one.isWarning)
+
+        let session = try XCTUnwrap(TrainingCreditNotices.notice([
+            ("Ana Horvat", Training.Credit(outcome: "Taken", creditsLeft: 4)),
+            ("Marko Kos", Training.Credit(outcome: "NoCredits", creditsLeft: 0)),
+            ("Iva Jurić", Training.Credit(outcome: "NotUsed")),
+        ]))
+        XCTAssertEqual(session.text.components(separatedBy: "\n").count, 2)
+        XCTAssertTrue(session.text.hasPrefix("Ana Horvat: "))
+        XCTAssertTrue(session.isWarning)
+
+        XCTAssertNil(TrainingCreditNotices.notice([("Iva Jurić", Training.Credit(outcome: "NotUsed"))]))
+    }
 }

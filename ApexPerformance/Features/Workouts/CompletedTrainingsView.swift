@@ -560,9 +560,10 @@ struct TrainingRowsView: View {
     @MainActor
     private func delete(_ training: Training) async {
         do {
-            try await Training.delete(id: training.id)
+            let creditReturned = try await Training.delete(id: training.id)
             onDeleted?(training.id)
-            toastManager.show("training_deleted_successfully", type: .success)
+            toastManager.show(creditReturned ? "training_deleted_credit_returned" : "training_deleted_successfully",
+                              type: .success)
         } catch {
             toastManager.show(LocalizedStringKey(mapError(error)), type: .error)
         }
@@ -844,9 +845,10 @@ struct TrainingDetailView: View {
         defer { isUpdating = false }
 
         do {
-            try await Training.delete(id: training.id)
+            let creditReturned = try await Training.delete(id: training.id)
             onDeleted?(training.id)
-            toastManager.show("training_deleted_successfully", type: .success)
+            toastManager.show(creditReturned ? "training_deleted_credit_returned" : "training_deleted_successfully",
+                              type: .success)
             dismiss()
         } catch {
             toastManager.show(LocalizedStringKey(mapError(error)), type: .error)
