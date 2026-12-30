@@ -5,7 +5,7 @@
 - **Projekt:** Apex Performance – iOS
 - **Klijent:** Apex Performance (fitness studio)
 - **Status:** Aktivan
-- **Verzija:** 1.26 (30) živa na App Storeu · 1.27 (32) na Appleovu pregledu · 1.28 (35) na TestFlightu
+- **Verzija:** 1.26 (30) živa na App Storeu · 1.27 (31) odbijen 30. 12. (dobna ocjena: Messaging and Chat) · 1.28 (35) na TestFlightu
 - **Zadnje ažurirano:** 2026-12-30
 
 ## Zadnje isporučeno
@@ -17,7 +17,7 @@
 - 2026-12-26 VoiceOver: oznake na gumbima sa samo ikonom (natrag, kopiraj, dodaj, mjesec, očisti, lozinka); za sljedeću verziju
 
 ## Čeka
-- iOS 1.27: čeka Appleov pregled (na App Storeu).
+- iOS 1.27: Apple odbio 30. 12. (smjernica 2.3.6: u dobnoj ocjeni treba „Messaging and Chat” = Yes); ispravak dobne ocjene i ponovno slanje na pregled.
 - iOS 1.28 (35) (sesija iz termina, VoiceOver, poruka za grešku 1306, poruka o kreditu treninga): na TestFlightu od 30. 12.; na pregled tek kad Apple završi 1.27 (na App Storeu).
 - Android 1.54 na zatvorenom testiranju; za produkciju treba dovoljno testera (na vlasniku).
 

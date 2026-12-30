@@ -1,0 +1,32 @@
+name: Age rating
+
+# Sets one answer of the App Store age rating (App Information -> Age Rating) on the version being
+# prepared or rejected, e.g. messagingAndChat=true ("Messaging and Chat": Yes) that Apple asked for in
+# review on 30.12.2026. Started by hand; it prints the answers before and after and submits nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      set:
+        description: "attribute=value of Apple's ageRatingDeclarations, e.g. messagingAndChat=true"
+        required: true
+        default: messagingAndChat=true
+
+permissions:
+  contents: read
+
+jobs:
+  age-rating:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Set the age rating answer
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_BASE64: ${{ secrets.ASC_KEY_CONTENT }}
+          SET: ${{ inputs.set }}
+        run: node .github/scripts/age-rating.js --bundle software.rdd.ApexPerformance --set "$SET"

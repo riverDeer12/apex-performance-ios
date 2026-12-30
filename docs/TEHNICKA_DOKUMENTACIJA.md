@@ -66,7 +66,7 @@ Dozvole koje aplikacija provjerava (`Core/Constants/Permissions.swift`): `CanGet
 | `ApexPerformanceTests/` | unit testovi (XCTest) |
 | `ApexPerformanceUITests/` | UI testovi, uključujući App Store screenshotove |
 | `fastlane/` | lane-ovi za TestFlight i App Store te tekstovi What's New |
-| `.github/workflows/` | TestFlight, screenshotovi, App Store listing, Store status |
+| `.github/workflows/` | TestFlight, screenshotovi, App Store listing, Store status, Age rating |
 
 ---
 
@@ -284,6 +284,7 @@ Vrijednosti se ne navode ovdje; nalaze se u datotekama i GitHub tajnama.
 | `Submit for review` (`submit-review.yml`) | ručno ili iz TestFlight store builda s `submit: true` | `fastlane submit_review`: App Store verziju u pripremi (s odabranim buildom) šalje na Appleov pregled; tekstovi i screenshotovi ostaju kakvi jesu |
 | `Feature screenshots` (`feature-screenshots.yml`) | push na grane `screens/**` i ručno (`test_class`) | UI test (zadano `CoachCalendarScreenshotTests`: trener kao klijent, kalendar, dan, sljedeći mjesec, Svi, uvoz, tamni kalendar; hrvatski, `-demoData -demoCoachAsClient`) na najnovijem iPhoneu Pro Max; PNG-ovi na grani `feature-screenshots` |
 | `App Store listing` (`store-listing.yml`) | nakon store builda i ručno | `fastlane store_listing`: What's New iz `fastlane/whats_new/<jezik>.txt`, screenshotovi i build na verziji u pripremi; slanje na review je ručno |
+| `Age rating` (`age-rating.yml`) | ručno | `.github/scripts/age-rating.js`: jedan odgovor dobne ocjene (App Information → Age Rating) na verziji u pripremi ili odbijenoj, preko App Store Connect API-ja; zadano `messagingAndChat=true` („Messaging and Chat”: Yes, Apple tražio 30. 12. 2026. jer aplikacija ima chat). Ispiše odgovore prije i poslije, ne šalje na pregled |
 | `Store status` (`store-status.yml`) | svaki dan i ručno | stanje u App Storeu i TestFlightu u `store-status.json` na grani `store-status` (za dashboard) |
 
 Grane: `production` je glavna grana; promjene idu kroz pull request. Broj builda je zadnji TestFlight broj + 1; verzija je veća od `MARKETING_VERSION` i zadnje TestFlight verzije (detalji u `docs/testflight.md`). Postupak izdavanja i What's New opisani su u `CLAUDE.md`.
