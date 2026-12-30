@@ -29,7 +29,7 @@ async function api(path, method = 'GET', body = null) {
     body: body ? JSON.stringify(body) : undefined,
   });
   const text = await res.text();
-  if (!res.ok) throw new Error(`${method} ${path} -> HTTP ${res.status} ${text.slice(0, 500)}`);
+  if (!res.ok) throw new Error(`${method} ${path} -> HTTP ${res.status} ${text.slice(0, 4000)}`);
   return text ? JSON.parse(text) : {};
 }
 
