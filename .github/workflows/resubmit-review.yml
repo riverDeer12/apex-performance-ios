@@ -1,0 +1,26 @@
+name: Resubmit for review
+
+# Sends the rejected review submission to Apple again ("Resubmit to App Review"), once what Apple
+# asked for is fixed (e.g. the age rating with the Age rating workflow). "Submit for review" can't:
+# Apple keeps a rejected submission open, so a new one is refused. Started by hand.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  resubmit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Resubmit to App Review
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_BASE64: ${{ secrets.ASC_KEY_CONTENT }}
+        run: node .github/scripts/resubmit-review.js --bundle software.rdd.ApexPerformance
